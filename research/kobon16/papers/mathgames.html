@@ -1,0 +1,304 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+
+
+
+
+
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+
+
+
+
+
+
+
+  <title>Math Games: Kobon Triangles</title>
+  <style>
+.picture {font-family: verdana, arial, helvetica, sans-serif; font-size:small;color:#330099;margin-top:40 px;margin-bottom:40 px;font-style:italic;
+}
+.picture img {margin-bottom:20 px;
+}
+.credit {font-style:normal;font-weight:bold;font-size:10pt;}
+
+.tabl {font-family: verdana, arial, helvetica, sans-serif; font-size:small;margin-top:40px;margin-bottom:40px;}
+.tabl .headb {font-weight:bold;color:#330099;}
+.tabl .headr {font-weight:bold;color:#cc0000;}
+.tabl .headbl {font-weight:bold;color:#000000;}
+  </style>
+</head>
+
+
+<body style="background-color: rgb(255, 255, 255);" bgcolor="#ffffff">
+
+
+
+<!-- START MAA HEADER -->
+<iframe name="pageheader" src="/style/headeriframe.htm" frameborder="0" height="85" scrolling="no" width="100%"></iframe>
+<!-- END MAA HEADER -->
+
+<h3 style="font-family: verdana,arial,helvetica,sans-serif; color: rgb(51, 0, 153); font-size: 30pt; font-style: italic;">Math
+Games</h3>
+
+
+
+<h2 style="font-family: verdana,arial,helvetica,sans-serif; color: rgb(153, 0, 51);">Kobon
+  Triangles </h2>
+
+<p>Ed Pegg Jr., February 8, 2006</p>
+<p>Today's column is dedicated to a problem from <em><a href="http://www.amazon.com/gp/product/0883855453/ref=ase_mathpuzzlecom/">Martin
+      Gardner's Mathematical Games</a></em>, 4500 pages of mathemagical goodness
+      published by
+      <a href="http://www.maa.org/"><strong>maa.org</strong></a>. The problem resides
+      within <em>Wheels,
+      Life, and Other Mathematical Amusements</em>, chapter &quot;Charles Addams'
+      Skier and Other Problems.&quot; Considerable progress has recently been made
+      on the problem recently, so I thought I'd recap. </p>
+<blockquote>
+  <p>Kobon Fujimura, a Japanese puzzle expert, recently invented a problem in combinatorial
+      geometry. It is simple to state, but no general solution has yet been found.
+      What is the largest number of nonoverlapping triangles that can be produced
+      by <em>n</em> straight line segments!
+    It is not hard to discover by trial and error that for n= 3, 4, 5 and 6 the maximum
+    number of triangles is respectively one, two, five and seven.
+    For seven lines the problem is no longer easy. The reader is asked to search
+      for the maximum number of nonoverlapping triangles that can be produced by
+      seven, eight and nine lines. The problem of finding a formula for the maximum
+      number of triangles as a function of the number of lines appears to be extremely
+      difficult.</p>
+</blockquote>
+<p align="center"><img src="MGKobon1.gif" width="310" height="221"><br>
+  Figure 1. Maximal nonoverlapping triangles with 3-6 lines.
+</p>
+<blockquote>
+  <p>ANSWER: The maximum number of nonoverlapping
+    triangles that can be produced by seven, eight and nine lines are 11, 15 and
+    21 respectively. These are thought, although not yet proved, to be maximal solutions.&quot;    </p>
+</blockquote>
+<p><a href="MGKobon2.gif">The solution is here</a>, hidden behind a link for the
+      benefit of those wanting to try the problem. Kobon Fujimura went on to write <a href="http://www.amazon.com/gp/product/0584103573/ref=ase_mathpuzzlecom/"><em>The
+      Tokyo Puzzles</em></a>. </p>
+<p><span class="Text">For <em>n</em> lines, how many triangles can be made? Saburo
+    Tamura</span> made
+  progress on the Kobon Triangle problem by proving that <img src="saburoTamura.gif" class="inlineformula" alt="|_n(n-2)/3_|" border="0" height="15" width="74"> was
+  an <em>upper</em> bound on the maximal number of nonoverlapping triangles realizable
+  by <span class="Text"><em>n</em> lines</span>. We can make a table of the solutions
+  known by me, as of a year ago.</p>
+<table border="1" align="center" cellpadding="1" cellspacing="0" style="text-align: center;">
+  <tr>
+    <td>&nbsp;</td>
+    <td>n</td>
+    <td>3</td>
+    <td>4</td>
+    <td>5</td>
+    <td>6</td>
+    <td>7</td>
+    <td>8</td>
+    <td>9</td>
+    <td>10</td>
+    <td>11</td>
+    <td>12</td>
+    <td>13</td>
+    <td>14</td>
+    <td>15</td>
+    <td>16</td>
+  </tr>
+  <tr>
+    <td><span class="Text"><a href="http://www.research.att.com/%7Enjas/sequences/A006066" class="Hyperlink">A006066</a></span></td>
+    <td>best known </td>
+    <td>1</td>
+    <td>2</td>
+    <td>5</td>
+    <td>7</td>
+    <td>11</td>
+    <td>15</td>
+    <td>21</td>
+    <td>?</td>
+    <td>?</td>
+    <td>?</td>
+    <td>?</td>
+    <td>?</td>
+    <td>?</td>
+    <td>?</td>
+  </tr>
+  <tr>
+    <td><span class="Text"><a href="http://www.research.att.com/%7Enjas/sequences/A032765" class="Hyperlink">A032765</a></span></td>
+    <td>upper bound </td>
+    <td>1</td>
+    <td>2</td>
+    <td>5</td>
+    <td>8</td>
+    <td>11</td>
+    <td>16</td>
+    <td>21</td>
+    <td>26</td>
+    <td>33</td>
+    <td>40</td>
+    <td>47</td>
+    <td>56</td>
+    <td>65</td>
+    <td>74</td>
+  </tr>
+</table>
+<p>There things remained for decades. </p>
+<p>On 2 October 2005, <font color="#000000">Toshitaka Suzuki</font> sent <a href="http://mathworld.wolfram.com/KobonTriangle.html"><em>MathWorld</em></a>  a
+  solution for 65 triangles with 15 lines. This meets the upper bound, so it's unquestionably
+  a valid solution. </p>
+<p align="center"><img src="ToshitakaSuzuki.gif" width="656" height="628"> <br>
+Figure 2. <font color="#000000">Toshitaka Suzuki</font>'s solution for the Kobon
+Triangle problem with 15 lines and 65 Triangles. (<a href="ToshitakaSuzuki.svg">SVG
+version</a>) </p>
+<p class="Text">After <a href="http://mathworld.wolfram.com/KobonTriangle.html"><em>MathWorld</em></a> listed the above solution, the problem received a
+  resurgence of interest in Japan. I mentioned this on my <a href="http://www.mathpuzzle.com/">MathPuzzle</a> site as a tidbit
+  of recreational math news:</p>
+<blockquote>
+  <p class="Text">After the discovery of a 15 line <a href="http://mathworld.wolfram.com/KobonTriangle.html">Kobon
+      Triangle</a> solution by <font color="#000000">Toshitaka</font> Suzuki, several recreational <a href="http://www004.upp.so-net.ne.jp/s_honma/triangle/triangle2.htm">math
+      groups in Japan</a> have taken up the problem. Recently, a promising <a href="http://www10.plala.or.jp/rascalhp/image/11-32.gif">11-line
+  solution</a> was found, with 32 triangles. 33 triangles is the theoretical maximum. </p>
+</blockquote>
+<p class="Text">After that, I started learning about various 10-line solutions that
+  had 25 triangle (26 is the upper bound). Branko Grünbaum found the first such solution
+ in 1967. </p>
+<p align="center" class="Text"><img src="Kobon10-25.gif" width="367" height="315"><img src="Kobon10-25-2.gif" width="370" height="242"><br>
+  Figure 3. Two solutions for 25 nonoverlapping triangles with 10 lines. Solutions
+    by Serhiy Grabarchuk and Viatcheslav Kabanovitch.</p>
+<p class="Text"> So, I figured that might be it for awhile. I was wrong. Serhiy Grabarchuk,
+  a well-known puzzle creator and solver currently working on the <em><a href="http://www.ageofpuzzles.com/">Age
+  of Puzzles</a></em> site, let me know I'd missed a lot! As an aside, let me point
+  at Serhiy's site, and mention his related <a href="http://www.ageofpuzzles.com/Puzzles/ArcoTriangles/ArcoTriangles.htm">arco-triangles
+  problem</a>. Now, Serhiy let me know the following:</p>
+<blockquote>
+  <p class="Text">I was through your latest update, and one of your topics is especially
+  interesting to me. That's the Kobon Triangles theme. I thought you will be interested
+    to know that in 1996 and 1999 there were several solutions which evolve this
+    theme with results for 10-13 lines. These results were published in the Russian
+    puzzle bulletin &quot;Sharada&quot; (&quot;Charade&quot;)
+  of the Russian puzzle club &quot;Diogen&quot; (&quot;Diogenes&quot;). I attach
+  the respective GIFs of these solutions, and the respective pages of the bulletin.</p>
+</blockquote>
+<p>Specifically, he sent me <a href="Charade-June1999-p1.gif">page 1</a> and <a href="Charade-June1999-p2.gif">page
+    2</a> of the June 1999 issue of Charade-6(72),
+  as well as <a href="Charade-May1996-p2.gif">page 2</a> of the May 1996 Charade.
+  In addition to the solutions above with 10 lines, <span class="Text">Viatcheslav
+  Kabanovitch</span> found excellent solutions with 11, 12, and 13 lines.</p>
+<p align="center"><img src="Kobon11-32.gif" width="375" height="238"> <img src="Kobon12-38.gif" width="374" height="267"><br>
+Figure 4. Solutions by <span class="Text">Viatcheslav Kabanovitch</span> for the
+Kobon Triangle problem on 11 and 12 lines. </p>
+<p class="Text"> Viatcheslav Kabanovitch also found the below solution with 13 lines.
+  Amazingly, it meets the upper bound of 47 triangles. </p>
+<p align="center" class="Text"><img src="Kobon13-47.gif" width="368" height="303"> <br>
+  Figure 5. Solution by Viatcheslav Kabanovitch for the Kobon Triangle problem on
+13 lines.</p>
+<p>Okay, so that's a lot of progress. Here is an updated table:</p>
+<table border="1" align="center" cellpadding="1" cellspacing="0" style="text-align: center;">
+  <tr>
+    <td>&nbsp;</td>
+    <td>n</td>
+    <td>3</td>
+    <td>4</td>
+    <td>5</td>
+    <td>6</td>
+    <td>7</td>
+    <td>8</td>
+    <td>9</td>
+    <td>10</td>
+    <td>11</td>
+    <td>12</td>
+    <td>13</td>
+    <td>14</td>
+    <td>15</td>
+    <td>16</td>
+  </tr>
+  <tr>
+    <td><span class="Text"><a href="http://www.research.att.com/%7Enjas/sequences/A006066" class="Hyperlink">A006066</a></span></td>
+    <td>best known </td>
+    <td bgcolor="#00FFFF">1</td>
+    <td bgcolor="#00FFFF">2</td>
+    <td bgcolor="#00FFFF">5</td>
+    <td>7</td>
+    <td bgcolor="#00FFFF">11</td>
+    <td>15</td>
+    <td bgcolor="#00FFFF">21</td>
+    <td>25</td>
+    <td>32</td>
+    <td>38</td>
+    <td bgcolor="#00FFFF">47</td>
+    <td>?</td>
+    <td bgcolor="#00FFFF">65</td>
+    <td>?</td>
+  </tr>
+  <tr>
+    <td><span class="Text"><a href="http://www.research.att.com/%7Enjas/sequences/A032765" class="Hyperlink">A032765</a></span></td>
+    <td>upper bound </td>
+    <td bgcolor="#00FFFF">1</td>
+    <td bgcolor="#00FFFF">2</td>
+    <td bgcolor="#00FFFF">5</td>
+    <td>8</td>
+    <td bgcolor="#00FFFF">11</td>
+    <td>16</td>
+    <td bgcolor="#00FFFF">21</td>
+    <td>26</td>
+    <td>33</td>
+    <td>40</td>
+    <td bgcolor="#00FFFF">47</td>
+    <td>56</td>
+    <td bgcolor="#00FFFF">65</td>
+    <td>74</td>
+  </tr>
+</table>
+<p>Based on the above information, we can state that the problem is definitely solved
+  for 13 (<span class="Text">Viatcheslav Kabanovitch</span>, 1999) and 15 lines (<font color="#000000">Toshitaka
+  Suzuki</font>, 2005).
+  Solutions exist that come within 1 of the maximum for 8, 10, and 11. The best
+  known solution for 12 lines is 2 away from the upper bound.
+  Nothing is known for 14, 16, and beyond. </p>
+<p>Anybody else? More results would be greatly appreciated. I am reminded of the
+  words of Tutte upon first seeing <a href="http://mathworld.wolfram.com/BlanusaSnarks.html">Blanusa
+    Snarks</a>.  &quot;I saw Blanusa's paper soon after it appeared.
+Alas, I did not understand the language, but the diagram made all clear!&quot; Here,
+although the source material was Japanese and Russian, everything was crystal clear. </p>
+<hr>
+<em><strong>References:
+</strong></em>
+<p class="Reference"> David Eppstein, "Kabon Triangles." <a href="http://www.ics.uci.edu/%7Eeppstein/junkyard/triangulation.html" class="Hyperlink"><tt>http://www.ics.uci.edu/~eppstein/junkyard/triangulation.html</tt></a>. </p>
+<p class="Reference"> Martin Gardner, <i><a href="http://www.amazon.com/gp/product/0883855453/ref=ase_mathpuzzlecom/" class="Hyperlink">Wheels,
+      Life, and Other Mathematical Amusements.</a></i> New York: W. H. Freeman, pp.
+      170-171 and 178, 1983. </p>
+<p class="Reference"> Branko Grünbaum, <i><a href="http://www.amazon.com/gp/product/0387404090/ref=ase_mathpuzzlecom/" class="Hyperlink">Convex
+      Polytopes, 2nd ed.</a></i> New York: Springer-Verlag, p. 400, 2003. </p>
+<p class="Reference"> S. Honma, "Kobon Triangles." <a href="http://www004.upp.so-net.ne.jp/s_honma/triangle/triangle2.htm" class="Hyperlink"><tt>http://www004.upp.so-net.ne.jp/s_honma/triangle/triangle2.htm</tt></a>. </p>
+<p class="Reference"><span class="Text">Viatcheslav Kabanovitch</span>, &quot;Kobon Triangle
+  Solutions.&quot; <span class="Text"><em>Sharada</em> (Charade, by the Russian puzzle
+  club Diogen), p. 1-2, June 1999. </span></p>
+<p class="Reference"> N. J. A. Sloane,  Sequences <a href="http://www.research.att.com/%7Enjas/sequences/A006066" class="Hyperlink">A006066</a>/M1334
+  and <a href="http://www.research.att.com/%7Enjas/sequences/A032765" class="Hyperlink">A032765</a> in "The
+  On-Line Encyclopedia of Integer Sequences."</p>
+<p>Eric W. Weisstein. "Kobon Triangle." From <a href="http://mathworld.wolfram.com/"><i>MathWorld</i></a>--A
+  Wolfram Web Resource. <a href="http://mathworld.wolfram.com/KobonTriangle.html">http://mathworld.wolfram.com/KobonTriangle.html</a></p>
+<hr>
+<a href="http://www.maa.org/news/mathgames.html"><b>Math Games
+archives</b></a>.
+<p>Comments are welcome. Please send comments to Ed Pegg Jr. at
+<a href="mailto:ed@mathpuzzle.com">ed@mathpuzzle.com</a>.</p>
+
+
+<p>Ed Pegg Jr. is the webmaster for <a href="http://www.mathpuzzle.com/">mathpuzzle.com</a>.
+  He works at Wolfram Research, Inc. as an associate editor of <i><a href="http://mathworld.wolfram.com/">MathWorld</a></i>. 
+  <!-- START MAA FOOTER -->
+<!-- START MAA FOOTER -->
+</p>
+
+
+
+<iframe name="pagefooter" src="/style/footeriframe.htm" frameborder="0" scrolling="no" width="100%">Copyright
+2006 The Mathematical Association of America. Please send comments, suggestions,
+or corrections about this page to
+webmaster@maa.org.</iframe>
+<!-- END MAA FOOTER -->
+
+</body>
+</html>

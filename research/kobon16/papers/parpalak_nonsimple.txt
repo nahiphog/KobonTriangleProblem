@@ -1,0 +1,3307 @@
+
+===== PAGE 1 =====
+NON-SIMPLE ARRANGEMENTS OF LINES
+AND PSEUDOLINES WITH MANY TRIANGLES
+ROMAN PARPALAK AND DENIS UTKIN
+Abstract. We study affine arrangements of an even number n of lines and
+pseudolines with many triangles. For simple ones, Blanc’s bound limits the
+number of triangular faces to ⌊n(n − 5/2)/3⌋. Adapting the Bartholdi–Blanc–
+Loisel doubling to the even case, we construct an infinite series of arrangements
+of n = 6 · 2t + 2 (8, 14, 26, 50, . . .) straight lines with two triple points and
+(n(n − 5/2) + 1)/3 triangles, one more than the simple bound allows.
+We obtain exhaustive enumerations of triangle-maximal pseudoline arrange-
+ments, simple or not, for even n ≤ 12. For n = 6, 8, 10, 12, 14 the maxi-
+mum number of triangles, for both lines and pseudolines, is 7, 15, 25, 38, 54;
+for n = 8, 12, 14 every optimal arrangement has multiple points. All optimal
+arrangements for even n ≤ 12 are realizable by straight lines, except two ar-
+rangements of 10 pseudolines, which are not stretchable. For the odd value
+n = 11, no arrangement with 33 triangles exists even with multiple points.
+We also obtain even arrangements by adding a line to odd ones. For n ≡ 2
+(mod 6) this again gives one triangle more than the simple bound, in pseudo-
+lines up to n = 44 and in straight lines for n = 20 and n = 32. Doubling these
+pseudoline arrangements gives members of the series 18 · 2t + 2 and 30 · 2t + 2
+with the same excess, up to n = 146 and n = 242, respectively; those with
+n = 38 and n = 74 are realizable by straight lines.
+These results lead us to conjecture that an arrangement of an even number
+n of pseudolines has at most ⌊n(n − 2)/3⌋−⌊n/6⌋ triangles.
+1. Introduction
+1.1. Background. Line and pseudoline arrangements with many triangular faces
+have been studied by several authors. In the affine setting this is the Kobon triangle
+problem [1, 2], which asks for the maximum number of triangular faces determined
+by n lines in the plane. A brief survey of the literature and the basic notions is
+given in our previous paper [3], which deals with enumeration and classification
+algorithms for triangle-maximal affine arrangements of an odd number of pseudo-
+lines. There we also proved that the enumeration algorithms miss no arrangements,
+obtained the exhaustive enumeration for n = 27 pseudolines, and found examples
+up to n = 93.
+The even case turned out to be harder: its arrangements have a more compli-
+cated structure, and, unlike in the odd case, no known upper bound for arbitrary
+arrangementsmatchestheknownexamplesforany n≥ 6. Considertheboundsfirst.
+Roudneff [4] proved that the number p3 of triangles in a projective arrangement A
+of N pseudolines satisfies
+p3(A) ≤
+⌊N(N − 1)
+3
+⌋
+, N ≥ 9. (1.1)
+Date: November 2, 2026.
+Email: roman@parpalak.com (R.Parpalak), ud1@mail.ru (D.Utkin).
+1
+arXiv:2611.03096v1  [math.CO]  2 Nov 2026
+===== PAGE 2 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 2
+Felsner and Kriegel claim that the proof can be adapted to the affine case [5,
+Theorem 2(3)]. This gives a bound on the number a3 of triangles in an affine
+arrangement A of n pseudolines:
+a3(A) ≤
+⌊n(n− 2)
+3
+⌋
+. (1.2)
+Both bounds are stated for arbitrary pseudoline arrangements. For simple ar-
+rangements, which have no point where three or more pseudolines cross (multiple
+points), (1.2) follows from an elementary segment count [3, Subsection 2.3]. The
+other n− 1 pseudolines cut each pseudoline into n− 2 bounded segments, and
+each segment is a side of at most one triangle. Let u(A) be the number of unused
+segments, which are sides of no triangle. Counting all segments gives
+3a3(A) + u(A) = n(n− 2), (1.3)
+which implies (1.2).
+For odd n, some simple arrangements have no unused segments and attain (1.2)
+without rounding. Such arrangements are called perfect. By divisibility, they can
+exist only for n ≡ 3, 5 (mod 6). Their triangles alternate along every pseudoline,
+and the alternation is consistent across the whole arrangement: in a checkerboard
+coloring, all triangles are black and all other faces are white [3, Lemma 2.2].
+In a simple arrangement with even n, the alternation cannot propagate: for
+every pseudoline ℓ, some other pseudoline has an unused segment with an endpoint
+on ℓ [6, Proposition 2.3]. Each such segment serves at most two pseudolines, so
+u≥n/2. This gives Blanc’s bound [6, Corollary 2.4]:
+a3(Asimple) ≤
+⌊
+n
+(
+n− 5 2 )
+3
+⌋
+=
+
+
+
+n
+(
+n− 5 2 )
+3 , n≡ 0, 4 (mod 6)
+n
+(
+n− 5 2 ) − 2
+3 . n≡ 2 (mod 6)
+(1.4)
+Compared with (1.2), the bound (1.4) loses n/6 triangles, up to rounding, to the
+n/2 unavoidable unused segments.
+In the even case, however, one can no longer restrict attention to simple arrange-
+ments. Two examples were already known in which multiple points yield an extra
+triangle. The arrangement of n = 8 lines in Figure 1 has 15 triangles, while (1.4)
+allows only 14. For n = 12, an arrangement found by Kabanovich [7] attains (1.4)
+with 38 triangles, although no simple arrangement has 38 triangles (see Table 4).
+We found a third example, n = 14 with 54 triangles, and it was the starting point of
+this work. Maiorana [8] found it independently while this paper was in preparation.
+Still, none of these examples attains the general bound (1.2), and the literature
+gives no intermediate bound for non-simple arrangements.
+Thus in the even case triangles cannot be packed with the unbroken alternation
+of perfect arrangements: parity or multiple points break it. The breaks are reflected
+in the gap between (1.2) and the known examples, which grows with n. They also
+affect the computer search: in the perfect case a branch can be discarded at the
+first break of the alternation, whereas in the even case the search has to work with
+a budget on the number of triangles (cf. [3, Section 3]).
+A further difficulty of the even case is that the known infinite series of even
+line arrangements are obtained from odd ones [9, 10] by adding a line far from all
+intersection points [10, 6, 11], and they do not exceed (1.4). No construction was
+previously known that takes an even arrangement as input. The known odd series
+===== PAGE 3 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 3
+are 2·2t+1, 6·2t+1, 14·2t+1 [10] and 18·2t+1, which we found earlier [12]. Iterative
+doubling [10], on which these series are based, takes a suitable arrangement of an
+odd number n of lines and produces an arrangement of 2n− 1 lines.
+1.2. Overview of results. This paper is concerned with maximizing the num-
+ber a3(A) of triangular faces in the even case, over simple and non-simple affine
+arrangements of pseudolines and of straight lines.
+We adapt iterative doubling to an even number of lines and apply it to an
+arrangement of n = 8 lines. The adaptation temporarily removes one line, applies
+doubling as many times as needed, and puts the line back. This procedure gives an
+infinite series of arrangements Ct of n = 6 · 2t + 2 lines with one triangle more than
+(1.4) allows:
+a3(Ct) = n
+(
+n− 5 2 ) + 1
+3 = n
+(
+n− 5 2 ) − 2
+3 + 1.
+The series contains arrangements of n = 8, 14, 26, 50,... lines with a3 = 15, 54,
+204, 792,... triangles. This series (Theorem 2.1, proved in Section 2) constitutes
+the main part of our results.
+Section 3 describes a computer search for pseudoline arrangements, possibly with
+multiple points. Its results include exhaustive enumerations for n = 6, 8, 10, 12 and
+a proof that no arrangement of n = 14 pseudolines has a3 > 54. This verifies that
+the maximum numbers of triangles for these n are 7, 15, 25, 38, 54. The result
+extends to straight lines: these maxima are attained by the line arrangements
+mentioned above and by other known ones. We also checked that no arrangement
+of n = 11 pseudolines has a3 = 33, simple or not.
+Section 4 describes augmentation, which produces arrangements of an even num-
+ber of pseudolines from odd ones. Augmenting perfect arrangements of n− 1 pseu-
+dolines gives arrangements that attain (1.4) for n ≡ 0, 4 (mod 6). For n ≡ 2
+(mod 6), augmentation can exceed (1.4) by one, like the series above. We found
+such augmentations for n = 8, 14, 20, 26, 32, 38, 44.
+We found realizations by straight lines of all arrangements, up to isomorphism,
+given by the exhaustive enumerations of Section 3 for even n, except two arrange-
+ments of n = 10 pseudolines. These two are not stretchable (verified by the method
+of biquadratic final polynomials [13]). Line realizations of augmented arrangements
+(Section 4) of n = 20 and n = 32 pseudolines with 117 and 315 triangles were found
+as well. All these line arrangements are collected in Appendix B.
+We also applied the doubling of Section 2 to pseudolines. Starting from the
+augmented arrangements with n = 20 and n = 32 (Figures B.7 and B.9), we
+obtained the members with t≤ 3 of the pseudoline series 18 · 2t + 2 and 30 · 2t + 2,
+up to n = 146 and n = 242. Each of them exceeds (1.4) by one. The members with
+n = 38 and n = 74, with 450 and 1764 triangles, are also realizable by straight lines
+(Figure B.10 and Table B.4).
+These results lead us to conjecture that every arrangement of an even number n
+of pseudolines satisfies
+a3 ≤
+⌊n(n− 2)
+3
+⌋
+−
+⌊n
+6
+⌋
+=
+
+
+
+n(n− 5 2 )
+3 , n≡ 0, 4 (mod 6)
+n(n− 5 2 ) + 1
+3 . n≡ 2 (mod 6)
+(1.5)
+Section 5 discusses the results and the conjecture.
+===== PAGE 4 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 4
+2. An infinite series of arrangements of 6 · 2t + 2 straight lines
+We now construct an infinite series of arrangements of an even number of lines.
+The starting arrangement of the series has N0 = 8 lines and two triple points.
+The other arrangements are obtained from it by temporarily removing one line,
+applying the Bartholdi–Blanc–Loisel doubling [10] the required number of times,
+and restoring the removed line.
+In the notation of [10], n has a special meaning: it is the number of added lines.
+To avoid confusion, in this section, unlike the others, the number of lines in an
+arrangement is always denoted by N. An arrangement A of N straight lines in the
+affine plane is a set of N distinct lines, no two of which are parallel. The multiplicity
+of a point is the number of lines of the arrangement passing through it. A point of
+multiplicity 2 is called simple, and a point of higher multiplicity is called multiple.
+An arrangement is simple if all its intersection points are simple.
+The lines divide the plane into faces. A face is triangular if it is bounded and its
+sides lie on exactly three lines of the arrangement. We denote by a3(A) the number
+of triangular faces of the arrangement A.
+Theorem 2.1. For every integer t≥ 0 there exists an arrangement Ct of
+Nt = 6 · 2t + 2 (2.1)
+lines with two triple points and exactly
+a3(Ct) = Nt(Nt − 5 2 ) + 1 3 (2.2)
+triangular faces.
+2.1. The starting arrangement. Fix an arbitrary integer t ≥ 0 for which the
+theorem is to be proved. For the intermediate values s, 0 ≤s≤t, set
+ns = 6 · 2s.
+Consider the eight lines given by the equations
+R : y = x−δ, Y0 : y = 0,
+L1 : y = −1 2 ( x + √ 3 ) , L2 : y = −η ( x + 1√ 3 ) ,
+L3 : y = η
+(
+x− 1√ 3 ) , L4 : y = 2 5 ( x− √ 3 ) ,
+L5 : y = u(ε,η)(x + ε), L6 : y = v(ε)(x−ε).
+(2.3)
+These equations have three free parameters. We tie them to the target value t:
+ε = 1 4nt , η = 3 √ 3 n6 t, δ = 2n6 t. (2.4)
+The remaining two dependent parameters u(ε,η) and v(ε) are defined as follows:
+u(ε,η) = − 4η 2η− 3 + ε √ 3(2η + 1), v(ε) = 4
+√
+3√
+3 + 9ε. (2.5)
+With these equations, the eight lines form an arrangement with 15 triangular
+faces (Figure 1). The line Y0 is horizontal, and the lines L1,...,L6 intersect it at
+the points x = ±ε, tan(±π/6), tan(±2π/6), as the doubling requires [10, Prop. 3.1].
+Theparameterεsatisfiestheconditionunderwhichthedoublingcanbeiterated[10,
+Remark 3.2]. The slopes of L1,L4 are fixed and equal to −1/2, 2/5, respectively.
+===== PAGE 5 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 5
+P
+Q
+L1
+Y0
+L4
+R
+L5 L2 L3 L6
+R L6 L3 L2 L5
+L4
+Y0
+L1
+Figure 1. The starting arrangement (2.3), with 15 triangular
+faces (5 of them R-triangles, hatched) and two triple points P
+and Q. The values of ε,η,δ differ from (2.4) for readability, but
+the order of intersection points on each line is the same.
+The slopes of L2,L3 are set by (2.4) and depend on t. The slopes (2.5) of L5,L6
+are chosen so that three lines meet at each of two points:
+P = L1 ∩L4 ∩L6, Q = L1 ∩L3 ∩L5.
+The parametersη,δ ensure that aftertiterations of the doubling all new intersection
+points lie on one side of the line R. This line plays a special role: removing it before
+the doubling makes the doubling possible, and afterwards the line is restored. We
+call a triangular face with a side on R an R-triangle, and write r(·) for the number
+of R-triangles of an arrangement.
+All lines in (2.3) have finite slope, that is, none of them is vertical. Therefore
+the order of the intersection points along any line of the arrangement is uniquely
+determined by the order of their x-coordinates, and below the words “to the right”
+and “rightmost” refer to comparing x-coordinates.
+===== PAGE 6 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 6
+Lemma 2.2. The starting arrangement has exactly 15 triangular faces, and 5 of
+them are R-triangles. After the line R is removed, the arrangement
+A0 = {Y0,L1,...,L6}
+has exactly two triple points P and Q (and no other multiple points) and 10 trian-
+gular faces.
+Proof. Figure 1 illustrates the statement, which is verified in Appendix A.5. □
+We construct the arrangements A1,...,At recursively. The arrangement A0 has
+been defined above. The arrangement As+1 is obtained from As by adding the ns
+lines Mj given by the conditions of [10, Prop. 3.1] with n = ns. By construction,
+As consists of ns+1 lines. The line R is not used in the doublings; after t doublings,
+we add it to At. This gives the required arrangement Ct:
+Ct = At ∪{R},
+containing Nt = nt +2 lines (2.1), for which we prove the statement of the theorem.
+2.2. The doubling step. Let n be even, and let the arrangement
+A = {Y0,L1,...,Ln}
+be obtained at one of the steps of the construction. Choose coordinates in which
+Y0 : y = 0, Li : y = mi(x−ai).
+The added lines are those of [10, Prop. 3.1]:
+Mj : y = µj (x−bj) , bj = tan βj, βj = −π 2 + ( j− 1 2 )π n,
+µj = −mmin n10
+(
+sin(2βj) + 1 n6bj
+)
+, mmin = min 1≤i≤n |mi|, j = 1,...,n.
+(2.6)
+The factor −1 in µj is the sign σ of [10, Prop. 3.1], which equals −1 when Ln−1 and
+Ln meet below Y0, as L5 and L6 in (2.3) do. The result of the first doubling step
+is shown in Figure 2. From now on, the indices i and j always run over 1,...,n.
+The subscript of Li, ai, mi refers to an old line, and the subscript of Mj, bj, βj, µj
+refers to a new one. Below we compare mmin for different arrangements, so where
+confusion is possible, we add the arrangement as an argument: mmin(A).
+The lines L1,...,Ln−2 are numbered in increasing order of their x-intercepts, so
+that a1 <···<an−2. The lines Ln−1,Ln form the special pair. The doubling step
+imposes the following conditions on A:
+(D1) the x-intercepts form the grid
+{a1,...,an−2} =
+{
+tan kπ n : 1 ≤|k|≤ n 2 − 1 } ,
+− 1 n <an−1 < 0 <an < 1 n, (2.7)
+in particular, an−2 = cot(π/n);
+(D2) the slopes of the special pair satisfy mn−1 < 0 <mn;
+(D3) each of the n− 1 bounded segments of Y0 is a side of exactly one triangular
+face of A, and the faces on consecutive segments lie on opposite sides of Y0.
+Under (D1) and (D2), the point Ln−1 ∩Ln lies below Y0, and its x-coordinate lies
+in the interval (an−1,an).
+===== PAGE 7 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 7
+L1
+M5
+M4
+M6
+Y0
+M1
+M3
+M2
+L4
+R
+L5 L2 L3 L6
+R L6 L3 L2 L5
+L4
+M2
+M3
+M1
+Y0
+M6
+M4
+M5
+L1
+Figure 2. The starting arrangement after the doubling step (2.6),
+with 54 triangular faces (8 of them R-triangles); the triple points
+are preserved. The slopes µj are larger in absolute value than
+in (2.6), since with the actual values the strip (2.16) would be
+indistinguishable at this scale, but the order of intersection points
+on each line is the same.
+Lemma 2.3 (doubling step). Let n ≥ 2 be even, and let A be a not necessarily
+simple arrangement satisfying (D1)–(D3). Then
+B = A∪{M1,...,Mn}
+preserves all multiple points of A together with their multiplicities, has no new
+multiple points, and satisfies
+a3(B) = a3(A) + n2.
+The arrangement B satisfies (D3) with 2n in place of n. If, in addition,
+|an−1|< 1 2n, |an|< 1 2n, (2.8)
+then B (after relabeling its lines) satisfies (D1)–(D3) with 2n in place of n. Finally,
+mmin(B) < 2 mmin(A) n10 <mmin(A). (2.9)
+===== PAGE 8 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 8
+Proof. The computations in items 1–4 of the proof of [10, Prop. 3.1] rely only on the
+equations of the lines: on condition (2.7), on the signs of the slopes of the special
+pair,1 and on formulas (2.6). These computations do not use the simplicity of the
+arrangement. Therefore the estimates [10, (3)–(9)], the case analysis 3a–3c, and
+the resulting strict order of the intersection points on each line Mj remain valid for
+our A. We restate the results of these computations as the following inequalities.
+First, by [10, (6)],
+|y(Li ∩Mj)|< 3mmin n9 , |x(Li ∩Mj) −ai|< 3 n9 . (2.10)
+Second, by [10, (5)], the y-coordinates of the old intersection points off Y0 are
+bounded away from zero:
+|y(Li ∩Lj)|> mmin n , {i,j}̸= {n− 1,n}, (2.11)
+where the special pair Ln−1,Ln is excluded from the estimate because the y-
+coordinate of Ln−1 ∩Ln can be arbitrarily close to zero. Third, the case analysis
+3a–3c and the estimates [10, (7)–(9)] give the following:
+x(Mi ∩Mj) =
+
+
+
+0, βi + βj = 0 (case 3a),
+−n6 sin(2βi), βi + βj = ±π/2 (case 3b),
+tan(βi + βj) + θij, otherwise (case 3c),
+(2.12)
+where in case 3c
+|tan(βi + βj)|< n π, 3 n8 <|θij|< 1 n2 , sgn θij = sgn ( (βi + βj)βiβj ) . (2.13)
+Hence
+|x(Mi ∩Mj)|≤n6. (2.14)
+Fourth,
+x(Mj ∩Ln−1) <an−1 < 0 <an <x(Mj ∩Ln). (2.15)
+Indeed,
+x(Mj ∩Ln) −an = µj (an −bj) mn −µj .
+The denominator is positive: |µj| < 2mmin/n10 < mmin ≤ mn by [10, (3)]. Both
+factors µj and an −bj in the numerator have the sign of −bj. For µj this is [10,
+(3)] (for σ = 1 the values µj and bj have the same sign, and here σ = −1). For
+an −bj it follows from |bj|≥ tan π 2n > 1 n > |an|. The computation for Ln−1 is
+similar. Together with the signs of the slopes mn−1 < 0 < mn, this implies that
+the new lines intersect the special pair strictly above Y0.
+Moreover, by [10, (3)], |bj| < 2n/π and |µj| < 2mmin/n10. The point Mi ∩Mj
+lies on Mj, and its y-coordinate equals µj(x−bj), where x = x(Mi ∩Mj). For
+1However, item 4 of [10, Prop. 3.1] needs a correction. There the signs of the slopes of the
+special pair are derived from the position of the point Ln−1 ∩ Ln relative to Y0. But the position
+of this point does not determine them: the two lines can also meet on that same side of Y0 when
+their slopes have the same sign (then the x-coordinate of their intersection point lies outside
+(an−1, an)). Therefore the signs mn−1 < 0 < mn are included in the hypotheses of the lemma as
+(D2), and everything the proof of [10, Prop. 3.1] derives from the signs, namely x(Mj ∩ Ln−1) <
+0 < x(Mj ∩ Ln), follows from the inequalities (2.15) proved below.
+===== PAGE 9 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 9
+n≥ 2 we have |x−bj|≤|x| + |bj|<n6 + 2n/π < 2n6, and therefore
+|y(Mi ∩Mj)| = |µj||x−bj|< 2mmin n10 · 2n6 = 4mmin n4 .
+Since 4/n4 < 1/n and 3/n9 < 1/n for n ≥ 2, all intersection points involving at
+least one line Mj lie in the strip
+|y|< mmin
+n . (2.16)
+The threshold mmin/n is the same as in (2.11). It separates the region where the
+old intersection points remain from the region where the new points appear.
+Extending [10] to the non-simple case requires three more checks.
+Old multiple points are preserved. Condition (2.7) gives n distinct points Li∩Y0,
+so all intersection points on Y0 are simple, and every multiple point of A has the
+form Li ∩Lj. By (2.11), it lies outside the strip (2.16). This holds for Ln−1 ∩Ln
+as well: this point lies below Y0, so if it is multiple, it equals Lk ∩Ln−1 for some
+k /∈{n− 1,n}, and (2.11) applies. All intersection points on the new lines lie in
+the strip, so no new line passes through a multiple point of A, and these points are
+preserved together with their multiplicities.
+No new multiple points appear. A multiple point of B on a new line Mj would
+mean that two intersection points on Mj coincide. But item 4 of the proof of [10,
+Prop.3.1](with (2.15)inplaceofthesignsofthespecialpair)placestheintersection
+points of Mj with all other lines of B at pairwise distinct x-coordinates. Also,
+Ln−1 ∩Ln is the only old intersection point off Y0 that may lie in the strip (2.16).
+Its x-coordinate lies in the interval (an−1,an), so by (2.15) no new line passes
+through it.
+Multiple points do not affect the triangle count. By (2.11), the strip (2.16) con-
+tains no old intersection points except the n intersection points on Y0 and possibly
+Ln−1 ∩Ln. The new lines enter only the faces of A that have a side on Y0.2 By
+(2.10), the new lines intersect the old ones in the 3/n9-neighborhoods of the points
+ai = x(Li∩Y0). By (D3), the triangles with a side on Y0 alternate between the two
+sides of Y0, as they automatically do in a simple arrangement. Therefore inside the
+strip the arrangement looks the same as in the simple case, and the count from the
+last paragraph of the same proof carries over unchanged: the new lines cut only the
+n− 1 triangles with a side on Y0, and each of them is replaced by n + 1 triangles;
+another n triangles appear at the two far ends of the strip; there are no other new
+triangles, and the remaining old ones are preserved.3 Consequently,
+a3(B) = a3(A) − (n− 1) + (n− 1)(n + 1) + n = a3(A) + n2.
+2In [10] this is stated with reference to estimates (5) and (6), which do not take the point
+Ln−1 ∩ Ln into account. For L ∈{Ln−1, Ln} this point lies below Y0, while by (2.15) Mj meets
+L above Y0; for any other line L through this point, the point is multiple and lies outside the strip
+(see above). Hence inside the strip every line of A meets Mj on an edge ending on Y0, so every
+face that Mj enters has a side on Y0.
+3Strictly speaking, only n − 2 of the triangles with a side on Y0 disappear. The triangle
+Y0Ln−1Ln bounded by the special pair is not replaced but remains a face of B. It lies below Y0,
+while by (2.15) the new lines intersect Ln−1 and Ln above Y0 and intersect Y0 outside the interval
+[an−1, an], since |bj | > 1/n. Hence no new line crosses its boundary, and therefore no new line
+enters it. However, n new triangles are formed between the lines of the special pair, so this remark
+does not affect the triangle count. Also, in the intuitive picture (Figure 2), where Y0 “thickens”
+into the set {Y0, M1, . . . , Mn}, this preserved triangle does not differ from the disappearing ones.
+===== PAGE 10 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 10
+The argument that each bounded segment of Y0 is a side of at least one triangular
+face of B also carries over. A segment cannot be a side of two such faces, since both
+its endpoints are intersection points of multiplicity 2 (see Lemma C.2). Suppose
+that the triangles on two consecutive segments of Y0 lie on the same side of Y0.
+Both have a side on the line L through the common endpoint of the segments, and
+this side is the edge of L that starts at Y0 on that side. Hence the third vertex of
+both triangles is the other endpoint of this edge, and the three lines through the
+three consecutive intersection points on Y0 meet there. In B this is impossible: the
+points bj alternate on Y0 with the points a1,...,an−2, and the pair an−1,an lies
+between bj = ± tan π 2n, since tan π 2n > 1 n. So among any three consecutive points
+at least one lies on a new line, and the new lines have no multiple points.
+Finally,
+{a1,...,an−2}∪{b1,...,bn} =
+{
+tan kπ 2n : 1 ≤|k|≤n− 1 } .
+If (2.8) holds, then, after relabeling, an−1 and an remain the x-intercepts of the
+special pair, and the others, numbered in increasing order, satisfy (2.7) with 2n in
+place of n. Since the same two lines remain the special pair, condition (D2) and
+the sign σ = −1 are inherited. The estimate (2.9) follows from |µj| < 2mmin/n10,
+whose right-hand side is less than mmin for n ≥ 2. So the minimum mmin(B) is
+attained at one of the new lines. □
+Lemma 2.3 describes the doubling without the line R, as in [10]. When R is
+restored, the new lines also change the R-triangles, and we now count these changes.
+Since R lies far to the right, it cuts off triangles from pairs of lines that meet at
+their last intersection point.
+We call a pair of lines of an arrangement a right wedge (Figure 3) if their common
+point (the apex) is the rightmost intersection point on each of them. Beyond this
+point, neither line meets any other line of the arrangement. By (2.7), the rightmost
+intersection point of the old lines Li with Y0 has x-coordinate an−2 = cot(π/n).
+For the count of R-triangles, the doubling step imposes two more conditions on A:
+(W1) (Y0,Ln−2) is a right wedge of A;
+(W2) no R-triangle of A∪{R}, except the triangle ∆n bounded by R, Y0, and
+Ln−2, meets the strip (2.16).
+M6
+Y0
+R
+Figure 3. The R-triangle at the point R∩Y0 in Figure 2 (n = 6),
+enlarged. The line R cuts it off from the right wedge (Y0,M6).
+This is the triangle ∆12 of (W2) at the next step, with M6 in the
+role of L10.
+The following lemma lists the right wedges of B that involve a new line, for n≡ 0
+(mod 4). In our series, this case covers all iterations with s ≥ 1: ns = 6 · 2s ≡ 0
+(mod 12). The only remaining case s = 0 (that is, n = 6) is treated in Lemma A.8.
+===== PAGE 11 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 11
+Lemma 2.4. Let n ≥ 8, with n ≡ 0 (mod 4), let the arrangement A satisfy
+(D1)–(D3) and (W1), let the slope of the line Ln−2 be negative, and let B =
+A∪{M1,...,Mn}. Then the right wedges of B that involve at least one new line
+are exactly the pairs
+(Mi,Mn/2+1−i), 1 ≤i≤ n 4 , (2.17)
+(Mi,M3n/2−i), n 2 <i< 3n 4 , (2.18)
+(Ln−2,M3n/4), (Y0,Mn). (2.19)
+There are n/2 + 1 of them, and each new line belongs to exactly one. Moreover, B
+satisfies (W1) with 2n in place of n and Mn in the role of L2n−2.
+Proof. Among all pairs of new lines (Mi,Mj), i̸= j, consider those with βi + βj =
+±π/2. By (2.6), βi + βj = −π + (i + j− 1)π/n, so
+βi + βj = −π/2 ⇐⇒ i + j = n/2 + 1, (2.20)
+βi + βj = π/2 ⇐⇒ i + j = 3n/2 + 1. (2.21)
+Each of these equalities implies bibj = 1 and sin(2βi) = sin(2βj). For such values
+the slopes µi and µj differ only in the term with n−6. Hence the angle between
+the lines Mi,Mj is small, and they intersect far from the other intersection points
+of the arrangement. We call such a pair almost parallel. It corresponds to case 3b
+of [10, Prop. 3.1], and by (2.12) x(Mi ∩Mj) = −n6 sin(2βi).
+For a pair of lines satisfying (2.20), both βi and βj are negative, so sin(2βi) < 0
+and x(Mi∩Mj) > 0. Together with the inequality |sin(2βi)|>π/2n from [10, (3)],
+this gives x(Mi ∩Mj) > πn5/2 > n5. For a pair of lines satisfying (2.21), both
+βi and βj are positive, and a similar estimate gives x(Mi ∩Mj) < −n5, so these
+intersection points lie far to the left and are not the rightmost points on their lines.
+Let βi < 0, that is, i ≤ n/2. Then Mi has an almost parallel partner Mj with
+βj determined by (2.20): j = n/2 + 1 −i, and j ̸= i, since n/2 + 1 is odd for n≡ 0
+(mod 4). AllotherintersectionpointsofMi lieintheregion|x|<n: x(Mi∩Y0) = bi,
+x(Mi ∩Lk) is bounded by (2.10), and the bounds on the intersection points of Mi
+with the other new lines are given by cases 3a and 3c of [10, Prop. 3.1]. Therefore
+the intersection point Mi ∩Mj with x-coordinate greater than n5 is the rightmost
+on Mi. The angle βj is also negative, and the same argument applies to Mj: its
+partner from (2.20) is Mi. Hence the pairs (2.17) form right wedges. With (2.20),
+the condition i<j, which orders the lines in a pair and lists each pair once, reduces
+to i≤n/4.
+Now let βi > 0, that is, i > n/2. As shown above, for the almost parallel
+line Mj from (2.21) we have x(Mi ∩Mj) < −n5, so their intersection point lies
+far to the left. We look for the rightmost of the remaining intersection points on
+Mi. In case 3c of [10, Prop. 3.1], by (2.12) and (2.13), the intersection with a new
+line Mj has x = tan(βi + βj) + θj with 3/n8 < |θj| < 1/n2. In case 3a, it has
+exactly x = 0 = tan(βi + βj). The intersection with an old line Lk lies in the
+3/n9-neighborhood of the point ak by (2.10). The intersection with Y0 is exactly
+the point bi.
+Since βi > 0, the sums z = βi + βj lie in the interval (−π/2,π). For z∈ (π/2,π)
+the tangent is negative, and such points lie to the left of zero and hence to the
+left of an−2. On the interval (−π/2,π/2) the tangent increases, so the rightmost
+===== PAGE 12 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 12
+point corresponds to the largest sum in this interval. On the grid (2.6) the sums
+are spaced π/n apart, and the value z = π/2 corresponds to (2.21), that is, to
+the almost parallel partner, whose intersection point lies far to the left. Therefore
+the largest available sum is π/2 −π/n. It corresponds to the partner M3n/2−i (if
+3n/2 −i̸= i) and gives
+x(Mi ∩M3n/2−i) = tan
+(π
+2 − π n ) + θ = an−2 + θ, 3 n8 <|θ|< 1 n2 .
+Here we used tan(π/2 −π/n) = cot(π/n) = an−2. By (2.13), the sign of θ is the
+sign of the product (βi + βj)βiβj. For i≤n− 1 all three factors are positive, since
+we consider βi > 0, and βj = π/2 −π/n−βi > 0; for i = n we have βj < 0. Among
+the intersections of Mi with the new lines, the rightmost neighborhood is that of
+the point an−2. By (2.10), the intersection of Mi with the rightmost old line Ln−2
+falls into the neighborhood of the same point (for the other old lines Lk we have
+ak <an−2). Within this neighborhood, for i≤n− 1 the intersection with M3n/2−i
+lies farther to the right, since its offset θ is greater than 3/n8, while the offset of
+the point Mi∩Ln−2 is less than 3/n9 in absolute value. It remains to take the line
+Y0 into account. Its intersection point with Mi has x-coordinate bi and lies in none
+of the neighborhoods listed, so it has to be compared with an−2 separately. The
+values bi increase with i. For i<n we have
+an−2 −bi ≥an−2 −bn−1 = cot π n − cot 3π 2n = sin(π/2n) sin(π/n) sin(3π/2n) ≥ sin π 2n ≥ 1 n,
+so the point Mi ∩Y0 lies to the left of the neighborhood of an−2 and is not the
+rightmost point on Mi. For i = n, by the identity cot(x/2) = cot x + 1/ sin x,
+bn = cot π 2n = an−2 + 1 sin(π/n) >an−2 + n π, (2.22)
+so on the line Mn the point Mn ∩Y0 is the rightmost. It is the rightmost on
+Y0 as well: the other intersection points on Y0 have x-coordinates bj < bn and
+ak ≤an−2 <bn. Hence (Y0,Mn) is a right wedge, the second pair in (2.19).
+The argument with the partner M3n/2−i has one exception, i = 3n/4, when
+3n/2 −i = i and there is no partner with the sum π/2 −π/n. The next available
+sum π/2 − 2π/n gives only x ≤ cot(2π/n) + 1/n2. This is to the left of the
+neighborhood of an−2, which has radius less than 1/n2, since
+an−2 − cot 2π n = 1 sin(2π/n) ≥ 1.
+Therefore on the line M3n/4 the rightmost intersection point is the one with the old
+line Ln−2.
+Thus the rightmost intersection point on Mi is the one with the line M3n/2−i
+for i /∈{3n/4,n}, with Ln−2 for i = 3n/4, and with Y0 for i = n. Accordingly, the
+right wedges are the pairs (2.18) and the two pairs (2.19). For the pairs (2.18), the
+argument above suffices: both lines have indices greater than n/2, and the common
+point of the pair is the rightmost on each of them. The pair (Y0,Mn) has also been
+checked on both lines.
+We check that the common point of the pair (Ln−2,M3n/4) is the rightmost on
+Ln−2 as well. By the hypothesis of the lemma,
+Ln−2 : y = ℓ(x−an−2), ℓ< 0.
+===== PAGE 13 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 13
+The new lines are almost horizontal compared with Ln−2: |µj|< 2mmin/n10 <|ℓ|
+by [10, (3)], since the minimum in mmin(A) is also taken over ℓ. Hence Ln−2 lies
+above each line Mj to the left of their common point and below it to the right. Let
+U = Ln−2 ∩M3n/4. The line Ln−2 meets Mk to the right of U only if Mk passes
+below M3n/4 at x = x(U). So it suffices to show that at x = x(U) the line M3n/4
+is the lowest of the new lines.
+By (2.6), the line Mj passes at height
+µj(an−2 −bj) = −mmin n10 Fj, Fj = ( sin(2βj) + 1 n6 tan βj ) (an−2 − tan βj) , (2.23)
+at x = an−2. By (2.10), |x(U) −an−2| < 3/n9, so between an−2 and x(U) the
+height of each new line changes by less than |µj|· 3/n9 < 6mmin/n19. Therefore
+M3n/4 is the lowest at x = x(U) if at x = an−2 it lies below every other new line
+by more than 12mmin/n19, that is, by (2.23), if
+F3n/4 −Fk > 12 n9 for all k̸= 3n 4 . (2.24)
+We split Fj = Gj + Hj according to the two terms in parentheses:
+Gj = sin(2βj) (an−2 − tan βj) , Hj = an−2 − tan βj n6 tan βj .
+For Gj we use the identity
+sin(2β)(an−2 − tan β) = sin(2β + π/n) sin(π/n) − 1. (2.25)
+By (2.6), 2βj + π/n = 2πj/n−π, so
+Gj = −sin(2πj/n) sin(π/n) − 1, (2.26)
+and the maximum over j corresponds to the minimum of sin(2πj/n), that is, to
+2πj/n = 3π/2:
+j = 3n 4 , βj = π 4 − π 2n,
+and the maximum equals 1/ sin(π/n) − 1. For j = 3n/4 ± 1 we have sin(2πj/n) =
+sin(3π/2 ± 2π/n) = − cos(2π/n), so the maximum exceeds the values at these
+indices by
+1
+sin(π/n) − 1 − cos(2π/n) sin(π/n) + 1 = 1 − cos(2π/n) sin(π/n) = 2 sin2(π/n) sin(π/n) = 2 sin π n ≥ 4 n.
+Since |an−2 − tan βj|< 3n/π <n [10, Prop. 3.1, item 2] and |tan βj| = |bj|>π/2n
+by [10, (3)],
+|Hj| = |an−2 − tan βj| n6 | tan βj| < n n6 · 2n π < 1 n4 .
+Therefore, for k̸= 3n/4,
+F3n/4 −Fk > 4 n − 2 n4 > 12 n9 ,
+which proves (2.24). Hence U is the rightmost point on Ln−2 among the intersection
+points with the new lines.
+The old intersection points on Ln−2 lie to the left of U. Indeed, F3n/4 > 0, since
+both factors in (2.23) are positive for β3n/4 = π/4 −π/2n. So M3n/4 passes below
+===== PAGE 14 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 14
+the point (an−2, 0) of Ln−2, and U lies to the right of an−2. By (W1), there are no
+old intersection points of A on Ln−2 to the right of an−2. Hence U is the rightmost
+intersection point of B on Ln−2, and the pair (Ln−2,M3n/4) is indeed a right wedge.
+Thus the rightmost intersection point is found for each new line, and the indices
+in (2.17)–(2.19) cover 1,...,n exactly once: (2.17) gives 1,...,n/2, (2.18) gives
+n/2 + 1,..., 3n/4 − 1 and 3n/4 + 1,...,n− 1, and (2.19) gives the remaining 3n/4
+and n. By Lemma 2.3, the new lines have no multiple points. Hence each of
+them has a single rightmost intersection point and belongs to at most one wedge.
+Therefore (2.17)–(2.19) are all the right wedges that involve at least one new line,
+and there are exactly n/2 + 1 of them.
+By (2.22), in (W1) the role of Ln−2 with an−2 = cot(π/n) passes to Mn with
+bn = cot(π/2n) (Figure 3). □
+Lemma 2.5. Let n≥ 6, with either n≡ 0 (mod 4) or n = 6, let the arrangement
+A satisfy (D1)–(D3), (W1), (W2), and let B = A∪{M1,...,Mn}. Suppose also
+that the slope of the line Ln−2 is at most 1/2 in absolute value, negative for n≡ 0
+(mod 4) and positive for n = 6, and that the line R has the form y = x−δ with
+δ≥ 2n6. Then ∆n is a face of A∪{R}, and in B∪{R} it is replaced by exactly n/2+1
+new R-triangles, while all other R-triangles of A∪{R} remain faces. Consequently,
+r(B∪{R}) = r(A∪{R}) + n 2 .
+Moreover, B satisfies (W2) with 2n in place of n and Mn in the role of L2n−2.
+Proof. By Lemma 2.4 for n ≡ 0 (mod 4) and by Lemma A.8 for n = 6, the right
+wedges of B that involve at least one new line are the n/2 + 1 pairs (2.17)–(2.19)
+and (A.7), respectively, and each new line belongs to exactly one of them. Other
+right wedges, formed only by old lines Li, give no new R-triangles, and we do not
+consider them.
+Step 1. The new R-triangles are exactly the triangles that R cuts off from these
+wedges. For each line D that belongs to a right wedge, x(R∩D) >n6. Indeed, by
+hypothesis R : y = x−δ with δ≥ 2n6, and the slopes of all lines in the wedges are
+at most 1/2 in absolute value: Y0 has slope zero, the slope of Ln−2 is bounded by
+the hypothesis of the lemma, and the new lines have |µj|< 2mmin(A)/n10 ≤ 1/n10
+by [10, (3)], since mmin(A) ≤|mn−2|≤ 1/2. The x-intercepts a in the equations of
+these lines are less than n in absolute value (they are bj or an−2), so
+x(R∩D) = δ−ma 1 −m ≥ δ−n/2 3/2 ≥ 4 3n6 − n 3 >n6.
+The apexes of the wedges in B have x-coordinates at most n6. For a pair of new
+lines, the apex is a point Mi ∩Mj, which satisfies (2.14). For the two pairs with
+an old line, the apex has x-coordinate less than n. For the pair with the line Ln−2,
+the apex is a point Ln−2 ∩Mj, and by (2.10) and [10, (4)]
+x(Ln−2 ∩Mj) <an−2 + 3 n9 = cot π n + 3 n9 < n π + 1.
+For the pair (Y0,Mn), the apex is the point Y0 ∩Mn, and by [10, (3)]
+x(Y0 ∩Mn) = bn = cot π 2n < 2n π .
+===== PAGE 15 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 15
+Both expressions are less than n for n≥ 6. Therefore R intersects the lines of the
+wedge (D,D′) on the rays to the right of the apex, and the three lines bound a
+nondegenerate triangle T.
+This triangle is a face of the arrangement B∪{R}. Indeed, the rays forming the
+wedge extend to the right from its apex Z = D∩D′ without crossing the other
+lines. Therefore a line D′′ of the arrangement can cross the sides of T on D and D′
+only at the apex Z itself. But only two lines pass through Z, since each of these
+wedges involves at least one new line Mj, and by Lemma 2.3 the new lines have
+no multiple points. Hence D′′ crosses the boundary of T at most once (possibly on
+the line R) and cannot cut off any part of T.
+Thus R closes each of the n/2 + 1 right wedges into a triangular face of B∪{R}.
+The same argument applies to the wedge (Y0,Ln−2) of A: its apex is simple, since
+all intersection points on Y0 are distinct by (2.7), and the slopes 0 and mn−2 are at
+most 1/2 in absolute value. Hence ∆n is also a face of A∪{R}, which proves the
+first claim of the lemma.
+There are no other new R-triangles. Indeed, a face of B∪{R} bounded by three
+lines of A∪{R} is also a face of A∪{R}, since adding lines only subdivides faces.
+Hence every new R-triangle has a side on some new line Mj. This side goes from
+the intersection point with some line D to the point Mj∩R, which lies to the right
+of all other intersection points on Mj. The side has no intersection points in its
+interior only if Mj ∩D is the rightmost intersection point on Mj. This point is
+simple by Lemma 2.3 and is the apex of the wedge containing Mj, so (D,Mj) is
+one of these wedges. Hence there are exactly n/2+1 new R-triangles. They replace
+the single face ∆n (its side on Y0 is crossed by Mn at the point bn >an−2), which
+gives an increase of n/2.
+Step 2. The old R-triangles other than ∆n remain faces. Let F be an R-triangle
+of A∪{R} other than ∆n, and suppose that a new line Mj enters the interior of
+F. The face F is convex and bounded, so Mj crosses its boundary at exactly two
+points. The side of F on R contains at most one of them, since Mj and R intersect
+once. Hence at least one of these two points lies on a side belonging to some line L
+of A. This point is the intersection point Mj ∩L, and by (2.16) it lies in the strip
+|y|<mmin(A)/n. But this point belongs to F, and by (W2) F does not meet this
+strip, a contradiction. Thus no new line enters the interior of F, and F remains a
+face of B∪{R}.
+Step 3. The new R-triangles other than ∆2n avoid the next strip, so (W2) is
+inherited. Let m′ = mmin(B), and let S be the strip |y|<m′/2n, that is, the strip
+(2.16) for B at the next step. For the old R-triangles the required condition already
+holds: by (2.9), m′ < mmin(A), so S is contained in the strip |y| < mmin(A)/n,
+which they do not meet by (W2).
+Now let T be a new R-triangle corresponding to a wedge (D,D′) other than
+(Y0,Mn). Its vertices are Z = D∩D′, R∩D, and R∩D′. Neither D nor D′
+coincides with Y0, so the point D∩Y0 = (aD, 0) is one of the intersection points
+on D, and Z is the rightmost of them. The vertex Z is simple, so Z ̸= D∩Y0 and
+x(Z) > aD. Similarly, x(Z) > aD′ . Therefore both factors in parentheses in the
+equality
+y(Z) = mD
+(
+x(Z) −aD
+)
+= mD′
+(
+x(Z) −aD′
+)
+are positive, so the slopes mD and mD′ have the same sign. Denote this sign by τ,
+so that τy(Z) > 0. Further, x(R∩D) >n6 >n>|aD| by the estimate of Step 1,
+===== PAGE 16 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 16
+so τy(R∩D) > 0, and the same holds for D′. Thus all three vertices of T lie on
+the same side of Y0.
+We estimate their distance from Y0. The slopes of both lines of the wedge are
+at least m′ in absolute value (both lines differ from Y0) and at most 1/2 by the
+estimate of Step 1, so 1 −mD ∈ [1/2, 3/2] and
+⏐⏐y(R∩D) ⏐⏐ = |mD| (δ−aD) 1 −mD ≥ 2 m′ (2n6 −n) 3 > m′n6,
+and the same holds for D′. For the vertex Z, we take the line of the wedge that is
+new: each of the n/2 + 1 wedges except (Y0,Mn) involves a line Mj with j ≤n− 1.
+The point Mj ∩Ln−2 lies on Mj, and Z is the rightmost intersection point on Mj,
+so by (2.10)
+x(Z) ≥ x(Mj ∩Ln−2) > an−2 − 3 n9 .
+The values bj = tan βj increase with j, so bj ≤bn−1 = cot 3π 2n and
+x(Z) −bj > cot π n − cot 3π 2n − 3 n9 = sin π 2n sin π n sin 3π 2n − 3 n9 > 2n 3π2 − 3 n9 > n 16,
+where we used sin x > 2x/π on (0,π/2) for the numerator and sin x < x for the
+denominator. Hence
+|y(Z)| = |µj|
+(
+x(Z) −bj
+)
+> m′n 16 .
+Both bounds, m′n6 and m′n/16, exceed m′/2n for n≥ 6, so all three vertices of T
+lie in the half-plane τy ≥ m′/2n. This half-plane is convex, so the whole triangle
+T lies in it and does not meet the strip S.
+The triangle ∆2n = RY0Mn, by contrast, meets the strip S: two of its vertices,
+R∩Y0 = (δ, 0) and Y0 ∩Mn = (bn, 0), lie on the line Y0 itself. □
+We need to count the triangular faces of the arrangement As∪{R}. Lemma 2.6
+below shows that the line R cuts no triangular face of As. Then the numbers of
+triangular faces of As and of R-triangles can simply be added.
+Lemma 2.6. For each 0 ≤s≤t, the line R passes through no intersection point
+of As and has no common points with the interior of any triangular face of As.
+Consequently, adding R preserves the multiplicities of all points, all triangular faces
+of As remain faces of As ∪{R}, and
+a3(As ∪{R}) = a3(As) + r(As ∪{R}). (2.27)
+Proof. Denote by V = L2 ∩L3 the intersection point of the starting arrangement
+on the two lines with large slopes ∓η. The point V is simple in A0 by Lemma 2.2,
+and hence in all As by Lemma 2.3. Set
+Π =
+{
+(x,y) : |x|≤ n6 t
+64 , |y|≤ n6 t 64 } .
+All intersection points of As except V lie in Π. For the intersection points of the
+starting arrangement, this is Lemma A.5: all points except V have both coordinates
+less than 14 in absolute value, and n6 t/64 ≥ 66/64 = 729. An intersection point
+added at the step with n = ns′ , s′ <s, lies on at least one new line Mj. Therefore
+by (2.16) its y-coordinate is less than mmin(As′ )/ns′ < 1 in absolute value, and its
+x-coordinate does not exceed n6 s′ ≤ (nt/2)6 = n6 t/64 in absolute value. Indeed, for
+===== PAGE 17 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 17
+pointsoftheformMi∩Mj, thex-coordinateisboundedby(2.14). ThepointMj∩Y0
+hasx-coordinate bj with|bj|< 2ns′ /π by [10, (3)], and the x-coordinate of the point
+Mj∩Li differs from ai by less than 3/n9 s′ by (2.10), where |ai|≤ cot(π/ns′ ) <ns′ /π
+by (2.7). So in the last two cases the x-coordinate is less than ns′ in absolute value.
+R does not enter Π and contains no intersection points of As. In Π we have
+x−y≤ n6 t
+32 < 2n6 t = δ,
+whereas x−y = δ everywhere on R. For the point V, the difference x−y equals
+3n6 t ̸= δ. Hence R contains no intersection points of As: adding R preserves the
+multiplicities, and all points on R in As ∪{R} are simple.
+Faces without the vertex V. A bounded face of a line arrangement is a convex
+polygon, hence the convex hull of its vertices, and each of its vertices is an intersec-
+tion point of lines of the arrangement. The set Π is also convex. Hence a face all
+of whose vertices lie in Π lies entirely in Π and does not meet R.
+No triangular face has the vertex V, for any s. Here the lines L1,...,L6 keep
+their labels from the starting arrangement. On the line L2 the slope is −η < 0,
+so x = −1/
+√
+3 −y/η, and the order of the intersection points by x-coordinate
+is opposite to their order by y-coordinate. By Corollary A.4, the point V is the
+rightmost intersection point of A0 on L2, and its neighbor is L2 ∩ L6. Hence
+y(L2 ∩L6) is the smallest y-coordinate among the intersection points of A0 on
+L2 other than V, and y(L2 ∩L6) < −1 by Lemma A.5. Every new intersection
+point on L2, at whatever step it appears, lies in the strip (2.16) of its step. These
+strips shrink: at step s′ the strip is |y| < mmin(As′ )/ns′ , where the denominator
+grows with s′ and the numerator decreases by (2.9). The widest strip corresponds
+to the step s′ = 0, where mmin(A0) = 2/5 by Lemma A.1 and n0 = 6, and gives
+|y|< 1/15. Therefore the new intersection points lie above L2 ∩L6, that is, to the
+left of it, and the neighbor of V on L2 is the same point L2 ∩L6 in all As. Similarly,
+on L3 the slope is η > 0, and the order by x-coordinate coincides with the order
+by y-coordinate. Here V is the leftmost intersection point, and its neighbor is the
+triple point Q = L1 ∩L3 ∩L5 with y(Q) <−1. The new intersection points have
+|y| < 1/15, so they lie above Q, that is, to the right of it. A triangular face with
+the vertex V would be bounded by L2, L3, and a line D whose intersection points
+with both of them are neighbors of V. But then D = L6 and at the same time
+D∈{L1,L5}, a contradiction.
+Conclusion. No triangular face of As meets R, so all of them remain faces of
+As ∪{R}. Conversely, let F be a triangular face of As ∪{R} without a side on
+R. It is contained in a unique face G of As. If R cut G, then F would be one
+of the pieces and would have a side on R. Hence R does not cut G, and F = G.
+Thus the triangular faces of As ∪{R} are exactly the triangular faces of As and
+the R-triangles, which gives (2.27). □
+2.3. Proof of Theorem 2.1. We check that Lemmas 2.3 and 2.5 apply to each As,
+0 ≤s<t. For A0, where n = 6, we check (D1) on the lines (2.3). The x-intercepts
+of L1,...,L4 are −
+√
+3,−1/
+√
+3, 1/
+√
+3,
+√
+3, that is, tan(kπ/6) with 1 ≤ |k| ≤ 2,
+and for the special pair they are −ε < 0 < ε, where ε ≤ 1/24 < 1/6 by (A.1).
+Condition (D2) holds: Ln−1 = L5 (with x-intercept −ε < 0) and Ln = L6 have
+slopes u< 0 <v by Lemma A.1. Finally, we check (D3). By Lemma A.2, the lines
+cross Y0 in the order L1,L2,L5,L6,L3,L4, and by Appendix A.5 the triangular
+===== PAGE 18 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 18
+faces of A0 with a side on Y0 are
+Y0L1L2, Y0L2L5, Y0L5L6, Y0L3L6, Y0L3L4,
+exactly one on each bounded segment. They alternate between the two sides of Y0:
+by the argument at the end of the proof of Lemma 2.3, two consecutive triangles
+on the same side would require three consecutive lines among L1,L2,L5,L6,L3,L4
+to pass through one point, while the only multiple points P = L1 ∩L4 ∩L6 and
+Q = L1 ∩L3 ∩L5 are not of this form. The transition from As to As+1 is provided
+by Lemma 2.3: under condition (2.8), the arrangement B satisfies (D1)–(D3) with
+2n in place of n. At step s, condition (2.8) means ε < 1/2ns, which holds since
+ε = 1/4nt ≤ 1/4ns < 1/2ns. Therefore the original pair L5,L6 remains the special
+pair in all As, so the signs u< 0 <v and σ = −1 carry over as well.
+The other hypotheses of Lemma 2.5 also hold. First, δ = 2n6 t ≥ 2n6 s, since
+ns ≤ nt. Second, the slope of the line Lns −2 is at most 1/2 in absolute value
+and has the required sign. For s = 0, this line is L4 with positive slope 2/5, as
+required for n = 6. For s ≥ 1, it is the line Mj of step s− 1 with j = ns−1
+and slope |µj| < 2mmin(As−1)/n10 s−1 < 1/2, since mmin(As−1) ≤ mmin(A0) = 2/5
+by (2.9) and Lemma A.1. Its parameter βj = π/2 −π/2ns−1 lies in (0,π/2), so
+sin(2βj) > 0 and bj > 0, and by (2.6), µj < 0. Third, condition (W1) for s = 0 is
+Corollary A.3, and the transition from s to s+1 is provided by Lemmas 2.4 and A.8.
+Fourth, condition (W2): for s = 0 the strip (2.16) is |y|<mmin(A0)/n0 = 1/15 by
+Lemma A.1. By Lemma A.6, the four R-triangles other than ∆6 = RY0L4 lie in
+the half-plane y≤−1 and therefore do not meet the strip, whereas ∆6 contains the
+point (δ, 0) and meets it. The transition from s to s + 1 is provided by Lemma 2.5.
+The arrangement A0 has exactly two triple points P, Q and no other multiple
+points (Lemma 2.2). By Lemma 2.3, each doubling step preserves the multiple
+points together with their multiplicities and creates no new ones, and adding R
+does not change multiplicities (Lemma 2.6). Hence Ct has exactly two triple points.
+For 0 ≤s≤t, let As = a3(As) and rs = r(As ∪{R}). By Lemma 2.2,
+A0 = 10, r0 = 5.
+For 0 ≤s<t, Lemmas 2.3 and 2.5 give
+As+1 = As + n2 s, rs+1 = rs + ns 2 .
+Summing the geometric progressions
+t−1∑
+s=0
+n2 s = 36
+t−1∑
+s=0
+4s = 12 ( 4t − 1 ) , t−1∑
+s=0
+ns
+2 = 3
+t−1∑
+s=0
+2s = 3 ( 2t − 1 ) ,
+and substituting n2 t = 36 · 4t, nt = 6 · 2t, we obtain
+At = 10 + 12
+(
+4t − 1 ) = n2 t
+3 − 2, rt = 5 + 3
+(
+2t − 1 ) = nt
+2 + 2,
+and therefore, by Lemma 2.6,
+a3(Ct) = At + rt = n2 t 3 + nt 2 .
+Since Nt = nt + 2,
+a3(Ct) = Nt(Nt − 5 2 ) + 1 3 ,
+which is (2.2). □
+===== PAGE 19 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 19
+3. Multiple points and exhaustive search for pseudolines
+We now turn from straight line arrangements to the general case of pseudoline
+arrangements. An arrangement of n pseudolines is a collection of n unbounded
+simple curves in the plane in which every two meet exactly once and cross there.
+Every line arrangement is a pseudoline arrangement, so the maximum number
+K(n) of triangular faces in an arrangement of n lines does not exceed its pseudoline
+analogue Kps(n):
+K(n) ≤Kps(n)
+def
+= max{a3(A) : A is an arrangement of n pseudolines}. (3.1)
+The only known upper bound for arrangements with multiple points is (1.2),
+and among the known even arrangements it is attained only for n = 4. We wrote
+a program that enumerates all arrangements with at least a given number K of
+triangles, with vertices of any multiplicity. For n = 6, 8, 10, 12 the enumeration
+finishes in reasonable time, and for n = 14 the program shows that no arrangement
+has 55 or more triangles. Together with line arrangements attaining them, this gives
+the exact values K(n) = Kps(n) = 7, 15, 25, 38, 54, which equal the conjectured
+bound (1.5). The program does not use the parity of n, and for n = 11 it rules out
+33 triangles, so K(11) = 32.
+3.1. Representing arrangements by words. The search works with a combi-
+natorial representation of arrangements obtained by sweeping. Take a curve that
+meets every pseudoline exactly once and move it through the arrangement so that
+it passes the intersection points, or crossings, one at a time. The pseudolines cross
+the curve in some order, which is a permutation. Passing a crossing changes this
+permutation, and the sequence of these changes encodes the arrangement.
+A straight line sweeps any line arrangement, but for pseudolines a sweep has to
+be shown to exist. By Goodman’s classical theorem, every pseudoline arrangement
+is isomorphic to a wiring diagram, that is, admits such a sweep [14], [15, Theo-
+rem 5.1.4]. However, the theorem concerns the projective plane: the isomorphism
+need not preserve the line at infinity, and with it the bounded faces and the num-
+ber a3. We therefore use the sweeping theorem of Snoeyink and Hershberger [16,
+Theorem 3.1]: every arrangement in the affine plane, simple or not, can be swept
+by a pseudoline. Such a sweep takes place in the affine plane, so the wiring diagram
+it produces preserves the partition of the faces into bounded and unbounded ones.
+We have already considered simple arrangements in detail in [3, Subsection 2.1],
+where a sweep gives a reduced word for the longest permutation w0, and each
+letter exchanges two adjacent pseudolines. At a crossing of multiplicity m, the
+permutations of the allowable sequence [17] before and after it differ by the reversal
+of a block of m consecutive elements instead of two. We call the positions in these
+permutations slots and number them from 0 to n− 1. A pseudoline arrangement
+thus corresponds to a word in the letters
+(g,m) : reversal of the block in slots g,...,g + m− 1, (3.2)
+with one letter for each crossing. A letter (g,m) accounts for the
+(m
+2
+)
+pairs of
+pseudolines that cross at one point.
+A word is any sequence of letters, and a wiring diagram is a drawing of a word.
+We call its curves wires. The letters act on the current permutation from left to
+right, starting with the identity permutation. A word is partial if no two wires cross
+twice in it, and complete if every two wires cross exactly once. Appending letters
+===== PAGE 20 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 20
+V to a partial word W gives an extension WV of W, and V is a continuation of
+W. A complete extension is a completion of W.
+The verdicts of the search need only a word for every arrangement, and the
+Snoeyink–Hershberger sweep [16] provides one: if the search emits no words, no
+arrangement of the kind sought exists. In the other direction, every emitted word
+gives a wiring diagram, which is an example of such an arrangement.
+Two consecutive letters (g,m) and (g′,m′) of a partial word commute when they
+act on disjoint sets of wires, that is, when their blocks of slots do not overlap:
+(g,m)(g′,m′) = (g′,m′)(g,m) ⇐⇒ g′≥g + m∨g≥g′ + m′. (3.3)
+A sweep is free to take commuting letters in either order, so we regard the drawings
+of words that differ by such swaps as the same wiring diagram. The search removes
+this commutation freedom and emits one word from each commutation class.
+Lemma 3.1 (canonical form). Each commutation class contains exactly one word
+with no pair of consecutive letters (g,m)(g′,m′) such that g′ + m′≤g, that is, with
+the block of the second letter entirely to the left of the block of the first. This word
+is the canonical form of the class.
+Proof. The proof follows [3, Lemma 4.7]. Swapping consecutive commuting letters
+(3.3) either removes a forbidden pair or creates one. Remove forbidden pairs one
+at a time. Each such swap decreases by one the number of pairs of letters in which
+the later block lies entirely to the left of the earlier one, so the process terminates.
+Two forbidden pairs overlap only in a triple abc where the block of c is to the left of
+the block of b, which in turn is to the left of the block of a. Then the block of c is
+to the left of the block of a, and either order of swaps leads to cba. By Newman’s
+lemma [18], all words of the class reach the same result. □
+The search emits only canonical forms: after a letter (g,m) it forbids the letters
+(g′,m′) with g′≤g−m′.
+One more freedom comes from the sweep rather than from the arrangement: the
+choice of the start, or “direction”. The start can be chosen so that the first letter
+(g0,m0) begins in slot g0 = 0. This choice, the first-letter fixation, is useful for
+negative verdicts, where it suffices to search over words with first letter (0,m).
+Lemma 3.2 (first letter g0 = 0). Every affine arrangement of n≥ 2 pseudolines,
+with or without multiple points, has a word whose first letter is (0,m) for some
+2 ≤m≤n. The canonical form (Lemma 3.1) of this word also begins with (0,m).
+Proof. Take any sweep of the arrangement A. Let (g,m) be its first letter and
+v the crossing it produces. The sweep passes no crossings before v, so the initial
+curve can be pushed to infinity without touching any crossing. There it runs along
+n consecutive ends of pseudolines, and the order of the wires on it is the order of
+these ends.
+Any n consecutive ends contain one end of each pseudoline, since the two ends of
+a pseudoline are separated by n− 1 ends on each side. Rotate the initial curve past
+g ends. The new curve γ still crosses each pseudoline once, and its initial order is a
+cyclic shift of the old one, with the wires of v in slots 0,...,m−1. The two positions
+of the initial curve differ only near the ends of the g transferred pseudolines, and
+none of these pseudolines passes through v. Hence the wires of v still have no other
+crossings between γ and v, and γ can be moved across v to a curve γ′. This move
+is the first letter (0,m).
+===== PAGE 21 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 21
+Since γ′ crosses each pseudoline exactly once, A∪{γ′} is a pseudoline arrange-
+ment, and by [16, Theorem 3.1] it can be swept starting from γ′ towards the side
+of γ′ that contains all crossings of A other than v. Such a sweep uses two kinds
+of operations: passing an empty triangle, and passing or taking the first ray [16,
+Lemma 3.1]. The curve γ′ already crosses all pseudolines, so it never takes a ray,
+and the crossings of A are passed by the first operation. A triangle in [16] is not a
+face of the arrangement but the region bounded by the sweep curve and two wires
+consecutive on it, up to their common crossing. A crossing of multiplicity m has
+m− 1 such regions, and the sweep passes all of them at once, with one letter [16,
+p. 356]. The result is a complete word with first letter (0,m).
+Bringing this word to canonical form removes forbidden pairs as in the proof of
+Lemma 3.1. The first letter stays in place: moving it would require the block of
+the second letter to lie entirely to the left of slot 0, which is impossible. □
+3.2. Counting faces. Euler’s formula gives budget constraints for the search.
+Lemma 3.3. Let A be an arrangement of n≥ 3 pseudolines. Then the number of
+its bounded faces is
+Fb(A) =
+(n− 1
+2
+)
+−
+∑
+v
+(m(v) − 1
+2
+)
+, (3.4)
+where the sum runs over all vertices v and m(v) is the multiplicity of v.
+Proof. The kℓ vertices on a pseudoline ℓ divide it into kℓ−1 bounded segments and
+two rays. Each vertex v lies on m(v) pseudolines, so counting the incident pairs
+“vertex, pseudoline” in two ways gives ∑ ℓkℓ = ∑ vm(v). The number of bounded
+edges is therefore
+Eb =
+∑
+ℓ
+(kℓ − 1) =
+∑
+v
+m(v) −n. (3.5)
+The graph of vertices and bounded edges is connected: vertices u∈ℓ and v∈ℓ′ are
+joined along ℓ and ℓ′ through their common point. The rays lie in the unbounded
+face of this graph, so its bounded faces are the bounded faces of A, and by Euler’s
+formula for a connected plane graph their number is Fb = Eb −V + 1, where V
+is the number of vertices. Since every pair of pseudolines crosses exactly once, the
+total number of pairwise crossings is
+P (A) =
+∑
+v
+(m(v)
+2
+)
+=
+(n
+2
+)
+, (3.6)
+and
+(m
+2
+)
+−
+(m−1
+2
+)
+= m− 1 gives
+∑
+v
+(
+m(v) − 1
+)
+=
+(n
+2
+)
+−
+∑
+v
+(m(v) − 1
+2
+)
+.
+SubstitutingthisintoEb−V +1 = ∑ v(m(v)−1)−n+1 andusing (n 2 ) −n+1 = (n−1 2 ) ,
+we obtain (3.4). □
+For a simple arrangement every vertex has m(v) = 2, all terms of the sum vanish,
+and (3.4) gives
+(n−1
+2
+)
+, the ceiling on the number of bounded faces of any arrange-
+ment. The sum shows how many faces multiple points take away: a vertex of mul-
+tiplicity m destroys
+(m−1
+2
+)
+bounded faces. Not all of the remaining bounded faces
+===== PAGE 22 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 22
+are triangles. Let ak(A) be the number of bounded faces with k sides. Bounded
+digons do not occur, since two pseudolines cross only once. Then
+a3(A) =
+(n− 1
+2
+)
+−
+∑
+v
+(m(v) − 1
+2
+)
+− (a4 + a5 + ...). (3.7)
+Every multiple point and every bounded non-triangular face pushes the number of
+triangles below the ceiling
+(n−1
+2
+)
+, and the target a3 ≥K tolerates a shortfall of at
+most
+(n−1
+2
+)
+−K triangles.
+Definition 3.4. We call B =
+(n−1
+2
+)
+−K the budget of the target K and the number
+S(A) =
+∑
+v
+(m(v) − 1
+2
+)
++ a4 + a5 + ... (3.8)
+the spending of the arrangement: a vertex of multiplicity m spends
+(m−1
+2
+)
+units of
+the budget, and each bounded non-triangular face spends one.
+Corollary 3.5. Every arrangement satisfies a3(A) =
+(n−1
+2
+)
+−S(A), so a3(A) ≥K
+if and only if
+S(A) ≤B. (3.9)
+The budget is shared between multiple points and non-triangular faces. For
+instance, for n = 8 and K = 16 we have B = 5; a vertex of multiplicity 4 takes 3
+units, leaving 2 for all non-triangular faces of the arrangement.
+A triple point costs only one unit of the budget, so it can pay for itself: for
+the price of one face and three segments, some of which may be unused, it lets
+neighboring triangles share a segment.4 Empirically, the cost of lost faces grows
+with the multiplicity faster than the possible gain, and the optima contain no points
+of higher multiplicity (see Table 4).
+3.3. Search algorithm. The search builds a word from left to right, one letter per
+step, and emits exactly the canonical forms with a3 ≥K. Define it as the following
+recursive procedure:
+Function Search(W), where W is a partial word:
+if S(W) > B, return; // a3 >= K is unreachable
+if P(W) = C(n,2), output W and return; // W is complete
+else for each letter (g,m) admissible at W, call Search(W·(g,m)).
+The search starts from the empty word. Let a[0],...,a[n− 1] be the permutation5
+of wire labels obtained from the identity permutation by applying W; that is, a[i]
+is the wire occupying slot i after the crossings of W. A letter (g,m) reverses the
+block a[g],...,a[g + m− 1]. The number of wire pairs already crossed in W is
+P (W ) = ∑ v (m(v) 2 ) , as in (3.6). The word W is complete when P (W ) = (n 2 ) , and
+then a[i] = n− 1 −i is the longest permutation w0. The spending S(W ) is defined
+by (3.8) over the vertices of W and the bounded faces that W has already closed.
+A letter (g,m) is admissible at W if it satisfies all of the following conditions.
+4The condition a3 ≥ K can be written as two budget constraints, one from counting faces (3.9)
+and one from counting segments, w ≤ b in the notation of (C.1) and (C.2). For an arrangement,
+that is, for a complete word, they are equivalent, but on a partial word they give different prunings,
+so the search uses both (see Subsection 3.5).
+5Square brackets index slots. In [3, Section 4] this permutation was written ai; the notation
+is changed to avoid confusion with the triangle count a3.
+===== PAGE 23 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 23
+(i) 0 ≤ g ≤ n−m and a[g] < a[g + 1] < ··· < a[g + m− 1]: no two wires of
+the block have crossed yet, so the letter crosses each pair of them exactly once and
+produces all
+(m
+2
+)
+pairwise crossings at once.
+(ii) S(W ) +
+(m−1
+2
+)
+≤ B: the new vertex of multiplicity m produced by (g,m)
+destroys
+(m−1
+2
+)
+bounded faces (Lemma 3.3), and its cost, added to the current
+spending, has to fit into the budget (3.9). The same condition automatically bounds
+m, so the exhaustive search needs no separate cap on the multiplicity.
+(iii) If W is nonempty and its last letter is (ˆg, ˆm), then g≥ˆg−m+1. Otherwise
+the block of (g,m) lies entirely to the left of the block of (ˆg, ˆm), and W · (g,m)
+contains a pair forbidden by Lemma 3.1, so none of its extensions is canonical.
+Condition (i) is responsible for correctness. Without it, the search would emit
+words that correspond to no wiring diagram, since some pair of wires would cross
+twice. Condition (iii) leaves exactly one word, the canonical form, from each com-
+mutation class (Lemma 3.1). Condition (ii) is the budget pruning (P1). The letter
+adds at least
+(m−1
+2
+)
+to the spending, and appending letters to a partial word W
+can only increase S(W ). So once S(W ) > B, every completion of W contradicts
+Corollary 3.5, and the discarded branch contains no words with a3 ≥K.
+To count the second term of the spending, the search has to know the number
+of sides of each face. A bounded face of a wiring diagram receives its vertices from
+letters. We call the current face between the wires in slots i and i+1 face i. A letter
+that crosses the wires in slots i and i + 1, that is, whose block contains both slots,
+closes face i and opens a new face i. Letters whose block ends at slot i or begins
+at slot i + 1 touch only one of these wires and give face i intermediate vertices. So
+the number of vertices of every face, and in particular the numbers of triangles and
+non-triangular faces, can be counted directly from the partial word W.
+3.4. Prunings from properties of wiring diagrams. Conditions (i)–(iii) alone
+do not yet give a practical exhaustive search.
+Lemma 3.6 (face boundedness). If min(a[0],...,a[i]) <n− 1 −i, that is, the set
+of wire labels in slots 0,...,i is not yet final, then face i closes in every completion
+of the partial word W. Otherwise it closes in no completion. In particular, a face i
+already opened by some letter is bounded if and only if min(a[0],...,a[i]) <n−1−i.
+Proof. A letter whose block does not contain both slots i,i + 1 permutes wires
+within slots 0,...,i or within slots i + 1,...,n− 1 and does not change the set of
+labels on the left. Only a letter that closes face i can change this set. In the final
+permutation, slots 0,...,i hold the labels n− 1,...,n− 1 −i. If the labels on the
+left are not yet final, their set changes in every completion, that is, face i closes.
+If they are final, then every label on the left exceeds every label on the right. In
+particular, a[i] > a[i + 1], now and after every letter that does not close face i, so
+by condition (i) face i never closes (cf. [3, Remark B.8]). □
+The set of labels {a[0],...,a[i]} changes only when face i closes, so whether this
+face is bounded is decided at the moment it opens. A bounded face i that already
+has at least two intermediate vertices will have at least four vertices when it closes.
+Let δS(W ) be the number of such faces. They are not yet counted in S(W ), and
+each of them adds one to S when it closes. This gives a pruning by early non-
+triangle count (P2): the search discards a branch as soon as S(W ) + δS(W ) > B,
+since by Corollary 3.5 the branch contains no words with a3 ≥K.
+===== PAGE 24 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 24
+Forced descent of a suffix-maximal wire (P3). In [3, Appendix B.1] we described
+a pruning based on the forced descent of a wire whose label exceeds the labels of
+all wires to its right in the permutation. The idea carries over to multiple points,
+but now only the last slot of the block of the next letter is forced (g + m− 1 = ˆg).
+Lemma 3.7 (forced descent). Let (ˆg, ˆm) be the last letter of a partial word W in
+canonical form. Suppose the wire w = a[ˆg] is not yet in its final slot n− 1 −w, and
+all labels to its right in the permutation (a[ˆg + 1],a[ˆg + 2],...) are smaller than w.
+Then in every canonical completion of W the next letter has the form (ˆg−m+1,m),
+that is, its block ends at slot ˆg.
+Proof. The wire w is not yet in its final slot, so some later letter moves it. Let α
+be the first such letter. The block of α contains slot ˆg but not ˆg + 1: all labels to
+the right of w are smaller than w, while by condition (i) the block of α must be
+increasing. Hence this block ends at ˆg. The letters between (ˆg, ˆm) and α do not
+touch slot ˆg, so each of them lies entirely to the left or entirely to the right of it.
+A letter to the left of ˆg cannot come right after (ˆg, ˆm), since the two would form a
+pair forbidden by Lemma 3.1. So if there are letters in between, the first of them
+lies to the right of ˆg, and the last letter on the right is followed by a letter to the
+left of ˆg or by α itself, and these two letters again form a forbidden pair. Hence α
+comes right after (ˆg, ˆm). □
+After α the wire w occupies the initial slot of its block, and all labels to its
+right are again smaller than w. By induction, the lemma applies to this wire until
+it reaches its final slot. The multiplicity of the next letter remains arbitrary, so
+the letters of the descent chain are not determined in advance: for each possible
+multiplicity m the search keeps a single block start ˆg−m + 1.
+3.5. Counting segments and the perturbation principle. In the introduction
+we wrote down the segment balance (1.3) for the simple case. We treated this
+balance in more detail in [3, Subsection 2.3]. Each of the n(n−2) bounded segments
+is a side of at most one triangle, since otherwise either simplicity or the requirement
+that two pseudolines cross only once would be violated (see Lemma C.2). We now
+consider what changes in the presence of multiple points.
+Roudneff [4] described a perturbation principle for multiple points. Multiple
+points fall into two groups. Points of the first group admit a deformation of the
+pseudolines near the point that lowers its multiplicity and does not decrease the
+total number of triangles. For points of the second group, every such deformation
+decreases this number. Only the latter are of interest, since only they can give
+more triangles than simple crossings. All such points are reduced in the sense of
+the following definition.
+Definition 3.8. The sectors of a vertex v of multiplicity m are the 2m faces
+incident to it. A vertex of multiplicity 3 or 4 is reduced if its sectors that are not
+bounded triangles form one of the types of [4, Fig. 3.5]. For m = 3, each of the two
+triples of alternate sectors contains at most one such sector. For m = 4, there are
+at most two such sectors, and if there are two, they are opposite. An arrangement
+is reduced if all its vertices of multiplicity ≥ 3 are reduced.
+For example, under a deformation a triple point turns into a new triangle, and
+the faces in three alternate sectors each gain an extra side. The direction of the
+deformation determines which triple of sectors gains them. At a reduced triple point
+===== PAGE 25 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 25
+each triple contains at least two triangular sectors, so every direction of deformation
+destroys at least these two triangles and creates only one, and the total number of
+triangles decreases.
+Lemma 3.9 (perturbation). If a vertex v of multiplicity m≥ 3 of an arrangement
+A is not reduced, then there is an arrangement A′ of the same number of pseudolines
+with a3(A′) ≥a3(A) and more vertices.
+Proof. We carry over Roudneff’s proof in the projective plane [4, §3] to the affine
+setting. In a small diskD aroundv, replace themarcs throughv by an arrangement
+U of m arcs with the same endpoints, any two of which cross once. The faces
+that meet ∂D correspond to the sectors of v and do not change outside D. So
+boundedness is preserved, and the number of sides can only grow: a sector remains
+a triangle exactly when its local face in U is a wedge of two rays with a common
+vertex. The new faces lie in D and are bounded. Therefore a3 does not decrease if
+U has at least as many bounded triangles as there are destroyed triangular sectors,
+and the number of vertices grows, since U has more than one vertex.
+For m = 3, 4, 5 take U from [4, Fig. 3.3, 3.4, 3.1]. For m = 5 the number of
+triangles never decreases, and for m = 3, 4 it decreases only at vertices of the types
+of [4, Fig. 3.5], that is, at reduced vertices. Roudneff’s case analysis uses only which
+sectors are marked as non-triangular. We apply it with the sectors that are not
+bounded triangles marked, as in Definition 3.8; an unbounded sector is then never
+destroyed as a triangle, and the affine count is never worse.
+For m ≥ 6 take the arrangement Bm of Füredi and Palásti [19, Example 2,
+Property 3]. Its number of projective triangles is p3(Bm) = m(m− 3)/3 + 6 − 2ε/3,
+where ε = 0 for m ≡ 0 (mod 3) and ε = 2 otherwise, and p3(Bm) ≥ 2m for all
+m ≥ 6 (with equality for m = 6, 7). Cut the projective plane along a pseudoline
+in general position. Each triangle of Bm that this pseudoline crosses gives a wedge,
+and the triangles it misses remain bounded triangles. Hence there are at least 2m
+wedges and triangles in total, and there are no more destroyed sectors than new
+triangles. □
+Multiple points change the segment balance in two ways. At a vertex of multi-
+plicity m, each of the m pseudolines through it meets m− 1 others at once and
+so loses m− 2 bounded segments. Moreover, a bounded segment with a multiple
+endpoint can be a side of two triangles (Lemma C.2). We call such segments double
+and denote their number by d(A). The segment balance (Lemma C.1) then reads
+3a3(A) + u(A) + 3t3(A) + 8t4(A) + ...−d(A) = n(n− 2), (3.10)
+where tm(A) is the number of vertices of multiplicity m, and d(A) compensates for
+double segments counted twice in 3a3(A).
+This is how multiple points get around the bound (1.4) for simple arrangements:
+the lost segments may be the unused ones that are unavoidable in the simple case,
+and double segments let triangles share sides. By Lemma 3.9, only reduced multiple
+points can gain triangles in these ways.
+Segment pruning (P4). A discharging argument [20] applied to the segment
+balance (3.10) for crossings of arbitrary multiplicity leads to the inequality u(A) ≤
+n(n− 2) − 3K + 3 2 t3(A) (Corollary C.6). The search abandons a subtree as soon
+as this inequality can no longer hold.
+State table pruning (P5). A hash table stores the state of the search once a
+subtree has been traversed without finding any word with the target number of
+===== PAGE 26 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 26
+triangles a3 ≥ K. The search skips a node whose state is dominated by a stored
+one: it has the same permutation and the same ˆg, and every completion of it gives
+at most as many triangles as the same completion of the stored word. Such nodes
+occur often: for n = 10 the table alone reduces the search tree by a factor of about
+400. In the search for perfect arrangements [3, Section 4], a similar table removed
+few nodes and made each node more expensive, so we did not use it there.
+Doomed-face count (P6). AppendixC.4extendstheearlynon-trianglecount(P2)
+to all doomed faces, that is, faces that can no longer become bounded triangles.
+The justification of these three prunings is considerably longer and subtler than
+that of the others, and they are harder to implement. We therefore give their details
+in Appendix C and enable them in the search by a separate run parameter, so that
+numerical results independent of Appendix C remain available. The parameter does
+not change the output, as we checked on the exhaustive enumeration for n = 10.
+The theorems of this section for n< 12 rest only on runs without these prunings.
+Pruning of non-reduced arrangements (P7). For a negative verdict, Lemma 3.9
+allows the search to consider only arrangements with the largest number of vertices.
+Corollary 3.10. Among arrangements of n pseudolines with a3 ≥ K, every ar-
+rangement with the largest number of vertices is reduced. It is represented by a
+word in canonical form with first letter (0, 2).
+Proof. If such an arrangement were not reduced, Lemma 3.9 would give an arrange-
+ment with a3 ≥K and more vertices. By Lemma 3.2, the arrangement has a word
+with first letter (0,m), and the canonical form of this word also begins with (0,m).
+The vertex produced by the first letter is the first one on each of its m pseudolines,
+so m consecutive rays meet at it, and m + 1 unbounded sectors are incident to
+them. Hence this vertex has at least m + 1 non-triangular sectors, while a reduced
+vertex has at most two. Therefore m≥ 3 is impossible: in a reduced arrangement
+all vertices of multiplicity ≥ 3 are reduced. □
+In particular, the pruning of non-reduced arrangements can be combined with
+the first-letter fixation, and then only (0, 2) remains.
+With the pruning of non-reduced arrangements, the search uses only letters
+(g,m) with m ≤ 4 and discards a branch as soon as the known non-triangular
+sectors of some vertex of multiplicity 3 or 4 contradict Definition 3.8. A sector
+counts as non-triangular once its face has closed as a non-triangle or has become
+doomed (Appendix C.4). The other sectors are either actual triangles or can still
+become triangles. This rule discards no words of reduced arrangements. Under this
+restriction the search no longer emits all words. Nevertheless, the output contains
+all words of maximal length, so it is empty if and only if no arrangement with
+a3 ≥K exists. If the state table pruning is used as well, its entries must also store
+the word length (Lemma C.14).
+3.6. Computational results. We have described the search algorithm and justi-
+fied its correctness. Its implementation, run instructions, output words and run
+logs are available in the public repository [21]. It remains to describe the results.
+For convenience, we group the restrictions and prunings into four modes (Ta-
+ble 1), each extending the previous one. Each further mode shrinks the search tree
+but relies on more proofs, and in modes III and IV the search no longer emits all
+words. A word has one letter per vertex, so the longest words represent the ar-
+rangements with the largest number of vertices; mode IV still emits all the longest
+===== PAGE 27 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 27
+words of mode III. Running several modes lets us cross-check the outputs and find
+the shortest chain of proofs behind each result.
+Modes I and II emit identical sets of words for n = 6, 8, 10. The gain from the
+prunings of Appendix C grows and reaches a factor of 1283 in the number of tree
+nodes for n = 10. Without mode II the case n = 12 is out of reach: extrapolating
+the speed of mode I gives months. However, as n increases, the growth of the tree
+should make the state table less efficient, since its entries are constantly evicted.
+In modes III and IV, the first-letter fixation g0 = 0 shrinks the tree by another
+factor of 2.6–3.3, and the pruning of non-reduced arrangements by a factor of 1.3–
+1.6. For n ≤ 12 mode IV gains almost nothing in running time, because checking
+reduced vertices makes each node more expensive, but sampled estimates of subtree
+sizes for n = 14 predict a severalfold gain.
+The run for n = 14 used 32 vCPUs of a cloud server. The task was split by 8-
+letter word prefixes into 107732 subtrees, and their parallel traversal with a shared
+32 GB state table took about 22.6 hours (700 vCPU-hours in total). The other runs
+in Table 2 were performed single-threaded on a laptop with a 4 GB state table.6
+The node counts of single-threaded runs are reproducible. In the parallel run for
+n = 14, the total number of nodes (about 6.6 · 1012, Table 2) depends on the order
+in which the parallel traversal fills the shared state table, so it is nondeterministic.
+This does not affect the verdict (Remark C.13, which carries over to Lemma C.14).
+Theorem 3.11. For even 6 ≤ n ≤ 14, the maximum number of triangles in an
+arrangement of n lines with vertices of any multiplicity equals the conjectured bound
+(1.5), and the same holds for pseudolines:
+n 6 8 10 12 14
+K(n) = Kps(n) 7 15 25 38 54 (3.11)
+Proof. Upper bound. The search (Table 2) rules out pseudoline arrangements with
+a3 ≥ K(n) + 1. For n = 6, 8, 10 this is shown by mode I, and for n = 12 by
+mode II: these modes emit all canonical words with a3 ≥ K(n), and all emitted
+words have a3 = K(n). For n = 14 this is shown by mode IV: with the target
+a3 ≥ 55 its output is empty, while by Lemma C.14 it would be nonempty if such
+an arrangement existed. Hence Kps(n) does not exceed the values (3.11), and by
+(3.1) neither does K(n).
+Lower bound. The arrangements of 8 and 14 lines with 15 and 54 triangles are
+the members of the series of Theorem 2.1 for t = 0 and t = 1. Line arrangements
+for n = 6, 10, 12 are shown in Appendix B (Figures B.1, B.4 and B.5). Some of
+them were known before (for n = 10, 12 see [7]).
+The cases n = 6, 8, 10 use only mode I and depend neither on Appendix C nor
+on Lemmas 3.2 and 3.9. The case n = 12 depends on Appendix C, and the case
+n = 14 also on Corollary 3.10, which rests on both lemmas. □
+The algorithm does not use the parity of n in any way. For odd n = 5, 7, 9 it
+reproduces the optimal arrangements of our previous exhaustive enumeration [3,
+Section 7]. We also checked the odd value n = 11. It is of interest because the
+known arrangements of 11 lines have at most 32 triangles, while the bound (1.2)
+6The server has an AMD EPYC 9845 processor, and the laptop an AMD Ryzen AI 9 HX 370.
+In single-threaded runs on a partially loaded server, a server vCPU was slower than a laptop core
+by a factor of 1.4 in mode I, where the speed is limited by the processor, and by a factor of 1.15
+in modes II–IV, where it is limited by memory access.
+===== PAGE 28 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 28
+Table 1. Search modes. The search emits words with a3 ≥ K
+only; the last column shows the subset guaranteed to be emitted.
+mode restrictions and prunings justification guaranteed output
+I canonical form, budget pruning (P1),
+early non-triangle count (P2),
+forced descent (P3)
+Lemma 3.1,
+Corollary 3.5,
+Lemmas 3.6, 3.7
+all canonical
+words
+II I + segment pruning (P4),
+state table pruning (P5),
+doomed-face count (P6)
+Appendix C,
+C.1–C.12
+same as I
+III II + first-letter fixation (g0 = 0) Lemma 3.2 a word of each
+arrangement
+IV III + pruning of non-reduced
+arrangements (P7)
+Lemmas 3.9, C.14,
+Corollary 3.10
+all the longest
+words of mode III
+Table 2. Search runs. For n = 11 (K = 33) and n = 14 the target
+K exceeds the best known a3 by one, and the output is empty; in
+the other rows K is the maximum. In mode IV the total number
+of words depends on the state table size, but the number of the
+longest words does not. ∗Parallel run on 32 vCPUs with a shared
+state table; its node count is nondeterministic.
+n K mode words longest words nodes time
+6 7 I 112 32 10222 <1 s
+II 112 32 3000 <1 s
+III 40 10 1028 <1 s
+IV 22 10 643 <1 s
+8 15 I 32 32 8321398 <1 s
+II 32 32 203056 <1 s
+III 12 12 74465 <1 s
+IV 12 12 48619 <1 s
+10 25 I 2848 1408 79036703322 41 min
+II 2848 1408 61604535 12 s
+III 1002 408 23781671 5 s
+IV 728 408 16326051 4 s
+11 32 II 220 220 597776192 1.9 min
+III 80 80 229384410 42 s
+IV 80 80 157657333 42 s
+11 33 I + (g0 = 0) 0 0 627129383709 5.8 h
+II 0 0 204761604 33 s
+III 0 0 78929213 12 s
+IV 0 0 51840705 12 s
+12 38 II 912 384 38999559942 2.0 h
+III 360 148 11972835436 38 min
+IV 360 148 8931540630 39 min
+14 55 IV 0 0 6641676901608∗ 22.6 h × 32∗
+===== PAGE 29 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 29
+gives a3(A) ≤ 33. For odd n≡ 3, 5 (mod 6), perfect arrangements (those attaining
+the upper bound (1.2) without rounding) exist up to n = 93, with n = 11 the only
+knownexception[3, Tables1and4]. Toourknowledge, theabsenceofarrangements
+with a3 = 33 has previously been checked only for simple arrangements [6, 11]. Our
+exhaustive search covers vertices of arbitrary multiplicity.
+Theorem 3.12. No arrangement of 11 pseudolines with vertices of any multiplicity
+has a3 ≥ 33. Consequently, K(11) = Kps(11) = 32.
+Proof. Upper bound. The search in mode I with the first-letter fixation g0 = 0 and
+the target a3 ≥ 33 emitted no words (Table 2). By Lemma 3.2, every arrangement
+is represented by a canonical form with g0 = 0, and mode I emits all such words
+with a3 ≥K. Hence there are no arrangements of 11 pseudolines with a3 ≥ 33, and
+by (3.1) no such line arrangements either.
+Lower bound. Arrangements of 11 lines with 32 triangles are known, for example
+the one found by Kabanovich [7].
+The proof relies on Lemma 3.2 but not on Appendix C or Lemma 3.9. □
+Modes II–IV give the same empty output about three orders of magnitude faster
+than mode I (Table 2). With the target a3 ≥ 32, mode II emits 220 words repre-
+senting five arrangements, and all of them are simple, as are the optima found for
+n = 5, 7, 9. So for odd n≤ 11 all optima are simple.
+3.7. Optimal arrangements. Passing from words to arrangements with multiple
+points requires extending to the non-simple case the O-matrix [3, Definition 5.1],
+which encodes wiring diagrams (cf. Savchuk’s table notation [11]). The bijection
+between commutation classes of words and O-matrices [3, Lemma 5.2] and the
+bijection between O-matrices and wiring diagrams representing arrangements [3,
+Remark 5.3] have to be extended as well. We adapted our deduplication and sym-
+metry analysis programs [3, Section 5] to arrangements with multiple points and
+present their results as observations. The formal extension requires no new ideas
+but is lengthy, and we omit it.
+The same arrangement is represented by many wiring diagrams, since the direc-
+tion of the sweep is arbitrary, and each diagram is encoded by a commutation class
+of words (see [3, Observation 2.1]). A labeling of the pseudolines is determined by
+three choices: which pseudoline is 0, an end of it, and a direction around infinity.
+An affine arrangement has 4n such labelings. Each of them gives a wiring diagram,
+and only one word of its commutation class is in canonical form. An arrangement
+with symmetry group HE [3, Definition 5.11] gives 4n/|HE| canonical words.
+To eliminate duplicate words that encode the same arrangement, we repeat the
+deduplication procedure of [3, Subsection 7.2]. Each word gives an O-matrix, to
+which all Euclidean rotations and reflections and all projective rotations are applied.
+The lexicographic minima of the resulting O-matrices are canonical representatives
+of the Euclidean and projective equivalence classes (E- and P-classes) [3, Defini-
+tions 5.7 and 5.8]. The result is shown in Table 3.
+Each E-class turns out to have 4n/|HE| representatives7, that is, an E-class is
+exactly an affine arrangement with unlabeled pseudolines. The sums of the numbers
+7In the odd case the number of representatives was half as large, 2n/|HE | [3, Lemma 5.13]: for
+odd n the reflection g ↦→ n − 2 − g changes the parity of the generators (g, 2), and by construction
+the search of [3, Section 4] emitted only words in which odd generators are in the majority.
+===== PAGE 30 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 30
+Table 3. Optimal arrangements and their symmetries. #E and
+#P are the numbers of Euclidean and projective classes, HE is the
+symmetry group of an affine arrangement, GP that of its projective
+closure [3, Definition 5.10]; 4C1 means four classes with group C1.
+n words words, g0 = 0 #E HE #P GP
+∑
+E 4n/|HE |
+6 112 40 6 4C1, 2C3 6 2C1, 2C2, 2C3 24 · 4 + 8 · 2
+8 32 12 1 C1 1 C1 32 · 1
+10 2848 1002 72 71C1, C5 70 63C1, 6C2, C5 40 · 71 + 8 · 1
+12 912 360 19 19C1 19 19C1 48 · 19
+of representatives over all E-classes are 112, 32, 2848 and 912, and, as they should,
+they equal the total numbers of emitted words. Words with first letter g0 = 0 form
+only part of the output, but by Lemma 3.2 they represent all arrangements, and
+their deduplication gives the same E-classes.
+Only three optima have affine symmetries: two with HE = C3 for n = 6 (Fig-
+ure B.1) and one with HE = C5 for n = 10 (Figure B.4). The projective closure
+can be more symmetric: for n = 6 and n = 10 some arrangements without affine
+symmetries have GP = C2. For n = 10, two projective classes each contain two
+optimal affine arrangements, so the 72 E-classes give 70 P-classes.
+Apart from symmetries, the optimal arrangements differ in their multiple points.
+Table 4. Multiple points of the optima. All of them are triple
+points. The table gives the number of E-classes with a given num-
+ber t3 of triple points.
+t3 0 1 2 3 4 5 6 7 8 9 10 total
+n = 6 2 1 1 2 6
+n = 8 1 1
+n = 10 36 8 3 5 3 3 1 4 3 2 4 72
+n = 12 8 4 5 1 1 19
+All multiple points of the optima are triple points, and their number varies
+widely: for n = 10 it takes all values from 0 to 10 (Figures B.2 and B.4). Simple
+optima exist for n = 6 and n = 10, where (1.4) coincides with (1.5). For n = 8 the
+bound (1.4) already rules them out, since 8 ≡ 2 (mod 6), and the unique optimum,
+which has no nontrivial symmetries (Table 3), contains exactly two triple points.
+For n = 12 the bound (1.4) also allows 38 triangles, but none of the 19 optima
+is simple. In the next section we consider ways to construct arrangements of an
+even number of pseudolines by adding one pseudoline. In particular, we recall that
+a pseudoline can be added to any perfect arrangement of n− 1 pseudolines so
+that the result is a simple arrangement attaining (1.4). As noted above, perfect
+arrangements are known for all n− 1 ≡ 3, 5 (mod 6) up to 93, except n− 1 = 11.
+Hence, among n ≡ 0, 4 (mod 6), n = 12 is the only value in the range n ≤ 94
+without a simple arrangement attaining (1.4).
+===== PAGE 31 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 31
+4. Augmenting odd arrangements
+We continue with ways to obtain arrangements of an even number of pseudolines,
+now by adding one pseudoline to a triangle-maximal odd arrangement.
+4.1. Augmentation by an outermost line. Even arrangements of straight lines
+with the largest known number of triangles are often obtained by adding one line
+that passes far from all intersection points [10, 6, 11]. We call such a line outermost.
+A perfect arrangement of n lines, n≡ 3, 5 (mod 6), has n(n− 2)/3 triangles and n
+external digons [3, Lemma 2.3]. The outermost line crosses both sides of (n− 1)/2
+external digons and cuts off a new triangle from each of them (see Figure 4 for
+pseudolines). The new simple arrangement A of N = n + 1 lines therefore has
+a3(A) = n(n− 2) 3 + n− 1 2 = N(2N − 5) 6
+triangles, so it attains the bound (1.4).
+0
+0
+1
+1
+2
+2
+3
+3
+4
+4
+5
+5
+6
+6
+7
+7
+8
+8 9
+9
+Figure 4. A perfect arrangement of 9 pseudolines, labeled 0 to 8,
+and the outermost pseudoline 9 (dashed). The resulting arrange-
+ment of 10 pseudolines has a3 = 25 triangles.
+4.2. Augmentationpatternsformultiplepoints. Forn≡ 1 (mod 6) thereare
+no perfect arrangements. Here the triangle-maximal arrangements belong to the
+wider family of 2-defective arrangements. This family can be introduced as follows.
+Pass to the projective closure by adding the line at infinity. It consists of an even
+number n + 1 of pseudolines, so its faces admit a checkerboard coloring, in which
+faces sharing a side get different colors. Call black the color of at least half of the
+faces. Theblackfacesarethesameforallaffinechartsoftheprojectivearrangement,
+whichever of its pseudolines is sent to infinity. The non-triangular projective black
+faces are called defects. For n ≡ 1 (mod 6) the number of black faces is maximal
+precisely when there are either two quadrilateral defects or one pentagonal defect;
+such arrangements are called 2-defective [3, Lemma 2.7 and Definition 2.8]. An
+affine arrangement is triangle-maximal if and only if it is 2-defective and all its
+defects are external (unbounded) [3, Lemma 2.9].
+===== PAGE 32 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 32
+We now consider how 2-defective arrangements can be augmented. An outermost
+line can still be added [6, Proposition 5.1], but its position must be chosen so that
+it does not cross both unbounded sides of an external defect. Otherwise it cuts
+off fewer than (n− 1)/2 new triangles. The result is again a simple arrangement,
+and the same bound (1.4) holds for it. We found two augmentation patterns for
+2-defective arrangements that can exceed this bound.
+In the first pattern, which we call direct augmentation, the new pseudoline is
+drawn directly through the original 2-defective arrangement (Figure 5). It must
+cut off triangles from both quadrilateral defects and close up through other sides
+and vertices. After a possible change of affine chart, the number of triangles can
+reach the value given by (1.5).
+In the second pattern, collapse augmentation, two particular triangles are first
+collapsed into triple points, and then the new pseudoline is drawn. This pattern
+needs an original arrangement in which the two defects F and F′ share a vertex
+(Figure 6), and one of the two white faces at this vertex is a quadrilateral Q. In
+addition, the defect F must share a side with a white pentagon P. The two triangles
+with vertices at the endpoints of the common side of F and P are collapsed into
+triple points. The pentagon P and the quadrilateral Q then become triangles.
+The total number of triangles does not change yet: two disappear and two appear.
+However, the triple point between P and Q is now surrounded by four triangles and
+is already reduced. The second triple point is surrounded by only three triangles.
+The new pseudoline must cut off a fourth triangle from the non-triangular face at
+the second triple point, so that this point becomes reduced as well. Otherwise, by
+Lemma 3.9, this triple point gives no advantage.
+4.3. Augmentation algorithm. We wrote a program that adds one pseudoline
+to an arrangement in all possible ways to reach a3 ≥K for a given K, by default
+(1.5). The source code and the output words are published in the repository [21].
+The new pseudoline follows a route through the faces of the projective closure and
+crosses each pseudoline once. It leaves a face through a side or through a simple
+vertex, which then becomes a triple point. Working in the projective closure lets
+the program treat external defects as quadrilaterals, as both patterns require.
+Augmentation patterns restrict the routes. For direct augmentation, the route
+must pass through a defect. For collapse augmentation, the program first finds
+suitable triangles to turn into triple points, and the route must cut off a triangle
+at the triple point surrounded by three triangles. If there are no quadrilateral
+defects, all routes are searched, including the outermost line. The search has two
+stages. A dynamic program over the faces bounds from above, for every affine chart
+simultaneously, the number of triangles that a route can give. Then a depth-first
+search enumerates the routes, pruned by this bound.
+After the new pseudoline has been drawn, the program tests all affine charts
+(that is, all choices of the pseudoline of the projective arrangement that goes to
+infinity) and looks for one in which a3 ≥K. If the pseudoline sent to infinity passes
+through a triple point, the other two pseudolines of the point do not cross in the
+affine chart, like parallel lines. Such charts are allowed.
+Becauseoftheprojectivenatureofthecomputations, itisenoughtotakeasinput
+one representative of each projective equivalence class (P-class, [3, Definition 5.8]),
+not all affine arrangements with an odd number of pseudolines. For every input and
+every route found, the program emits one word, in an affine chart where a3 ≥K.
+===== PAGE 33 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 33
+0
+0
+1
+1
+2
+2
+3
+3
+4
+4
+5
+5
+6
+6
+7
+7
+8
+8
+9
+9
+10
+10
+11
+11
+12
+12
+F F ′
+13
+13
+(a)
+5
+5
+9
+9
+7
+7
+3
+3
+1
+1
+11
+11
+∞
+∞
+0
+0
+22
+6
+6
+8
+8
+4
+4
+10
+10
+13
+13
+F ′
+F
+(b)
+Figure 5. Direct augmentation. (a) A 2-defective arrangement
+of 13 pseudolines, labeled 0 to 12, with defects F, F′. The new
+pseudoline 13 is added to it (dashed). The pseudolines are not
+relabeled, so their labels are not in order at infinity. (b) The ar-
+rangement after a change of affine chart. Pseudoline 12 has moved
+to infinity. It contained sides of both defects, so both of them
+have become external. The former line at infinity, labeled ∞, has
+become affine. In this affine chart the arrangement has a3 = 54
+triangles.
+===== PAGE 34 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 34
+0
+0
+1
+1
+2
+2
+3
+3
+4
+4
+5
+5
+6
+6
+7
+7
+8
+8
+9
+9
+10
+10
+11
+11
+12
+12
+F
+F ′
+Q
+P
+(a)
+0
+0
+1
+1
+2
+2
+3
+3
+4
+4
+55
+6
+6
+7
+7
+8
+8
+9
+9
+10
+10
+11
+11
+12
+12
+F
+F ′
+Q
+P
+(b)
+9
+9
+10
+10
+11
+11
+12
+12
+13
+13
+0
+0
+1
+1
+2
+2
+3
+3
+4
+4
+5
+5
+6
+6
+7
+7
+8
+8
+(c)
+Figure 6. Collapse augmentation. (a) The original arrangement.
+F andF′ are the internal and the external defect. Next to them are
+the white quadrilateral Q and the pentagon P. (b) The triangles
+with vertices at the endpoints of the common side of P and F are
+collapsed into triple points. Then P and Q become triangles. The
+common triple point of P and Q is already surrounded by four tri-
+angles, and the other triple point by only three. The third of these
+triangles is projective, bounded by pseudolines 3, 4,∞. (c) Pseu-
+doline 13 is added so that the second triple point gets a fourth
+triangle, bounded by pseudolines 1, 3, 13. The resulting arrange-
+ment of 14 pseudolines has a3 = 54 triangles and a third triple
+point.
+===== PAGE 35 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 35
+Table 5. Augmentation of 2-defective arrangements, by P-classes.
+The target a3 is the bound (1.5); an input is productive if at least
+one of its augmentations reaches it.
+productive inputs output P-classes
+n→N a3 inputs direct collapse total direct collapse total
+7 → 8 15 1 1 1 1 1 1 1
+13 → 14 54 6 3 2 4 10 4 14
+19 → 20 117 1312 64 75 137 275 168 443
+4.4. Computational results. In [3] we obtained exhaustive enumerations of 2-
+defective arrangements for n ≡ 1 (mod 6) with n = 7, 13, 19, and of perfect ar-
+rangements for n≤ 27. As input we took the representatives of their P-classes [3,
+Subsection 7.2]. The results for 2-defective inputs are summarized in Table 5.
+At n = 7 the single input class is productive under both patterns, and they give
+the same output P-class. At n = 13 one of the four productive input classes is
+productive under both patterns, and at n = 19 two of the 137. At N = 14, 20 the
+patterns share no output class: each of the 14 output classes at N = 14 and each of
+the 443 at N = 20 comes from exactly one input class by exactly one pattern. For
+manyinputarrangements, theprogramfindsnoroutethatreaches(1.5).8 Forlarger
+n, augmentation also reaches (1.5): we found examples at n = 25, 31, 37, 43 [21].
+As mentioned above, a 2-defective arrangement may contain one pentagonal
+defect. Such arrangements first appear at n = 25. For all 2324 P-classes of such
+arrangements of 25 pseudolines, the program finds no augmentation reaching (1.5).
+Applied to perfect arrangements, the program produces simple and non-simple
+arrangements, but none exceeds (1.4): multiple points give no advantage there.
+Both augmentation patterns work for pseudolines and do not guarantee stretch-
+ability. We stretched all 14 augmented P-classes for N = 14, 353 of the 443 for
+N = 20, and 25 for N = 32; they are published in the online gallery [22]. Some of
+them contain a pair of parallel lines; a small rotation of one line of the pair makes
+them cross without decreasing the number of triangles. Examples are shown in
+Figures B.6, B.7 and B.9, and an arrangement of 44 pseudolines in Figure B.11.
+Augmentation does not produce all known optima. A new pseudoline added to
+9 pseudolines creates at most 4 triple points, and collapse adds at most 2, so the
+arrangements with N = 10 and 10 triple points (Figure B.2) cannot be obtained
+this way. For N = 12, there is no perfect arrangement of 11 pseudolines, and for
+the optimal arrangements of 11 pseudolines the program finds no augmentation
+reaching (1.5); all optima for N = 12 are non-simple (Table 4).
+8Consider direct augmentation. To exceed (1.4), the new pseudoline must pass through vertices
+of the original arrangement, which are all simple, so it creates triple points. At least one of them
+must be reduced: otherwise, by Lemma 3.9, the triple points can be removed without losing
+triangles, and the result is a simple arrangement. A reduced triple point is an endpoint of double
+segments (Subsection 3.5). Unused and double segments form the phase seam, which contains a
+closed curve that is non-contractible in RP2 (Lemma 5.3; Figure 7 shows it for an arrangement
+obtained by direct augmentation). The local coloring differs from the checkerboard coloring of the
+original arrangement only in the faces cut by the new pseudoline, so the seam lies within these
+faces and runs along the new pseudoline, which is non-contractible as well. We expect the criterion
+for reaching (1.5) to lie in the relative position of these two curves, but we have not found it.
+===== PAGE 36 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 36
+5. Discussion
+5.1. Our results. Theorem 3.11 gives the maxima 7, 15, 25, 38, 54 for n =
+6, 8, 10, 12, 14, and all of them attain (1.5). For n ≡ 2 (mod 6), the series of Sec-
+tion 2 and the augmented arrangements of Section 4 up to n = 44 exceed (1.4) by
+exactly one. For n≡ 0, 4 (mod 6), augmenting perfect arrangements attains (1.4).
+None of the arrangements we found exceeds (1.5).
+The doubling mechanism of Section 2, with one line temporarily removed and
+then restored, may also work for starting arrangements of other series, e.g. 2·2t +2,
+14 · 2t + 2, 18 · 2t + 2. The first two, however, contain arrangements with the same
+number of triangles as the perfect arrangements of the series 2·2t +1, 14·2t +1 [10]
+with an outermost line added, so they are of little interest as new results.
+Other series of line arrangements with n ≡ 2 (mod 6) attaining (1.5), such
+as 18 · 2t + 2, would be of interest, since they cannot be obtained by adding an
+outermost line. For pseudolines, such series exist. Doubling pseudolines needs
+only the combinatorial part (D3) of the hypotheses of Lemma 2.3. The removed
+pseudoline R can be drawn so that it cuts off triangles from the combinatorial
+analogs of the right wedges, as in Lemma 2.5. With the increments n2 and n/2 the
+result attains (1.5) again. The arrangements of Figures B.7 and B.9 give the series
+18·2t+2 and 30·2t+2 in pseudolines; their members up to t = 3, all attaining (1.5),
+are in the repository [21]. In contrast, the arrangement of Figure B.11 violates (D3)
+for every choice of Y0: every doubling of it gives 86 pseudolines with at least three
+triangles fewer than (1.5).
+The first three members of the pseudoline series 18 · 2t + 2, with n = 20, 38, 74,
+are stretchable (Figures B.7 and B.10 and Tables B.1, B.3 and B.4). Stretched
+members do not yet give a series of lines: doubling lines also needs the metric
+conditions (D1) and (D2), and the removed line has to be movable arbitrarily far
+away, like R in (2.3). We have a candidate construction of a series 18 · 2t + 2 of
+straight line arrangements that starts from another arrangement of 20 lines and
+avoids the last requirement. As t grows, the point R∩Y0 approaches the point
+where Y0 meets another line of the arrangement, rather than the point at infinity
+of Y0. After the last doubling we change the affine chart so that R becomes the
+line at infinity and the former line at infinity becomes a line of the arrangement. In
+this chart the arrangement attains (1.5). Its members with n = 20 and n = 38 are
+verified in rational interval arithmetic. We will present the construction separately.
+5.2. Upper bounds and future work. For non-simple arrangements the only
+applicable upper bound is (1.2). It is often referred to as Tamura’s bound [23]. For
+even n ≥ 6 it is attained by no known arrangement, from the literature or from
+this paper. The gap is at least ⌊n/6⌋, and we conjecture that this holds in general.
+Conjecture 5.1. For even n, the number of triangular faces of an arrangement A
+of n pseudolines satisfies
+a3(A) ≤
+⌊n(n− 2)
+3
+⌋
+−
+⌊n
+6
+⌋
+=
+
+
+
+n(n− 5 2 )
+3 , n≡ 0, 4 (mod 6)
+n(n− 5 2 ) + 1
+3 . n≡ 2 (mod 6)
+(5.1)
+This bound is convenient to restate in terms of the waste, defined as
+w(A) = n(n− 2) − 3a3(A). (5.2)
+===== PAGE 37 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 37
+The waste counts the segment units that do not go into triangles and reflects the
+gap between the actual number of triangular faces of the arrangement and (1.2).
+The conjecture (5.1) then takes the same form for all even n:
+w(A)
+?
+≥n/2 − 1. (5.3)
+The definition (5.2) gives w ≡n(n− 2) (mod 3). Hence w can equal n/2 − 1 only
+for n ≡ 2 (mod 6), and for n ≡ 0, 4 (mod 6) the inequality (5.3) automatically
+strengthens to w(A) ≥ n/2. So the split into cases is due to rounding alone, and
+the uniform bound (5.3) allows a triangle over (1.4) only for n≡ 2 (mod 6).
+Why do we believe that the bound holds?
+(1) The series 6·2t+2 of Section 2 and the series 2·2t+1 with an outermost line
+added [9, 10] attain the bound for infinitely many even n in every residue
+class modulo 6.
+(2) The bound has no exceptions at small n (unlike (1.1)): it holds for all even
+n up to 14 by Theorem 3.11, and no counterexample is known for larger n.
+(3) It is natural to expect the bound to be polynomial in each residue class,
+as in the odd case [6]. Tamura’s bound (1.2) and the known series fix the
+leading term as n2/3. The exact values of Section 3 for n = 6, 8, 10, 12, 14
+and the trivial case n = 4 give two points in each residue class of n modulo
+6 and thereby fix the linear and the constant term.
+(4) The exact values for n ≤ 14 alone rule out some other candidates for a
+sharp bound, for example the bound of Clément and Bader [23] with the
+additional term −1 for some residues: the gap between Tamura’s bound
+(1.2) and the computed optima is exactly ⌊n/6⌋ for these n. This is why it
+was important for us to check n = 12 computationally, where the gap first
+reaches 2. For this case we had to develop the prunings of Appendix C and
+prove that they lose no words.
+We anticipate a natural question from the reader. The series of Section 2 starts
+at n = 8, and each of its arrangements has only two triple points. What guarantees
+that for larger n additional multiple points will not absorb the unused segments
+and break the conjectured bound? Perhaps this effect is absent for small n only
+because there is not enough room in the arrangement? We have no such guarantee,
+and this is exactly what the conjecture asserts. But we can show what would have
+to happen and how the growth of n affects it.
+From here on we omit the argument A where this causes no confusion. In the
+simple case the waste w equals the number u of unused segments (1.3). More
+generally, if the only multiple points are t3 triple points, (3.10) gives
+w = 3t3 + u−d. (5.4)
+Vertices of higher multiplicity add ∑ m≥4 m(m− 2)tm = 8t4 + 15t5 + ··· to the
+waste. We assume that triple points suffice to minimize the waste and omit higher
+multiplicities in this section.
+Can the unused segments be absorbed completely? The answer is given by the
+identity (5.4), which reads as a conservation law for charge. We assign the charge
++1 to an unused segment, +3 to a triple point (it takes three segment units), and −1
+to a double segment. A simple arrangement has no double segments, so negative
+charge can appear only in the presence of triple points. The total charge 3t3 +u−d
+equals w and is determined by a3 alone.
+===== PAGE 38 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 38
+The question of what multiple points gain by absorbing unused segments is there-
+fore the question whether the negative charge d can exceed the positive charge 3t3
+in absolute value. The computations give no example where it can. The inequality
+d
+?
+≤ 3t3, (5.5)
+whichby (5.4)isequivalenttow≥u, holdsforallarrangementsfromtheexhaustive
+enumerations and from augmentation, and is strict for t3 > 0: d≤ 3t3 − 1.
+The waste decreases only if the multiple points destroy more unused segments
+than the remainder 3t3 −d of their own charge. Otherwise they only shift the
+waste between the terms. For example, in the extreme case n = 10, each of the
+two optima of Figure B.2 has t3 = 10 triple points, no unused segments at all
+(u = 0), but d = 25. All five unused segments of the simple optimum went into the
+remainder 3t3 −d = 5, and the total charge w = 5 = n/2 did not change. For n≡ 2
+(mod 6) the multiple points do gain, but in every arrangement we have found the
+gain is at most one triangle.
+We could prove only a weaker form of (5.5): the discharging argument of Corol-
+lary C.6 gives u≤w + 3 2 t3, that is, d≤ 9 2 t3.
+Can the growth of n help the waste disappear? In the even case the waste is not
+a local phenomenon confined to small neighborhoods: it forms a global structure.
+To see this, pass from the arrangement A of n pseudolines to its projective closure
+A+ of N = n + 1 pseudolines, which contains the line at infinity. The notions of
+unused and double segments extend to A+, and we denote their numbers by u+ and
+d+. Unlike in Subsection 4.2, here N is odd, so there is no checkerboard coloring,
+and we use the local coloring instead: triangles are black and all other faces are
+white. Two faces sharing a segment then have different colors if it is an ordinary
+used segment, and the same color if it is an unused or double segment. So if there
+are few unused and double segments, the arrangement has large regions (phases)
+where the local coloring is a checkerboard coloring. The phases are separated by a
+phase seam made of unused and double segments (Figure 7).
+Definition 5.2. The phase seam Z is the set of unused and double segments of
+the projective closure A+.
+Lemma 5.3. Let n be even. Then every vertex of A+ has even degree in Z,
+and exactly one connected component of Z contains a closed curve that is non-
+contractible in RP2.
+Proof. A vertex is an endpoint of an even number of segments. On a full turn
+around it, the color changes at every segment outside Z and returns to the starting
+one, so the number of segments outside Z is even, and so is the number in Z.
+In the sphere model, take a path from a face to its antipode that avoids the
+vertices. It crosses each of the n + 1 projective pseudolines an odd number of times,
+and since n + 1 is odd, the total is odd. The antipode is the same projective face,
+with the same color, so the color changes an even number of times along the path,
+and the path crosses Z an odd number of times. In RP2 the path becomes a non-
+contractible closed curve γ. Since all degrees in Z are even, the segments of Z
+split into closed curves. A contractible closed curve meets γ an even number of
+times, so at least one of these curves is non-contractible. Only one component of
+Z contains such curves: curves in different components are disjoint, while any two
+non-contractible closed curves in RP2 meet, like two projective lines. □
+===== PAGE 39 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 39
+(a) An optimal arrangement of 14 lines in the affine plane, from direct augmentation (Section 4).
+(b) The same arrangement with the line at infinity on the sphere (phase seam shown dashed).
+Figure 7. Phases of the local coloring and the phase seam.
+===== PAGE 40 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 40
+The proof uses the parity of n. For odd n the conclusion fails: either there is
+no seam at all (perfect case) or the seam consists of the boundaries of the defects
+(see [3, Subsection 2.5]), and then it does not go around the projective plane.
+Thus the charged elements are not scattered arbitrarily over the arrangement:
+they lie on closed contours, and one of these contours goes around the projective
+plane. Even if no unused segments are left in the affine arrangement, as in Fig-
+ure B.2, the seam does not disappear: in A+ it runs along the double segments of
+A and along the unused and double segments of A+ that lie on the former rays and
+on the line at infinity. The seam is a topological obstruction. It does not depend on
+n being small or on the lack of room in the arrangement. Multiple points change
+the composition of the seam (see (5.4)) but cannot destroy it.
+Unfortunately, u and d enter the “length” of the seam with the same sign, |Z| =
+u+ + d+, and (5.4) with opposite signs. Therefore a lower bound on the length
+of the seam does not yield a bound on w. For the same reason, considerations of
+parity or of the checkerboard coloring do not help either: they do not distinguish
++d from −d. Moreover, the contribution of a multiple point is not determined
+by its neighborhood alone. It also depends on the neighborhoods of the opposite
+endpoints of the double segments. To prove the bound, one therefore has to pass
+from the statement “the seam is unavoidable” to the statement (5.3) “the waste is
+at least n/2 − 1”.
+Blanc’s bound (1.4) does not carry over to non-simple arrangements directly. His
+argument is a count over pseudolines in two stages, demand and sharing. Along a
+pseudoline with an odd number of vertices, the alternation of triangles cannot close
+up, so each pseudoline requires an adjacent unused segment [6, Proposition 2.3].
+This is the demand. One segment serves at most two pseudolines, and this is the
+sharing. Multiple points break it in two ways. A pseudoline through triple points
+escapes the argument. At a triple point the alternation of triangles is thrown out
+of step, and an odd number of such points also changes the parity of the number of
+vertices, so the alternation is allowed to close up. A pseudoline free of triple points
+still has an odd number of vertices and still makes its demand, but the demand
+can be met from another source. Besides an adjacent unused bounded segment,
+as in Blanc’s argument, it can be met by a double segment with one endpoint on
+the pseudoline and a triple point at the other (a “simple leg” of that triple point,
+see Lemma C.4). The demand is then met by the three units that the triple point
+contributes to (5.4). The arrangements of Figure B.2 show the first mechanism
+in the limit: in each of them all ten lines pass through triple points, the demand
+disappears completely, and u = 0.
+However, meeting the demand through u or d does not yield a bound on w. The
+reason is the same as for the length of the seam: double segments enter the demand
+with a plus sign and (5.4) with a minus sign.
+We arrive at the following conclusions. In the even case, non-simple arrange-
+ments exceed the simple bound (1.4) for arbitrarily large n (Section 2). The phase
+seam, which contains the support of the waste, is unavoidable for topological rea-
+sons. Every pseudoline free of triple points makes a demand for waste, and the
+demand is met by an unused segment or by the units of a triple point transferred
+through a double segment. What is missing for a proof is a quantitative statement
+of how much waste the triple points must transfer to the pseudolines with a demand
+and leave on the pseudolines through them.
+===== PAGE 41 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 41
+Appendix A. Intersection orders in the starting arrangement
+We determine the coordinates and the order of the intersection points of the
+starting arrangement, the bounding box of these points, and the number of faces.
+We also treat the first doubling step (n = 6) separately, because it partly differs
+from the general step.
+A.1. Parameters. ThelinesR,Y0,L1,...,L6 are givenby theequations (2.3), and
+the parameters ε, η, δ by (2.4). Since nt ≥ 6, we have
+ε≤ 1 24, η≥ 3 √ 3 · 66 > 2 · 105, δ≥ 2 · 66 > 9 · 104. (A.1)
+Lemma A.1. The slopes u and v (2.5) of the lines L5 and L6 satisfy
+u< 0 <v, 9 5 <|u|< 2, 3 <v < 4. (A.2)
+Thus the slopes of L1,L4,L5,L6 do not exceed 4 in absolute value, and the minimum
+absolute value of a slope among L1,...,L6 is mmin(A0) = 2/5.
+Proof. We estimate the term ε
+√
+3 (2η + 1) in the denominator of u:
+ε
+√
+3 (2η + 1) > 2ε
+√
+3 η =
+√
+3
+4nt
+· 6
+√
+3 n6 t = 9 2 n5 t ≥ 9 2 · 65 > 3,
+so the denominator in (2.5) is positive and greater than 2η. Hence u< 0 and
+|u| = 4η 2η− 3 + ε √ 3(2η + 1) < 4η 2η = 2.
+On the other hand, the same denominator equals 2η(1 + ε
+√
+3) − (3 −ε
+√
+3), and
+3 −ε
+√
+3 > 0 by (A.1). So the denominator is less than 2η(1 + ε
+√
+3), which gives
+|u|> 4η 2η(1 + ε √ 3) = 2 1 + ε √ 3 ≥ 2 1 + √ 3/24 > 9 5.
+For v:
+v = 4
+√
+3√
+3 + 9ε < 4
+√
+3√
+3 = 4, v ≥ 4
+√
+3√
+3 + 9/24 = 4
+√
+3√
+3 + 3/8 > 3.
+The absolute values of the slopes of L1,...,L6 are 1/2, η, η, 2/5, |u|, v, and the
+smallest of them is 2/5. □
+A.2. Coordinates of the intersection points. The lines of the starting arrange-
+ment are pairwise nonparallel, and none of them is vertical. Therefore the order of
+the intersection points along a line is the order of their x-coordinates. Below we
+list the x-coordinates of all intersection points, including the triple points
+P = L1 ∩L4 ∩L6, Q = L1 ∩L3 ∩L5.
+The orders (A.6) in the next subsection are obtained from them by sorting.
+Two lines y = m(x−a) and y = m′(x−a′) intersect at the point with coordinates
+x = ma−m′a′
+m−m′ , y = mm′(a−a′) m−m′ . (A.3)
+We compute the coordinates of the triple points. By (A.3), the lines L1 and L4
+intersect at the point
+P =
+(
+−
+√
+3
+9 , −4
+√
+3
+9
+)
+,
+===== PAGE 42 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 42
+and the line L6 : y = v(x−ε) passes through P if and only if
+v = y(P ) x(P ) −ε = −4
+√
+3/9
+−
+√
+3/9 −ε = 4
+√
+3√
+3 + 9ε,
+as (2.5) requires. The lines L1 and L3 intersect at the point
+Q =
+(η/ √ 3 − √ 3/2
+η + 1/2 , − 2η√ 3 (η + 1/2) ) , (A.4)
+and the line L5 : y = u(x + ε) passes through Q if and only if
+u = y(Q) x(Q) + ε = −2η/
+√
+3
+η/
+√
+3 −
+√
+3/2 + ε(η + 1/2)
+= −2η η− 3/2 + ε √ 3(η + 1/2) = − 4η 2η− 3 + ε √ 3(2η + 1),
+that is, again under condition (2.5). Thus P and Q are triple points. There are no
+other multiple points, since on each line the x-coordinates of all other intersection
+points are distinct (Lemma A.2).
+(i) Intersection points of Y0,L1,L4,L5,L6. Apart from Q, which we assign to
+group (iii), these five lines meet at P and at the following points:
+Y0 ∩L1, Y0 ∩L5, Y0 ∩L6, Y0 ∩L4 : x = −
+√
+3, −ε, ε,
+√
+3,
+L4 ∩L5 : x = 2
+√
+3/5 + uε
+2/5 −u , L5 ∩L6 : x = ε (u + v) v−u .
+By (A.2), the numerator for L4 ∩L5 lies between 2
+√
+3
+5 − 2ε and 2
+√
+3
+5 , and the
+denominator between 2 5 + 9 5 and 2 5 + 2, so
+x(L4 ∩L5) > 2
+√
+3/5 − 1/12
+12/5 > 1 4, x(L4 ∩L5) < 2
+√
+3/5
+11/5 = 2
+√
+3
+11 < 1 3.
+For L5 ∩L6, (A.2) gives v−u = v + |u| > 0, u + v = v−|u| > 3 − 2 > 0, and
+(v−u) − (u + v) = −2u> 0, so
+0 <x(L5 ∩L6) <ε.
+(ii) Points on L2. The line L2 : y = −η(x + 1/
+√
+3) is almost vertical: by
+(A.1), the absolute value of its slope exceeds 2 · 105. By (A.3), it intersects a line
+D : y = m(x−a) at the point with x-coordinate
+x(L2 ∩D) = − 1√ 3 + gD m + η, where gD = m ( a + 1√ 3 ) .
+The denominatorsm+η of different lines are almost equal, since |m|≪η. Therefore
+the order of the points on L2 is determined primarily by the numerators gD:
+gL5 = u
+( 1√
+3 −ε
+)
+, gY0 = 0, gL1 = 1√ 3, gL4 = 8 5 √ 3, gL6 = v ( 1√ 3 + ε ) ,
+and by (A.2) and (A.1)
+− 2√ 3 <gL5 <−9 5 ( 1√ 3 − 1 24 ) <−24 25, √ 3 <gL6 < 4 ( 1√ 3 + 1 24 ) < 5 2.
+===== PAGE 43 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 43
+Sorting these values gives
+gL5 <−24 25 <gY0 = 0 <gL1 = 1√ 3 <gL4 = 8 5 √ 3 < √ 3 <gL6 .
+Replacing the denominators m + η by η does not change this order. Indeed, |gD|<
+5/2 for all these lines and |m|≤ 4, so m + η≥η− 4 > 105 by (A.1) and
+⏐⏐⏐⏐ gD m + η − gD η ⏐⏐⏐⏐ = |gD||m| η|m + η|≤ (5/2) · 4 η (η− 4) < 10−4 η .
+The difference between consecutive values of gD is bounded below by gL4 −gL1 =
+(8/5 − 1)/
+√
+3 =
+√
+3/5 > 1/3, so consecutive values of gD/η differ by at least 1/3η.
+Each of them shifts by less than 10−4/η. Therefore the order of the points on L2
+is the same: L5,Y0,L1,L4,L6. The points themselves lie in the strip ⏐⏐⏐⏐x + 1√ 3 ⏐⏐⏐⏐≤ 5/2 η− 4 < 1 104 .
+(iii) Points on L3. The line L3 : y = η(x− 1/
+√
+3) is also almost vertical, and
+similarly
+x(L3 ∩D) = 1√ 3 + hD η−m, where hD = m ( 1√ 3 −a ) .
+As in (ii), the left-to-right order on L3 is therefore determined primarily by the
+numerators hD:
+hL1 = − 2√ 3, hL5 = u ( ε + 1√ 3 ) , hL4 = − 4 5 √ 3, hY0 = 0, hL6 = v ( 1√ 3 −ε ) .
+Here the lines L1 and L5 give the same point Q (this is what the choice of u
+achieves), although the values hL1 and hL5 themselves differ. The denominators
+η + 1/2 and η−u compensate for the difference. Therefore only four values remain
+to be compared:
+hL1 = − 2√ 3 <hL4 = − 4 5 √ 3 <hY0 = 0 < 3 2 <hL6 ,
+where hL6 > 3
+(
+1√
+3 − 1 24
+)
+> 3 2 and hL6 < 4/ √ 3 < 5/2. Consecutive values differ
+by at least −hL4 = 4 5 √ 3 > 1 3 , and all of them are less than 5/2 in absolute value.
+The same estimate of the denominators as in (ii) gives the order of the points on
+L3: first Q, then L4, Y0, L6. All these points lie in the strip |x− 1/
+√
+3|< 10−4.
+(iv) The point V = L2 ∩L3. By (A.3),
+V =
+(
+0, − η√ 3 ) = ( 0, −3n6 t ) .
+(v) Points on R. Since η/
+√
+3 = 3δ/2 by (2.4), formula (A.3) gives
+x(R∩L1) = 2δ−
+√
+3
+3 , x(R∩L2) = − δ 2(1 + η), x(R∩L3) = δ 2(η− 1),
+x(R∩L4) = 5δ− 2
+√
+3
+3 , x(R∩L5) = δ−|u|ε 1 + |u| , x(R∩L6) = −δ−vε v− 1 ,
+x(R∩Y0) = δ.
+===== PAGE 44 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 44
+This yields the order of the x-coordinates on R:
+x(R∩L6) <x(R∩L2) <x(R∩L3) <x(R∩L5) <x(R∩L1) <x(R∩Y0) <x(R∩L4).
+The chain is verified by the following inequalities, which use the estimates (A.2)
+and (A.1):
+x(R∩L6) = −δ−vε v− 1 <−δ− 1/6 3 <−δ 4 <−
+√
+3
+9
+(
+vε< 1 6, v− 1 < 3 ) ,
+−
+√
+3
+9 = − δ 3 √ 3 δ <− δ 2(1 + η) = x(R∩L2) < 0 ( 2(1 + η) > 2η = 3 √ 3 δ ) ,
+0 <x(R∩L3) = δ 2(η− 1) < δ 5δ = 1 5 < δ 4 ( 2(η− 1) = 3 √ 3 δ− 2 > 5δ ) ,
+δ
+4 < δ− 1/12 3 <x(R∩L5) = δ−|u|ε 1 + |u| < δ 1 + 9/5 = 5δ 14 ( |u|ε< 1 12 ) ,
+5δ
+14 <x(R∩L1) = 2δ−
+√
+3
+3 <δ = x(R∩Y0) < 5δ− 2
+√
+3
+3 = x(R∩L4) (
+13δ > 14
+√
+3, δ >
+√
+3
+)
+.
+Thus the points R∩L2 and R∩L3 have x-coordinates in (−
+√
+3/9, 1/5), and all
+other points on R have |x|>δ/4.
+The line R has positive slope, so the y-coordinates of the points on it are ordered
+in the same way as the x-coordinates, and
+y(R∩D) ≤y(R∩L1) = −δ +
+√
+3
+3 <−δ 3 for D∈{L1,L2,L3,L5,L6}. (A.5)
+A.3. Intersection orders. The order of the intersection points along a line is the
+local sequence of the line [24]. For a simple arrangement, the local sequences of all
+its lines form its O-matrix [3, Section 5.1]. Table (A.6) below is an analog of this
+matrix for an arrangement with triple points.
+Lemma A.2. The left-to-right order of the intersection points on each line is as
+follows (the entry Li/Lj denotes a triple point shared with the lines Li and Lj):
+R L6 L2 L3 L5 L1 Y0 L4
+Y0 L1 L2 L5 L6 L3 L4 R
+L1 Y0 L2 L4/L6 L3/L5 R
+L2 L5 Y0 L1 L4 L6 R L3
+L3 L2 R L1/L5 L4 Y0 L6
+L4 L2 L1/L6 L5 L3 Y0 R
+L5 L2 Y0 L6 L4 L1/L3 R
+L6 R L2 L1/L4 L5 Y0 L3
+(A.6)
+Proof. Each row is obtained by sorting the x-coordinates from the previous sub-
+section. Groups (ii) and (iii) give the rows L2 and L3 without the points R∩L2,
+R∩L3, and V. The points on R other than R∩L2 and R∩L3 have |x| > δ/4,
+while all points of groups (i)–(iv) have |x|≤
+√
+3 < δ/4. Therefore these points on
+R stand at the ends of their rows. The remaining comparisons are as follows.
+• Row Y0 is given by the order of the zeros of the right-hand sides of (2.3),
+taking into account ε< 1√ 3 .
+• Rows L5 and L6: x(L5 ∩L6) <ε< 1 4 <x(L4 ∩L5).
+===== PAGE 45 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 45
+• Rows L1, L4, L6: the point P lies between group (ii) and zero, since − 1√ 3 +
+10−4 <x(P ) = −
+√
+3
+9 < 0.
+• Rows L2 and L3: −
+√
+3
+9 < x(R∩L2) < 0 < x(R∩L3) < 1 5 , so both points
+lie to the right of group (ii) and to the left of group (iii), and the point V
+with x = 0 separates them.
+• Rows L4 and L5: x(L4 ∩L5) < 1 3 < 1√ 3 − 10−4. □
+Corollary A.3. The rightmost intersection point of A0 on the line L4 is L4 ∩Y0.
+It is also the rightmost one on Y0.
+Proof. Rows L4 and Y0 of table (A.6) with R removed. □
+Corollary A.4. Among the intersection points of A0 on the line L2, the point
+V = L2 ∩L3 is the rightmost, and its left neighbor is L2 ∩L6. Among those on L3,
+the point V is the leftmost, and its right neighbor is the triple point Q.
+Proof. Rows L2 and L3 of table (A.6) with R removed. □
+A.4. Bounding box of the intersection points.
+Lemma A.5. All intersection points of A0 except V = L2 ∩L3 lie in the rectangle
+|x|≤
+√
+3, |y|≤ 8
+√
+3 < 14,
+and the point V itself has coordinates (0,−3n6 t ). Moreover, y(L2 ∩L6) < −1 and
+y(Q) <−1.
+Proof. The largest x-coordinate is
+√
+3 (the point Y0 ∩L4), and the smallest is −
+√
+3
+(the point Y0 ∩L1): groups (ii) and (iii) are within 10−4 of ∓1/ √ 3, and the other
+x-coordinates of group (i) do not exceed
+√
+3 in absolute value. Each point other
+than V lies on at least one of the lines Y0,L1,L4,L5,L6, for which |m|≤ 4 by
+Lemma A.1 and |a|≤
+√
+3. Therefore
+|y| = |m||x−a|≤ 4
+(√
+3 +
+√
+3
+)
+= 8
+√
+3.
+The point V = (0,−3n6 t ) itself is given in (iv). Finally, by (ii), x(L2 ∩L6) <
+− 1√ 3 + 10−4 <− 1 2 , so
+y(L2 ∩L6) = v
+(
+x(L2 ∩L6) −ε
+)
+< 3 ·
+(
+−1 2 ) = −3 2,
+and for the triple point Q, by (A.4),
+y(Q) = − 2η√ 3 (η + 1/2) = − 2√ 3 + 1√ 3 (η + 1/2) <− 2√ 3 + 10−5 <−1,
+since η > 2 · 105 by (A.1). □
+Lemma A.6. Each of the four R-triangles RL1L5, RL2L3, RL2L6, RL3L5 lies
+entirely in the half-plane y≤−1, whereas RY0L4 contains the point (δ, 0).
+Proof. By (A.5), all intersection points on R except R∩Y0 = (δ, 0) and R∩L4
+have y-coordinates less than −δ/3 <−1. The third vertices of these four triangles
+are Q, V, L2 ∩L6, and again Q, respectively, and their y-coordinates are also less
+than −1 by Lemma A.5. Hence all three vertices of each of these triangles lie in
+the half-plane y≤−1, and so does the whole triangle.
+The triangle RY0L4 has the point R∩Y0 = (δ, 0) as a vertex. □
+===== PAGE 46 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 46
+A.5. Counting faces.
+Lemma A.7. Three lines of the arrangement bound a triangular face if and only
+if, on each of them, the two corresponding intersection points are distinct and con-
+secutive.
+Proof. Denote the three lines by D1,D2,D3. Necessity: the side of the face on
+D1 is the segment with endpoints D1 ∩D2 and D1 ∩D3, with no intersection
+points in its interior. Sufficiency: a line E ̸= D1,D2,D3 entering the interior of the
+triangle crosses its boundary at two points, and these cannot both be vertices, since
+otherwise E would coincide with one of the Di. Hence E crosses the interior of a
+side, say the one on D1, that is, between D1 ∩D2 and D1 ∩D3, which contradicts
+their being consecutive. □
+Proof of Lemma 2.2. By Lemma A.7, triangular faces correspond to triples of lines
+whose intersection points are consecutive on all three of these lines. From (A.6) we
+obtain exactly 15 such triples:
+RY0L4, RL1L5, RL2L3, RL2L6, RL3L5,
+Y0L1L2, Y0L2L5, Y0L3L4, Y0L3L6, Y0L5L6,
+L1L2L4, L1L4L5, L2L4L6, L3L4L5, L4L5L6.
+The first five contain R, and the others belong to A0. Removing R creates no new
+triangles: the new adjacencies in rows L2 and L3 give no consecutive triples. By
+Lemma A.2, P and Q are the only multiple points of A0. □
+A.6. Wedges at the first step. At the first doubling step, n = n0 = 6. This is
+the only value in the series with n≡ 2 (mod 4). Lemma 2.4 lists the right wedges
+for n≡ 0 (mod 4) and does not extend to n = 6. We treat this case separately.
+Lemma A.8. Let n = 6, let the arrangement A satisfy (D1)–(D3) and (W1), let
+the slope of the line L4 be positive, and let
+B = A∪{M1,...,M6}.
+Then the right wedges of B that involve at least one new line are exactly the pairs
+(M1,M3), (L4,M2), (M4,M5), (Y0,M6). (A.7)
+There are 4 = n/2 + 1 of them, and each of the lines M1,...,M6 belongs to exactly
+one pair. Moreover, B satisfies (W1) with 12 in place of 6 and M6 in the role of
+L10.
+Proof. Compared with the general case in Lemma 2.4, the listing changes in two
+places. The auxiliary angles are
+β1,...,β6 = −5π 12 , −π 4 , −π 12, π 12, π 4 , 5π 12 ,
+and condition (2.20) i + j = n/2 + 1 = 4 holds for i = 1, j = 3, and also for
+i = j = 2 (β1 + β3 = 2β2 = −π/2), so the line M2 has no almost parallel partner.
+Similarly, (2.21) reduces to i + j = 10 and gives the index pair (4, 6), with M5 left
+without a partner at i = j = 5. In addition, 3n/4 = 9/2 is not an integer, so the
+pair (Ln−2,M3n/4) of (2.19) does not exist for n = 6. Its place is taken by the pair
+(L4,M2), and the slope of L4 is positive rather than negative as in the general case.
+===== PAGE 47 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 47
+The rightmost intersection points are found by case analysis, as in Lemma 2.4.
+The lines M1 and M3 satisfy (2.20), so
+x(M1 ∩M3) = −n6 sin(2β1) = n6 2 >n5.
+The lines M4 and M5 form a pair from (2.18) with i+j = 3n/2 = 9. Their auxiliary
+angles sum to π/2 −π/6 = π/3, and by (2.12) and (2.13)
+x(M4 ∩M5) = tan π 3 + θ = a4 + θ, 3 n8 <θ< 1 n2 .
+The line M6 intersects Y0 at x = b6 = cot(π/12) = a4 + 2.
+It remains to list the points on M2. For its intersections with M3,M4,M5,M6,
+the sums of auxiliary angles are β2 +βj = −π/3,−π/6, 0,π/6. By (2.12) and (2.13),
+these intersection points satisfy
+x(M2 ∩Mj) = tan(β2 + βj) + θj ≤ tan π 6 + 1 n2 < 1, |θj|< 1 n2
+(exactly x = 0 for j = 5). The line M2 intersects Y0 at the point x = b2 = −1, and
+by (2.10) the old lines Lk ̸= L4 at points with
+x(M2 ∩Lk) ≤a3 + 3 n9 < 1.
+For the point M1 ∩M2 the sum is −2π/3, and the term θ in (2.12) is negative by
+(2.13) (all three factors β1 + β2, β1, β2 are negative), so
+x(M1 ∩M2) < tan
+(
+−2π 3 ) − 3 n8 = a4 − 3 n8 .
+The intersection point L4 ∩M2, by contrast, lies to the right of a4. We argue as
+for the pair (Ln−2,M3n/4) in Lemma 2.4, but now the slope ℓ of L4 is positive, so
+L4 lies below each line Mj to the left of their common point and above it to the
+right. Hence L4 ∩M2 is the rightmost point on L4 among the intersection points
+with the new lines if at its x-coordinate the line M2 is the highest of the new lines.
+By (2.23), as in (2.24), this holds if Fk −F2 > 12/n9 for all k̸= 2. By (2.26) with
+n = 6, the leading term is Gj = −2 sin(πj/3) − 1. It attains its smallest value
+−1 −
+√
+3 for two values, j = 1 and j = 2, which gives a tie (in the general case,
+by contrast, the maximum is separated from the closest values by 2 sin(π/n)). The
+term Hj from the proof of Lemma 2.4 breaks the tie:
+H1 = −2(
+√
+3 − 1)
+n6 , H2 = −
+√
+3 + 1
+n6 ,
+F1 −F2 = 3 −
+√
+3
+n6 > 2.7 · 10−5 > 20 · 12 n9 .
+For the other k the gap is at least 1 already in the leading term. By (W1), there
+are no old intersection points on L4 to the right of a4. Moreover, F2 < 0, because
+its leading term is G2 = −1 −
+√
+3, so M2 passes above the point (a4, 0) of L4, and
+L4 ∩M2 lies to the right of a4. Hence it is the rightmost point on L4. It is also the
+rightmost point on M2, since all other intersection points of M2 lie to the left of
+a4. Thus the right wedges with a new line are exactly the pairs (A.7). There are
+four of them, and each index 1,..., 6 is covered once. In (W1), the role of L4 with
+a4 = cot(π/6) passes to M6 with b6 = cot(π/12). □
+===== PAGE 48 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 48
+Figure B.1. All 6 optimal arrangements for n = 6 (a3 = 7), with
+t3 = 0, 0, 1 in the first row and t3 = 2, 3, 3 in the second.
+Appendix B. Arrangements attaining the conjectured bound
+This appendix collects the arrangements referred to in the main text, in increas-
+ing order of n. The optimal arrangements for n = 6, 10, 12 (Figures B.1, B.2, B.4
+and B.5) give the lower bounds of Theorem 3.11; the two non-stretchable optima
+for n = 10 are drawn with pseudolines (Figure B.3). Figure B.8 shows the member
+C2 of the series of Theorem 2.1. Augmentation (Section 4) gives the arrangements
+of 20, 32 and 44 pseudolines in Figures B.6, B.7, B.9 and B.11. Doubling the ar-
+rangement of Figure B.7 gives the pseudoline series 18·2t +2 discussed in Section 5,
+whose members with n = 38, 74 are stretchable (Figure B.10 and Table B.4), and
+doubling that of Figure B.9 gives the series 30 · 2t + 2. Tables B.1 to B.4 give the
+equations of the stretched arrangements.
+Different shades correspond to different phases of the local coloring (Figure 7);
+unbounded triangles are lighter. The boundaries between the phases are thus the
+unused and double segments, that is, the part of the phase seam (Definition 5.2)
+visible in the affine chart. Figure B.11 is not colored.
+The coefficients mi,bi in the tables are exact. We checked in rational arithmetic
+that for these values the triple points are exact, the order of the crossings on every
+line agrees with the word of the arrangement, and the number of triangles is as
+stated.
+For brevity, letters in the words are written as their initial slot followed by m−2
+asterisks: a simple crossing (g, 2) ↦→ g, a triple point (g, 3) ↦→ g∗, a crossing of
+multiplicity 4 (g, 4) ↦→g∗∗, and so on.
+===== PAGE 49 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 49
+Figure B.2. Optimal arrangements for n = 10 with 10 triple
+points. Top: 0 2 4 6 5 4 3 1* 3* 6 5 8 6* 4* 2* 0* 8 6*
+4* 2* 1 4 3 5* 7. Bottom: 0 2 4 6 8 7 6 5 3* 1* 0 5* 3*
+1* 8 7 5* 3* 2 1 7* 5* 3* 5 7.
+===== PAGE 50 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 50
+Figure B.3. Non-stretchable optimal arrangements for n = 10
+with 10 triple points, drawn with pseudolines. Top: 0 1 3 6 7
+5* 4 2* 0* 4* 2* 6* 4* 8 6* 5 3* 1* 0 3 4 6 5 4 6. Bot-
+tom: 0 1 4 3 6 8 7 6 4* 2* 0* 6 4* 2* 1 8 6* 4* 2* 1 8
+6* 4* 3 6. Non-stretchability was verified by the method of bi-
+quadratic final polynomials [13]; the certificates are in the reposi-
+tory [21].
+===== PAGE 51 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 51
+Figure B.4. Optimal arrangements for n = 10 (a3 = 25): the
+stretchable arrangements other than those in Figure B.2, in in-
+creasing order of the number t3 of triple points. Here t3 = 0.
+===== PAGE 52 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 52
+Figure B.4. (continued) The first picture is the last one with
+t3 = 0. It is followed, row by row, by t3 = 1 (8 arrangements), 2
+(3), 3 (5), 4 (3), 5 (3), 6 (1), 7 (4), 8 (3), 9 (2).
+===== PAGE 53 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 53
+Table B.1. Equationsy = mix+bi of the lines of the arrangement
+in Figure B.7. The triple points lie on line 13 together with the
+pairs of lines {5, 7}, {6, 10}, {8, 11}.
+i mi bi i mi bi
+0 −0.034 −0.8668 10 12.4722 −49.01273808
+1 −0.1424 0.7687 11 5.3816 −8.8336011
+2 −0.3026 −3.2348 12 3.3902 −9.8084
+3 −0.4915 1.1772 13 2.4386 −0.9237
+4 −0.639 0.6319 14 1.2157 −3.5408
+5 −0.7707 4.87422138 15 0.833 −1.7987
+6 −1.1086 16.07732016 16 0.6615 −2.1437
+7 −4.1366 10.95505632 17 0.4958 −0.5564
+8 −6.343 22.67860632 18 0.3773 −2.1232
+9 −13.0923 24.1398 19 0.034 0.8634
+Table B.2. Equationsy = mix+bi of the lines of the arrangement
+in Figure B.9. The triple points lie on line 5 together with the pairs
+of lines {0, 2}, {1, 31}, {25, 27}, {28, 30}.
+i mi bi i mi bi
+0 −0.06476 −0.7560626464 16 4.11657 12.85756
+1 −0.1772 4.0055813476 17 2.86853 15.03237
+2 −0.19072 1.096562072 18 2.80636 9.09436
+3 −0.62491 0.88298 19 2.33795 10.55365
+4 −1.61302 −8.02093 20 2.12481 7.49822
+5 −1.74892 24.01463 21 1.85599 7.50283
+6 −1.82634 6.28754 22 1.16509 −2.18024
+7 −1.91825 −10.33657 23 0.59231 0.48538
+8 −2.06335 −8.8103 24 0.54137 −2.54997
+9 −2.09887 −12.3846 25 0.41874 −1.8998753596
+10 −3.7305 −13.36831 26 0.39469 −10.62239
+11 −5.84564 −35.30939 27 0.26104 −0.0145623976
+12 −7.7291 −25.79848 28 0.19652 −1.9637835856
+13 −22.151 −144.70811 29 0.18978 0.89411
+14 13.67108 42.57195 30 0.11893 −0.9276862965
+15 5.69142 32.4434 31 0.06777 0.8869491177
+===== PAGE 54 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 54
+Figure B.5. All 19 optimal arrangements for n = 12 (a3 = 38)
+in increasing order of the number of triple points: t3 = 2 (the first
+two rows), 3 (the third row), 4 (the fourth row and the first picture
+of the fifth), 5 and 6.
+===== PAGE 55 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 55
+Figure B.6. An arrangement of 20 lines with a3 = 117 triangles
+and 6 triple points, obtained by direct augmentation (Section 4).
+===== PAGE 56 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 56
+Figure B.7. An arrangement of 20 lines with a3 = 117 triangles
+and 3 triple points, obtained by collapse augmentation (Section 4).
+===== PAGE 57 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 57
+Figure B.8. An arrangement of 26 lines with a3 = 204 triangles
+and2triplepoints, combinatoriallyequivalentto C2 ofTheorem2.1.
+The positions of the lines are changed for readability.
+===== PAGE 58 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 58
+Figure B.9. An arrangement of 32 lines with a3 = 315 triangles
+and 4 triple points, obtained by direct augmentation (Section 4).
+Upper right: the framed region, enlarged.
+===== PAGE 59 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 59
+Figure B.10. An arrangement of 38 lines with a3 = 450 triangles
+and 3 triple points: the doubling of Figure B.7 in pseudolines,
+stretched. Lower left: the framed region, enlarged.
+===== PAGE 60 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 60
+Table B.3. Equationsy = mix+bi of the lines of the arrangement
+in Figure B.10. The triple points lie on line 20 together with the
+pairs of lines {12, 14}, {13, 17}, {15, 18}.
+i mi bi i mi bi
+0 −0.04793 0.6523 19 39.45675 −3.68082
+1 −0.0852 −1.02173 20 30.00493 32.33556
+2 −0.17455 0.54753 21 7.85177 6.5065
+3 −0.21998 −0.99642 22 4.83331 9.25869
+4 −0.29208 0.36745 23 4.55319 7.42156
+5 −0.32849 −0.87598 24 3.07899 10.56713
+6 −0.38084 0.14532 25 2.65403 6.21769
+7 −0.4004 −0.69737 26 1.39238 10.9832
+8 −0.42956 −0.12128 27 1.32243 7.00528
+9 −0.43625 −0.4151 28 0.45188 10.11089
+10 −0.90749 9.22924 29 0.34272 0.05092
+11 −2.40272 7.63847 30 0.3251 0.28583
+12 −2.59757 15.581461275 31 0.31861 −0.22649
+13 −2.99387 52.766107044 32 0.27275 0.46675
+14 −9.7393 11.9113976453 33 0.26314 −0.5276
+15 −10.3901 17.0924954295 34 0.18314 0.59326
+16 −12.70956 5.44985 35 0.17127 −0.76651
+17 −170.97458 156.7680040263 36 0.07339 0.66667
+18 1406.69858 551.8309088275 37 0.05342 −0.93754
+===== PAGE 61 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 61
+Table B.4. Equations y = mix + bi of an arrangement of 74 lines
+witha3 = 1764 triangles and 3 triple points. It is obtained from the
+arrangement in Figure B.7 by two steps of combinatorial doubling
+in pseudolines, analogous to Section 2, and then stretched. This is
+the third member of the series 18 · 2t + 2. The triple points lie on
+line 40 together with the pairs of lines {32, 34}, {33, 37}, {35, 38}.
+i mi bi i mi bi
+0 −6.65426468 −1091.43745452 37 0.14421861 55.116043480362134
+1 −6.64810537 −1090.3864598 38 0.14432907 55.1143550503036888
+2 −6.13520075 −1003.89886196 39 0.14480079 55.20455821
+3 −6.13374755 −1003.64270684 40 0.14497591 55.21414649
+4 −5.70667318 −931.62880038 41 0.14739226 55.63755173
+5 −5.70571304 −931.45708301 42 0.14962877 56.00380269
+6 −5.35498219 −872.31688205 43 0.15029264 56.12302765
+7 −5.35409169 −872.15825542 44 0.15480384 56.85487027
+8 −5.0732397 −824.80147333 45 0.15584749 57.07155497
+9 −5.07157073 −824.51294547 46 0.40556958 98.28282147
+10 −4.85294201 −787.64847296 47 0.4076748 99.52353415
+11 −4.85223516 −787.52360093 48 0.40962048 99.85523857
+12 −4.68721255 −759.69817544 49 0.42701422 102.7788107
+13 −4.68657182 −759.58585996 50 0.44390213 105.63945342
+14 −4.57304306 −740.44325058 51 0.48516687 112.57837511
+15 −4.57239659 −740.33138239 52 0.54937296 123.42912769
+16 −4.5057611 −729.09571234 53 0.66546018 142.9647525
+17 −4.50513696 −728.98903225 54 0.86891663 177.32112487
+18 −4.48337368 −725.31945462 55 1.47866731 280.03295081
+19 −1.5910024 −237.37186659 56 −13.67391141 −2275.26702125
+20 −0.41986925 −40.02412869 57 −13.66831944 −2274.3218405
+21 −0.41815525 −39.68721726 58 −13.29563964 −2211.47504171
+22 −0.21753219 −5.89835333 59 −13.28440237 −2209.57379786
+23 −0.20294042 −3.41383947 60 −12.60118553 −2094.35988763
+24 −0.1330755 8.34706968 61 −12.59582406 −2093.44621711
+25 −0.13299121 8.37372571 62 −11.69989116 −1942.36153415
+26 −0.10862691 12.47316892 63 −11.69402363 −1941.36001817
+27 −0.10854949 12.49109486 64 −10.71044458 −1775.49620678
+28 0.12516097 51.93883116 65 −10.70593721 −1774.72250631
+29 0.13048166 52.71558026 66 −9.72673613 −1609.59816906
+30 0.13483437 53.53791167 67 −9.72381877 −1609.09187701
+31 0.13954354 54.3160826 68 −8.80670122 −1454.43810158
+32 0.14060184 54.5227052048622872 69 −8.80451216 −1454.05453181
+33 0.14086713 54.6818822830280324 70 −7.98207725 −1315.36845915
+34 0.14291553 54.8884471310340848 71 −7.97990258 −1314.98770823
+35 0.1430402 54.9155142351386022 72 −7.26432733 −1194.32251028
+36 0.14305875 54.90438146 73 −7.26218807 −1193.9484859
+===== PAGE 62 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 62
+1 3 5 7 9 11 13 12 11 10 9 8 7 6 5 4 3 2 1 3 5 7 9 11 13 15 14 13 12 11 10 9 8 7 6 5 4 3 5 7 9 11 13 15 14 13 12 11 10 9 8 7 6 5 7 9 11
+13 15 17 19 21 23 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 10 9 8 7 9 11 13 15 17 16 15 14 13 12 11 10 9 11 13 15 17 19 18 17 16 15
+14 13 12 11 13 15 17 19 18 17 16 15 14 13 15 17 19 21 23 22 21 20 19 18 17 16 15 17 19 21 20 19 18 17 19 21 23 25 24 23 22 21 20 19 21
+23 25 27 26 25 24 23 22 21 23 25 27 29 28 27 29 31 33 32 31 33 34 36 38 37 36 35 33* 36 38 40 39 38 37 36 35 34 32* 31 30 29 31* 34 36
+38 40 42 41 40 39 38 37 36 35 34 33 32 31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 1 3 5 7 9
+11 13 15 17 19 21 23 25 27 29 28 27 26 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 3 5 7 9 11 13 15 17 19 21 23
+25 27 29 31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 3 5 7 9 11 13 15 17 19 21 23 25 27 29 31 34 36
+35 34 33 32 31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 7 9 11 13 15 17 19 21 23 25 27 29 31 33* 32 31
+30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 10 9 8 7 9 11 13 15 14 13 15 17 19 21 23 25 27 29 31 33 32 34 36 35 34 36
+38 37 36 35 34 33 31* 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 15 17 19 21 23 25 27 29 31 30 32 34 36 38 40 39 38 37 36 35 34 33 32
+31 29* 28 27 26 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 10 9 11 13 15 14 13 12 11 13 15 17 19 21 23 25 27 29 28 30 32 34 36 38 40
+42 41 40 39 38 37 36 35 34 33 32 31 30 29 27* 26 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 3 5 7 9 8 7 6 5 4 3
+5 7 9 11 10 9 8 7 6 5 7 9 11 13 15 17 16 15 17 19 18 17 19 21 20 19 18 17 19 21 23 22 21 23 25 27 26 24* 23 22 20* 19 18 16* 15 14 12*
+11 10 12 14 16 15 14 13 12 14 16 18 20 22 24 23 22 24 26 28 27 26 25 24 23 22 21 20 19 18 17 16 15 14 16 18 20 22 24 26 28 30 29 28 27
+26 25 24 23 22 21 20 22 24 26 28 30 32 31 30 29 28 27 26 25 24 26 28 30 32 34 33 32 31 30 29 28 27 26 25 24 23 22 24 26 28 30 32 34 36
+35 34 33 32 31 30 29 28 27 26 28 30 32 34 36 38 37 36 35 34 33 32 31 30 29 28 27 26 28 30 32 34 36 38 40 39 38 37 36 35 34 33 32 31 30
+29 28 30 32 34 36 38 40 42 41 40 39 38 37 36 35 34 33 32 31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 9* 8 7 9 10 12
+11 10 12 14 13 12 14 16 18 20 22 21 20 19 18 17 16 15 14 13 12 11 10 12 14 16 18 20 22 24 23 22 21 20 19 18 17 16 15 14 16 18 20 19 18
+17 16 18 20 22 24 26 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 10 12 14 16 18 20 22 24 23 22 21 20 22 24 26 28 27 26 25 24 23 22 21
+20 19 18 17 16 15 14 13 12 14 16 18 20 22 24 26 28 27 26 25 24 26 28 30 32 34 36 38 40 42
+Figure B.11. An arrangement of 44 pseudolines with a3 = 609
+triangles and 12 triple points, obtained by collapse augmentation
+(Section 4). Its word is printed below the picture.
+===== PAGE 63 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 63
+Appendix C. Counting segments and the state table
+This appendix justifies the two prunings announced in Subsection 3.5. Segment
+pruning (P4) discards a partial word if every completion of it has more unused
+segments than the balance (3.10) allows for a3 ≥ K. State table pruning (P5)
+skips a subtree if a subtree with the same state and no tighter budget constraints
+has already been traversed without giving words (Lemma C.12). Along the way,
+Appendix C.4 extends the early non-triangle count (P2) to all doomed faces, which
+gives the doomed-face count (P6). All three prunings are safe: they discard only
+empty subtrees, so the output of the program does not change.
+We keep the notation of Section 3: u is the number of unused segments, d
+the number of double segments (sides of two triangles at once), tm the number of
+vertices of multiplicity m, B =
+(n−1
+2
+)
+−K the budget of the target K, S(W ) the
+spending of a partial word W, and a[i] the label of the wire in slot i after W. The
+waste w (5.2) counts the segment units that do not go into triangles, and the target
+a3 ≥K bounds it by the waste limit b:
+w(A) ≤b
+def
+= n(n− 2) − 3K. (C.1)
+C.1. Segment balance for arbitrary multiplicities. In Section 3 we already
+wrote down the segment balance (3.10). We now prove it in a rewritten form that
+uses the definition (5.2) of the waste w(A).
+Lemma C.1. For every arrangement A of n≥ 3 pseudolines,
+w(A)
+def
+= n(n− 2) − 3a3(A) = u(A) −d(A) +
+∑
+v
+m(v)
+(
+m(v) − 2
+)
+. (C.2)
+Proof. Each edge of the arrangement borders exactly two faces, which lie on oppo-
+site sides of its pseudoline, so a bounded segment is a side of at most two triangles.
+The sides of a bounded face are bounded edges (a face bordering a ray is itself
+unbounded), and a side of a triangle is a whole edge. Hence, if we count for each
+bounded segment the triangles of which it is a side, the total is 3a3. Unused seg-
+ments contribute 0 to this sum, double segments 2, and the others 1, so by (3.5)
+3a3 = Eb −u + d =
+∑
+v
+m(v) −n−u + d.
+By (3.6), n(n− 1) = ∑ vm(v) ( m(v) − 1 ) , hence
+n(n− 2) − 3a3 = n(n− 1) −
+∑
+v
+m(v) + u−d = u−d +
+∑
+v
+m(v)
+(
+m(v) − 2
+)
+.
+□
+We bound the right-hand side of (C.2) by a discharging argument [20]. Assign
+to a vertex v the charge ch(v) = m(v)
+(
+m(v) − 2
+)
+, to an unused segment the charge
++1, to a double segment −1, and to the other segments 0. By Lemma C.1, the
+charges sum to w. The charge of a vertex has a direct meaning in terms of waste:
+each of the m pseudolines through it meets m− 1 others there at once and loses
+m− 2 segments.
+Thesearchcanuseanupperboundonuasapruning. Fora3 ≥K thewastesatis-
+fies w≤b by (C.1), so such a bound requires only a lower bound on the total charge
+of vertices and double segments. We transfer the charge of each double segment
+to its endpoints and bound the final charge ch∗(v) of every vertex. The transfer is
+===== PAGE 64 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 64
+possible because a double segment always has a multiple endpoint (Lemma C.2). A
+vertex of multiplicity ≥ 4 has a nonnegative final charge (Lemma C.3), and a triple
+point has a final charge of at least −3/2 (Corollary C.5). As a result we obtain
+u≤w + 3 2 t3 (Corollary C.6).
+C.2. Final charges of vertices.
+Lemma C.2. If a bounded segment e = PQ is a side of two triangles, then at least
+one of its endpoints has multiplicity ≥ 3.
+Proof. The argument is already given in [3, Subsection 2.3] for simple arrangements,
+but it actually uses only the simplicity of the endpoints of e. Let e⊂ℓ, and suppose
+that, besides ℓ, only the pseudolines ℓP and ℓQ pass through P and Q, respectively.
+Then a triangle with side e has its sides at P and Q on ℓP and ℓQ, and its third
+vertex is their common point. Two triangles on opposite sides of ℓ would give two
+distinct common points of ℓP and ℓQ. □
+We split the double segments into two classes: d≥4 consists of those with at least
+one endpoint of multiplicity ≥ 4, and d3 of all the others (by Lemma C.2, such
+a segment has an endpoint of multiplicity exactly 3, and its other endpoint has
+multiplicity 2 or 3). Then d = d3 + d≥4.
+Lemma C.3 (vertices of multiplicity ≥ 4). Let each segment of class d≥4 transfer
+its charge −1 to one of its endpoints of multiplicity ≥ 4. Then a vertex v of
+multiplicity m≥ 4 receives a charge of at least −2m, and its final charge is ch∗(v) ≥
+m(m− 2) − 2m≥ 0.
+Proof. Exactly 2m rays and bounded edges meet at a vertex of multiplicity m (two
+on each of the m pseudolines). The segments transferring charge to it are bounded
+edges, so there are at most 2m of them. The inequality 2m≤m(m− 2) holds for
+m≥ 4. □
+This does not work for a triple point: its charge is 3, while up to six double
+segments can be incident to it. We therefore distribute the charge of the segments
+of class d3, taking their other endpoints into account.
+Let P be a triple point. A double segment of class d3 incident to P is a simple
+leg of P if its other endpoint is simple, and a triple leg if its other endpoint has
+multiplicity 3. Denote the number of simple legs by λ2(P ) and the number of triple
+legs by λ3(P ). Each segment of class d3 has one or two endpoints of multiplicity
+3 (Lemma C.2). In the first case it transfers its charge −1 entirely to the triple
+endpoint, and in the second it splits the charge equally, − 1 2 to each. The final
+charge of a triple point is then
+ch∗(P ) = 3 −λ2(P ) − 1 2 λ3(P ). (C.3)
+Lemma C.4 (simple legs). Let h1,...,h6 be the edges of a triple point P, num-
+bered in cyclic order. No two consecutive edges are both simple legs. In particular,
+λ2(P ) ≤ 3.
+Proof. Indices are taken modulo 6. Suppose, to the contrary, that hr and hr+1 are
+simple legs. Each of them is a double segment, so the three consecutive sectors
+(Definition 3.8) adjacent to them are all triangles: the sectors between hr−1 and hr,
+between hr and hr+1, and between hr+1 and hr+2. The sides at P of the triangular
+sector between hj and hj+1 are the edges hj and hj+1 themselves. Let Qj be the
+===== PAGE 65 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 65
+other endpoint of hj. Then the triangular sectors are PQjQj+1 (j = r− 1,r,r + 1).
+Let the side QrQr+1 lie on a pseudoline ℓ. Besides the pseudoline containing hr,
+only ℓ passes through the simple vertex Qr, so the side Qr−1Qr also lies on ℓ, that
+is, Qr−1 ∈ℓ. Similarly, Qr+2 ∈ℓ. But Qr−1 and Qr+2 also lie on the pseudoline ℓ′
+containing the edges hr−1 and hr+2, which lie on opposite sides of P, so ℓ and ℓ′
+have two common points. Moreover, ℓ̸= ℓ′: the pseudoline containing hr meets ℓ
+at Qr and ℓ′ at P. This is a contradiction. The set of simple legs contains no two
+consecutive elements of the 6-cycle, so it has at most three elements. □
+Corollary C.5. Every triple point satisfies ch∗(P ) ≥− 3 2 .
+Proof. The point P is incident to six edges, so λ2(P ) + λ3(P ) ≤ 6, and
+ch∗(P ) = 3 −λ2 − 1 2 λ3 ≥ 3 −λ2 − 1 2 (6 −λ2) = −λ2 2 ≥− 3 2
+by Lemma C.4. □
+The bound of this corollary is sharp. In a triangle with its three medians (six
+lines, four triple points), the common point of the medians has λ2 = λ3 = 3 and a
+final charge of exactly −3/2.
+C.3. Bounding the number of unused segments.
+Corollary C.6. For every arrangement of n≥ 3 pseudolines,
+u≤w + 3 2 t3, (C.4)
+where t3 is the number of vertices of multiplicity exactly 3. In particular, if a3 ≥K,
+then u≤b + 3 2 t3 with the waste limit b of (C.1).
+Proof. By Lemma C.1, the initial charges sum to w. The transfer does not change
+the sum, and after it the total charge of the segments equals u, so
+w = u +
+∑
+v
+ch∗(v) ≥ u + ∑
+P : m(P )=3
+ch∗(P ) ≥ u− 3 2 t3,
+since the final charges of vertices of multiplicity ≥ 4 are nonnegative (Lemma C.3)
+and those of triple points are at least − 3 2 (Corollary C.5). The second part follows
+from (C.1). □
+C.4. Doomed faces. Corollary C.6 bounds u in terms of t3 for a finished arrange-
+ment A. To use it for pruning at a partial word W, we need two bounds that hold
+for all completions of W: a lower bound on u and an upper bound on t3. The
+first comes from segments each of whose two faces has closed as a non-triangle or
+is already doomed (Lemma C.8). The second comes from the budget B of Sub-
+section 3.3, strengthened by a similar argument about doomed faces (Lemma C.9).
+Comparing the two bounds is the segment pruning. Its final version also bounds the
+final charges of the vertices of W by what is known about their edges (Lemma C.10).
+In this subsection we describe the criteria for a face to be doomed.
+In the terminology of Section 3, a bounded triangle is a face i that was opened,
+received exactly one intermediate vertex and closed.
+A continuation of a partial word W that does not close face i does not change
+the sets of labels in slots 0,...,i and in slots i + 1,...,n− 1 (see the proof of
+Lemma 3.6). The labels a[i] and a[i + 1] can then change only under letters that
+give face i intermediate vertices. A letter with g + m− 1 = i reverses an increasing
+block and puts its minimum, one of the labels in slots 0,...,i, into slot i. A letter
+===== PAGE 66 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 66
+withg = i+1 puts the maximum of its block, one of the labels in slots i+1,...,n−1,
+into slot i + 1.
+Lemma C.7. Suppose that in some completion of a partial word, face i closes after
+receiving k more intermediate vertices. (a) If a[i] > a[i + 1], then k ≥ 1. (b) If
+a[i] > max(a[i + 1],...,a[n− 1]) and a[i + 1] < min(a[0],...,a[i]), then k≥ 2.
+Proof. At the moment of closing, the labels in the block of the closing letter increase,
+in particular a[i] <a[i + 1]. (a) Before closing, the pair a[i],a[i + 1] is changed only
+by letters that give face i intermediate vertices, so there is at least one such letter.
+(b) By (a), k≥ 1, and it remains to exclude k = 1. If the only intermediate vertex
+is produced by a letter with g = i + 1, then a[i] does not change, and slot i + 1
+receives one of the labels to the right of slot i. By hypothesis this label is smaller
+than a[i], and closing is impossible. If the only intermediate vertex is produced by
+a letter with g + m− 1 = i, then a[i + 1] does not change, and slot i receives one
+of the labels to the left of slot i + 1. By hypothesis this label is larger than a[i + 1],
+and closing is again impossible. □
+A face that has not closed yet is doomed if it becomes a bounded triangle in no
+completion. Each of the following five criteria makes a face doomed:
+(1) face i has not been opened by any letter (it is unbounded on the left);
+(2) the face already has ≥ 2 intermediate vertices, so it will have ≥ 4 sides if
+it closes, and it is unbounded if it does not;
+(3) the labels in slots 0,...,i are already final, so the face will not close, that
+is, it is unbounded (Lemma 3.6);
+(4) the face has exactly one intermediate vertex and a[i] >a[i+1]: at least one
+more appears before closing (Lemma C.7(a)), so there will be ≥ 2 when it
+closes;
+(5) the face has no intermediate vertices, but a[i] exceeds all labels to the right
+of slot i and a[i + 1] is less than all labels to the left of slot i + 1: by
+Lemma C.7(b), at least two appear before closing.
+The first three criteria are checked against the status of the face and the labels
+to its left, the fourth against the pair of wires in slots i and i + 1, and the fifth
+against this pair and all labels. Being doomed is defined over all completions, so
+a face stays doomed until it closes, even if the criterion that established it stops
+holding (for example, criterion 5 may hold for W, criterion 4 for an extension of
+W, and criterion 2 for a further extension).
+The early non-triangle count (P2) already counts, through the term δS(W ), the
+faces that have at least two intermediate vertices. This argument uses only the fact
+that such a face will close and will not become a triangle, so it extends to every
+doomed bounded face. Let δ+S(W ) ≥ δS(W ) be the number of bounded faces
+doomed by criteria 2, 4 and 5 of the list above (criteria 1 and 3 mean that the face
+is unbounded). In modes II–IV (Table 1) the search discards a branch as soon as
+S(W ) + δ+S(W ) >B. This is the doomed-face count (P6).
+C.5. Segment pruning.
+Lemma C.8 (early counting of unused segments). In each of the following two
+cases, a segment e of a partial word W is, in every completion of W, bounded and
+used by no triangle. (a) The segment e is already formed (both its endpoints are
+crossings produced by letters of W), and each of the two faces bordering it is doomed
+===== PAGE 67 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 67
+or has closed as a non-triangle. (b) The segment e is the current segment of the
+wire in slot p (the part of this wire after its last crossing in W), faces p− 1 and
+p are doomed (for p = 0 or p = n− 1, one of them is the outer unbounded region,
+which never becomes a bounded triangle), and the wire already has a crossing in W
+and still has an uncrossed pair, that is, some slot to the left of p holds a smaller
+label or some slot to the right of p holds a larger one.
+Proof. (a) Neither of the two faces of a formed segment becomes a bounded triangle,
+and both its endpoints are crossings of W. (b) The segment of the wire in slot p
+borders the current faces p − 1 and p, and they do not change until the next
+crossing on this wire: every letter that closes face p− 1 or p contains slot p in its
+block. Both faces are doomed, so neither becomes a bounded triangle, and e is a
+side of no triangle. Every pair of wires crosses exactly once, so in every completion
+the wire has one more crossing, and the current segment is bounded. □
+Let ulb(W ) be the number of segments that Lemma C.8 shows to be unused.
+Every completion of W satisfies u≥ulb(W ).
+Lemma C.9 (triple-point ceiling). Let P (W ) be the number of wire pairs already
+crossed in a partial word W. Then every completion with a3 ≥ K has at most
+t3(W ) + f triple points, where t3(W ) is the number of triple points of W and
+f = min
+{⌊(n
+2
+)
+−P (W )
+3
+⌋
+, B−S(W ) −δ+S(W )
+}
+.
+Proof. Each future triple point uses exactly three of the pairs of wires that have
+not crossed yet. Vertices of higher multiplicity use more pairs. This gives the first
+bound. Further, each future triple point adds
+(3−1
+2
+)
+= 1 to S, and the closing of
+the faces counted in δ+S(W ) adds another δ+S(W ) to S. A word with a3 ≥K has
+S ≤B, which gives the second bound. □
+Corollary C.6 together with Lemmas C.8 and C.9 already allows pruning at a
+partial word W: every completion of W with a3 ≥ K satisfies ulb(W ) ≤ u ≤
+b + 3 2 ( t3(W ) + f ) , and every search branch that violates this inequality can be
+discarded. However, this bound assumes a final charge of −3/2 at every triple
+point and 0 at every vertex of multiplicity ≥ 4, including the vertices of W. A
+charge of −3/2 occurs only with six double segments, and in a partial word many
+edges are already known not to be double. We therefore bound the final charges
+of the vertices of W by what is known about their edges and leave the pessimistic
+case to future vertices.
+A segment is decided as non-double as soon as one of its two faces has closed
+as a non-triangle or is doomed by any of the five criteria, including a face doomed
+by the current letter itself, and as double when both faces have closed as triangles.
+Both decisions are final.
+Let v be a vertex of multiplicity m≥ 3 in a partial word W, and let und(v) be
+the number of undecided segments incident to it. For a triple point, let ¯λ2(v) and
+¯λ3(v) be the numbers of incident segments decided as double whose other endpoint
+is simple or has multiplicity 3, respectively. In every completion the former are
+simple legs and the latter triple legs of v. Number the six edges of v cyclically
+as in Lemma C.4. Consecutive positions bound one sector. A set of positions is
+independent if it contains no two consecutive ones. By Lemma C.4, the simple legs
+===== PAGE 68 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 68
+form an independent set. Let D be the positions of the segments counted in ¯λ2(v)
+as future simple legs, U the positions of the undecided segments, and let
+ξ(v) = max
+{
+|I| : I ⊆U, D∪I is independent
+}
+be the largest number of undecided segments that can still become simple legs. For
+a vertex of multiplicity m ≥ 4, let ¯λ(v) be the number of segments decided as
+double that transfer their charge to v under the rule of Lemma C.3. A segment
+whose endpoints both have multiplicity ≥ 4 transfers its charge to the endpoint
+that occurs earlier in the word. Let
+ch∗ lb(v) =
+{
+3 − ¯λ2 − 1 2 (¯λ3 + und + ξ ) , m = 3,
+m(m− 2) − ¯λ− und, m≥ 4. (C.5)
+Lemma C.10 (charges of the vertices of W). In every completion of a partial word
+W, each vertex v of W of multiplicity ≥ 3 has ch∗(v) ≥ ch∗ lb(v), and ch∗ lb(v) ≥− 3 2
+if m(v) = 3. Hence every completion of W with a3 ≥K satisfies
+2u ≤ 2b−
+∑
+v∈W
+m(v)≥3
+2 ch∗ lb(v) + 3f. (C.6)
+Proof. Decided segments transfer to v the same charge as in the completion: 0 if
+non-double, and their final share if double. Let m(v) = 3. An undecided segment
+decreases 2 ch∗(v) by 2 if it becomes a simple leg and by 1 if it becomes a triple leg,
+and it does not change 2 ch∗(v) otherwise (then it is not double, or it transfers its
+charge to its other endpoint of multiplicity ≥ 4). By Lemma C.4, the simple legs
+of the completion form an independent set containing D, so at most ξ undecided
+segments become simple legs. Hence 2 ch∗(v) ≥ 6− ( 2¯λ2 + ¯λ3 +und+ξ ) = 2 ch∗ lb(v).
+Since ¯λ2 + ¯λ3 +und ≤ 6 and ¯λ2 +ξ = |D∪I|≤ 3 for a set I attaining the maximum,
+the subtracted sum is at most 9, that is, ch∗ lb(v) ≥− 3 2 . Let m(v) ≥ 4. Charge
+is transferred to v by the segments counted in ¯λ(v) and by some of the undecided
+segments, so ch∗(v) ≥m(m− 2) − ¯λ− und.
+As in the proof of Corollary C.6, u = w−∑ v ch∗(v), where the sum runs over the
+vertices of multiplicity ≥ 3 in the completion. The charges of the vertices of W are
+bounded by the first part of the lemma. There are at most f future triple points
+(Lemma C.9), and the final charge of each is at least − 3 2 (Corollary C.5). The
+final charges of future vertices of multiplicity ≥ 4 are nonnegative (Lemma C.3).
+Together with w≤b, this proves the lemma. □
+Segment pruning discards a partial word W if 2ulb(W ) exceeds the right-hand
+side of (C.6). It is safe: a completion with a3 ≥K would have u≥ulb(W ), contrary
+to (C.6).
+C.6. The state table. During the traversal of the tree, different partial words
+W and W′ may share continuations. Which continuations can follow and how
+many triangles they give depends not on the whole partial word but on the state
+accumulated by applying its letters. If the search found no completion of a partial
+word W with a3 ≥K, then no other partial word W′ with the same state, or with
+a state that differs only by larger spending, has one either. The fact that a state
+has no completion is stored in a special hash table and used to skip empty subtrees.
+The state of a partial word W is the tuple
+σ(W ) =
+(
+a, ˆg, c, S
+)
+,
+===== PAGE 69 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 69
+where a = (a[0],...,a[n− 1]) is the permutation of wire labels over the slots, ˆg is
+the initial slot of the last letter, c = (c[0],...,c[n− 2]) is the vector of codes of the
+current faces, and S = S(W ) is the spending.
+The possible continuations of a partial word, that is, those satisfying conditions
+(i) and (iii) of Subsection 3.3 and the forced descent (Lemma 3.7), are determined
+by the pair (a,ˆg): the increase of labels in the block of a letter is checked against a,
+condition (iii) against ˆg, and the forced descent against both. Hence partial words
+with the same pair (a,ˆg) have the same possible continuations, and it remains to
+compare them by face codes and spending.
+The code of face i records its status, and its cost is the contribution of its closing
+to S if the face receives exactly k more intermediate vertices before closing (the
+indicator 1 equals 1 if the condition in its subscript holds and 0 otherwise):
+status of face i code c[i] cost
+face not opened (initial unbounded face) 0 0
+face opened, no intermediate vertices 1 1k̸=1
+one intermediate vertex 2 1k̸=0
+≥ 2 intermediate vertices 3 1
+A closed bounded face adds one to S if its number of intermediate vertices
+differs from one, and zero otherwise. A face with code 0 is unbounded and does not
+contribute to S. If the face will not close, its cost is zero for every code. A letter
+that closes the current face i opens a new face i. The new face has no intermediate
+vertices regardless of W, so the contributions of the later faces i to S depend only
+on the continuation, not on W itself.
+We need two properties of the codes. (a) Code 0 is determined by a alone: it
+means that the initial face i has not closed yet, that is, slots 0,...,i hold the labels
+0,...,i. Indeed, before face i first closes, the set of labels in these slots does not
+change (see the proof of Lemma 3.6), and the closing letter crosses the wires in
+slots i and i + 1, with labels w1 ≤ i < w2. They cannot cross a second time, so
+the wire w2 stays to the left of w1, and the labels 0,...,i never again occupy slots
+0,...,i. Hence partial words with the same permutation a have code 0 at the same
+faces, and only codes 1–3 can differ. (b) Code 1 implies a[i] > a[i + 1]: the letter
+that opened face i reversed an increasing block, after which the pair a[i],a[i + 1] is
+decreasing. Only an intermediate vertex could change this, and with code 1 there
+was none.
+Cost of a discrepancy. Let partial words X and Y with the same permutation
+a have different codes of face i, x = cX[i] ̸= y = cY [i], both at least 1. They have
+the same number k of new intermediate vertices, since the intermediate vertices of
+face i before its closing are produced by letters of the common continuation. Let
+∆S(x,y,k) be the difference between the cost of face i for X and for Y. For x>y
+the cost table gives
+∆S(2, 1,k) = 1k̸=0 − 1k̸=1 = 1k=1 − 1k=0,
+∆S(3, 1,k) = 1 − 1k̸=1 = 1k=1, ∆S(3, 2,k) = 1 − 1k̸=0 = 1k=0.
+The exact number k of new intermediate vertices is not known in advance, but
+Lemma C.7 bounds it in terms of the permutation a: k≥ 2 under the hypothesis of
+its part (b), and k≥ 1 if a[i] >a[i + 1]. For k≥ 2 all values of ∆S vanish, and for
+k ≥ 1 the value ∆S(3, 2,k) vanishes. The properties of indicators also show that
+all three values of ∆S are at most one.
+===== PAGE 70 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 70
+Hence for x>y we have ∆S(x,y,k) ≤ρi for every continuation, where
+ρi =
+
+
+
+0, if a[i] > max(a[i + 1],...,a[n− 1]) and a[i + 1] < min(a[0],...,a[i]),
+0, if (x,y) = (3, 2) and a[i] >a[i + 1],
+1 otherwise.
+(C.7)
+The conditions in (C.7) are determined by the common permutation a and the pair
+of codes (x,y), so ρi is the same quantity for X and Y.
+For x < y the difference is nonpositive for every continuation: ∆S(1, 3,k) =
+1k̸=1 − 1, ∆S(2, 3,k) = 1k̸=0 − 1, and ∆S(1, 2,k) = 1k̸=1 − 1k̸=0, where 1k̸=0 =
+1, since code 1 for X implies a[i] > a[i + 1] (property (b)) and hence k ≥ 1
+(Lemma C.7(a)).
+Lemma C.11 (dominance). Let partial words X and Y have the same a and ˆg,
+and let
+h(X,Y ) =
+∑
+i: cX [i]>cY [i]
+ρi,
+where the sum runs over the faces i that will still close (by Lemma 3.6, this is
+determined by a). If S(X) + h(X,Y ) ≤S(Y ), then for every completion YV of Y,
+the word XV is a completion of X, and a3(XV ) ≥a3(YV ).
+Proof. A sequence V is a possible continuation of X if and only if it is a possible
+continuation of Y, since X and Y share the pair (a,ˆg). By Corollary 3.5, a3 =(n−1
+2
+)
+−S, so it suffices to check that S(XV )−S(YV ) ≤ 0. The future contributions
+of multiple points to S are the same, since they come from the letters of V. The
+contributions of non-triangular faces differ only in the closing of the current faces
+i, and a face that will not close (criterion 3) contributes zero for both words. For
+a face i that will close, the difference of contributions is zero for equal codes and
+otherwise equals ∆S(cX[i],cY [i],k), which is nonpositive for cX[i] < cY [i] and at
+most ρi for cX[i] > cY [i]. Summing over i, we obtain S(XV ) −S(YV ) ≤S(X) −
+S(Y ) + h(X,Y ) ≤ 0. □
+During the traversal of the tree, the state table is filled on backtracking: the
+state of a partial word X is recorded when all its possible continuations have been
+traversed completely and none of them gave a word with a3 ≥ K. A node Y
+is skipped if the table has an entry X with the same (a,ˆg) such that X and Y
+satisfy the condition of Lemma C.11; we say that X dominates Y. The key (a,ˆg)
+is compared in full. Eviction of entries from the hash table reduces the efficiency
+of the pruning but does not lose words.
+Lemma C.12 (the state table loses no words). The subtree of any partial word
+recorded in the state table contains no words with a3 ≥ K. Hence skipping by the
+state table loses no words.
+Proof. We argue by induction on the order of entries. Suppose the lemma holds
+for all entries made before the entry of a partial word X; we prove it for the entry
+of X. Suppose, to the contrary, that X is recorded in the state table although its
+subtree contains a word XV with a3(XV ) ≥K. By the filling rule, X is recorded
+only when the traversal of its subtree has found no such words, so the traversal did
+not reach XV: some partial word Z on the path from X to XV was discarded. Let
+XV = ZV′. No other pruning could have discarded Z: all of them are safe, and
+===== PAGE 71 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 71
+ZV′ is a word with a3 ≥K. Hence Z was skipped by the entry of some X′ in the
+state table. This entry was made before the entry of X, because Z was processed
+during the traversal of the subtree of X, and X is recorded after this traversal ends
+(if X is the first entry, this case cannot occur at all). By Lemma C.11, X′V′ is a
+completion of X′ and a3(X′V′) ≥ a3(ZV′) ≥ K, which contradicts the induction
+hypothesis for X′. □
+Remark C.13. The proof of Lemma C.12 does not use the particular order of tree
+traversal, only the order in which the entries appear in time. The lemma therefore
+also holds for a state table shared by several concurrently running processes (pro-
+vided the implementation guarantees that writes are atomic), and for a state table
+accumulated by an interrupted run with the same n, K and set of prunings when
+this run is restarted.
+Segment pruning and the counting of δ+S are not part of the table key: in the
+proof of Lemma C.12 they, like all safe prunings, discard only subtrees without
+words with a3 ≥K.
+C.7. The state table for reduced arrangements. With the pruning of non-
+reduced arrangements (P7, Subsection 3.5), Lemma C.12 does not apply. An entry
+X thenonlymeansthatthesubtreeofX containsnowordsofreducedarrangements
+with a3 ≥ K, while a continuation V that gives a non-reduced arrangement after
+X may give a reduced one after a partial word Y dominated by X. Corollary 3.10
+guarantees reducedness only for arrangements with the largest number of vertices,
+so skipping by the table has to compare the number of vertices as well. Let ℓ(W )
+be the number of letters (vertices) of a partial word W, and let ℓmax be the largest
+number of vertices of an arrangement with a3 ≥K.
+Lemma C.14 (the state table for reduced arrangements). Suppose that ℓ(X) is
+recorded in the table together with the state of a partial word X, and a node Y is
+skipped by the entry of X only if both the condition of Lemma C.11 and ℓ(X) ≥ℓ(Y )
+hold. Then the subtree of any recorded partial word contains no words with a3 ≥K
+and ℓmax letters. Hence the search with the pruning of non-reduced arrangements
+emits all words of the tree with a3 ≥ K and ℓmax letters, and if an arrangement
+with a3 ≥K exists, the output is nonempty.
+Proof. We repeat the proof of Lemma C.12 for words XV with a3(XV ) ≥ K
+and ℓ(XV ) = ℓmax. It changes in two places. Besides the safe prunings, the partial
+word Z could also have been discarded by the pruning of non-reduced arrangements.
+But the arrangement represented by ZV′ has the largest number of vertices among
+arrangements with a3 ≥ K, so by Corollary 3.10 it is reduced, and this pruning
+discards none of its words. For the entry X′ we need ℓ(X′V′) = ℓmax in addition to
+a3(X′V′) ≥K. It follows from ℓ(X′) ≥ℓ(Z), since then ℓ(X′V′) ≥ℓ(ZV′) = ℓmax.
+The same arguments show that the search reaches every word of the tree with
+a3 ≥K and ℓmax letters and emits it, and by Corollary 3.10 such a word with first
+letter (0, 2) exists if an arrangement with a3 ≥K exists. □
+Remark C.13 on concurrent processes and restarts carries over to Lemma C.14
+without change.
+===== PAGE 72 =====
+NON-SIMPLE ARRANGEMENTS WITH MANY TRIANGLES 72
+References
+[1] K. Fujimura. The Tokyo Puzzles. Charles Scribner’s Sons, New York, 1978. Edited by
+M. Gardner.
+[2] OEIS Foundation Inc. Kobon triangles. https://oeis.org/A006066. Accessed 2026-11.
+[3] R. Parpalak and D. Utkin. Enumeration and classification of triangle-maximal pseudoline
+arrangements. arXiv:2607.29236, 2026.
+[4] J.-P. Roudneff. The maximum number of triangles in arrangements of pseudolines. Journal
+of Combinatorial Theory, Series B, 66(1):44–74, 1996.
+[5] S. Felsner and K. Kriegel. Triangles in Euclidean arrangements. Discrete & Computational
+Geometry, 22(3):429–438, 1999.
+[6] J. Blanc. The best polynomial bounds for the number of triangles in a simple arrangement
+of n pseudo-lines. Geombinatorics, 21:5–17, 2011.
+[7] A. Khodulev. Problem Sh175: Kobon triangles. Sharada (Charade), bulletin of the puzzle
+club Diogen, Tula, no. 6(72), pages 1–2, June 1999. In Russian. Solutions by V. Kabanovich
+for n = 10, . . . , 13 lines.
+[8] A. Maiorana. Kobon triangles for k = 14. https://github.com/rufio72/kobon_triangles_
+k14/commit/e47c7cfd9661e54d29befb83118bf83d5f804028, 2026. Accessed 2026-11.
+[9] D. Forge and J. L. Ramírez Alfonsín. Straight line arrangements in the real projective plane.
+Discrete & Computational Geometry, 20(2):155–161, 1998.
+[10] N. Bartholdi, J. Blanc, and S. Loisel. On simple arrangements of lines and pseudo-lines in P 2
+and R2 with the maximum number of triangles. In Surveys on Discrete and Computational
+Geometry: Twenty Years Later, volume 453 of Contemporary Mathematics, pages 105–116.
+American Mathematical Society, 2008.
+[11] P. Savchuk. Constructing optimal Kobon triangle arrangements via table encoding, SAT
+solving, and heuristic straightening. arXiv:2507.07951, 2025.
+[12] R. Parpalak and D. Utkin. The 18 · 2t + 1 triangle-maximal series of straight lines.
+arXiv:2604.22035, 2026.
+[13] J. Bokowski and J. Richter. On the finding of final polynomials. European Journal of Com-
+binatorics, 11(1):21–34, 1990.
+[14] J. E. Goodman. Proof of a conjecture of Burr, Grünbaum, and Sloane. Discrete Mathematics,
+32(1):27–35, 1980.
+[15] S. Felsner and J. E. Goodman. Pseudoline arrangements. In J. E. Goodman, J. O’Rourke, and
+C. D. Tóth, editors, Handbook of Discrete and Computational Geometry, chapter 5, pages
+125–157. CRC Press, Boca Raton, FL, 3rd edition, 2017.
+[16] J. Snoeyink and J. Hershberger. Sweeping arrangements of curves. In Proceedings of the
+Fifth Annual Symposium on Computational Geometry (SoCG ’89), pages 354–363. ACM,
+1989. Extended version: DIMACS Series in Discrete Mathematics and Theoretical Computer
+Science 6, AMS, 1991, 309–349; numbering of statements follows the 1989 version.
+[17] J. E. Goodman and R. Pollack. Allowable sequences and order types in discrete and compu-
+tational geometry. In J. Pach, editor, New Trends in Discrete and Computational Geometry,
+volume 10 of Algorithms and Combinatorics, pages 103–134. Springer, Berlin, 1993.
+[18] M. H. A. Newman. On theories with a combinatorial definition of “equivalence”. Annals of
+Mathematics, 43(2):223–243, 1942.
+[19] Z. Füredi and I. Palásti. Arrangements of lines with a large number of triangles. Proceedings
+of the American Mathematical Society, 92(4):561–566, 1984.
+[20] D. W. Cranston and D. B. West. An introduction to the discharging method via graph
+coloring. Discrete Mathematics, 340(4):766–793, 2017.
+[21] R. Parpalak and D. Utkin. Non-simple arrangements of lines and pseudolines with many
+triangles: code and data. https://github.com/parpalak/nonsimple-arrangements, commit
+ec29980, 2026.
+[22] D. Utkin and R. Parpalak. Kobon & Arnold solution gallery. https://ud1.github.io/
+kobon-solutions/gallery/. Accessed 2026-11.
+[23] G. Clément and J. Bader. Tighter upper bound for the number of Kobon triangles. Draft,
+https://oeis.org/A006066/a006066.pdf, 2007. Accessed 2026-11.
+[24] J. E. Goodman and R. Pollack. Semispaces of configurations, cell complexes of arrangements.
+Journal of Combinatorial Theory, Series A, 37(3):257–293, 1984.

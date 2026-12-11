@@ -1,0 +1,939 @@
+﻿
+
+Kobon Triangle -- from Wolfram MathWorld
+
+TOPICS
+
+            Algebra
+
+            Applied Mathematics
+
+            Calculus and Analysis
+
+            Discrete Mathematics
+
+            Foundations of Mathematics
+
+            Geometry
+
+            History and Terminology
+
+            Number Theory
+
+            Probability and Statistics
+
+            Recreational Mathematics
+
+            Topology
+
+            Alphabetical Index
+
+            Random Entry
+
+            New in MathWorld
+
+History and Terminology
+
+Database Collections
+
+Integer Sequence Databases
+
+Online Encyclopedia of
+Integer Sequences
+
+Geometry
+
+Plane Geometry
+
+Triangles
+
+Special Triangles
+
+Other Triangles
+
+Discrete Mathematics
+
+Division Problems
+
+Geometry
+
+Line Geometry
+
+Lines
+
+Geometry
+
+Line Geometry
+
+Concurrence
+
+Recreational Mathematics
+
+Puzzles
+
+Foundations of Mathematics
+
+Mathematical Problems
+
+Unsolved Problems
+
+History and Terminology
+
+MathWorld Resources
+
+MathWorld Contributors
+
+Hoey
+
+History and Terminology
+
+MathWorld Resources
+
+MathWorld Contributors
+
+Suzuki
+
+History and Terminology
+
+MathWorld Resources
+
+MathWorld Contributors
+
+Wajnberg
+
+Recreational Mathematics
+
+Mathematics in the Arts
+
+Mathematics in Video
+
+Mathematical Games
+
+More...
+
+Less...
+
+Kobon Triangle
+
+Download
+
+Wolfram 
+Notebook
+
+A Kobon triangle is a triangular region in an arrangement of straight 
+lines
+. The Kobon triangle problem asks for the largest number 
+ of nonoverlapping 
+triangles
+
+ that can be constructed using 
+
+lines
+ (Fujimura 1978; Gardner 1983,
+ p. 170). While it appears to be very difficult to find an analytic expression
+ for the general 
+th
+ term, upper bounds are known. The first few known terms for 
+
+,
+ 4, ... are 1, 2, 5, 7, 11, 15, 21, 25, 32, 38, 47,
+ ... (OEIS 
+A006066
+).
+
+A. Wajnberg (pers. comm., Nov. 18, 2005) found a configuration for 
+ containing 25 triangles (left figure).
+ A different 10-line, 25-triangle construction was found by Gr&uuml;nbaum (2003, p. 400),
+ and a third configuration is referenced by Honma. Two other distinct solutions were
+ found in 1996 by Grabarchuk and Kabanovitch (Kabanovitch 1999, Pegg 2006).
+
+Honma illustrated an 11-line, 32-triangle configuration and another solution was found by Kabanovitch (1999; Pegg 2006). Savchuk (2025) ruled out 33 
+triangles
+
+ for simple arrangements. Parpalak and Utkin (2026b) also ruled out 33 when three
+ or more 
+lines
+ may meet at a point, establishing 
+
+.
+
+Kabanovitch (1999) also found a 12-line, 38-triangle configuration, and a 13-line 47-triangle configuration (Pegg 2006).
+
+Maiorana (2026) and, independently, Parpalak and Utkin (2026b) found 14-line arrangements with 54 
+triangular
+ faces. The figure shows Maiorana's
+ first arrangement using coordinates supplied by E. Pegg, Jr. (pers. comm., Nov. 6,
+ 2026). The highlighted points are the two 
+triple points
+.
+ Parpalak and Utkin (2026b) ruled out 55 or more such faces even for arrangements
+ of 
+pseudolines
+, so 
+
+.
+
+T. Suzuki (pers. comm., Oct. 2, 2005) found the above configuration for 
+
+.
+
+A number of other configurations that are either maximal or the best known are summarized and linked to on the page for the sequence OEIS 
+A006066
+
+ in the Online Encyclopedia of Integer Sequences. Savchuk (2025) enumerated all possible
+ Kobon arrangements for 
+
+,
+ 5, 9, 15, and 17 and also
+ found new optimal Kobon arrangements for 23 and 27 lines.
+
+The simplest bound was found by Saburo Tamura, who showed that for 
+
+,
+
+(1)
+
+(Felsner and Kriegel 1999, Cl&eacute;ment and Bader 2007), where 
+ is the 
+floor function
+.
+ Cl&eacute;ment and Bader (2007) proposed tightening Tamura's bound by one for 
+
+.
+ Their proof has a gap. The common point
+ of the three 
+medians
+ of a 
+triangle
+
+ belongs to six pairs of 
+triangles
+ sharing a side in
+ the arrangement of the medians and sides, whereas their argument allows at most two.
+ The expression 
+
+ for 
+
+ was also printed incorrectly as 
+ in their paper.
+
+For a simple arrangement every pair of 
+lines
+ intersects and no three meet at one point. For even 
+
+,
+ the maximum number 
+ of 
+triangular
+ regions in
+ such an arrangement satisfies the bound of Bartholdi 
+et al. 
+(2007) and the
+ stronger bound of Blanc (2011),
+
+(2)
+
+and
+
+(3)
+
+Blanc's bound is exceeded by some arrangements with 
+triple points
+. In particular, Parpalak and Utkin (2026b) constructed arrangements with
+
+ for 
+ having two 
+triple points
+
+ and 
+
+triangles
+, one more than Blanc's bound.
+
+The following table compares Tamura's general upper 
+bound
+, the proposed Cl&eacute;ment-Bader bound, and the two upper 
+bounds
+
+ for simple arrangements.
+
+OEIS
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+10
+
+11
+
+12
+
+13
+
+14
+
+15
+
+16
+
+17
+
+18
+
+19
+
+20
+
+Tamura bound
+
+A032765
+
+1
+
+2
+
+5
+
+8
+
+11
+
+16
+
+21
+
+26
+
+33
+
+40
+
+47
+
+56
+
+65
+
+74
+
+85
+
+96
+
+107
+
+120
+
+Cl&eacute;ment-Bader proposed
+
+1
+
+2
+
+5
+
+7
+
+11
+
+15
+
+21
+
+26
+
+33
+
+39
+
+47
+
+55
+
+65
+
+74
+
+85
+
+95
+
+107
+
+119
+
+Bartholdi
+
+et al. 
+bound
+
+2
+
+7
+
+15
+
+25
+
+38
+
+54
+
+72
+
+94
+
+117
+
+Blanc bound
+
+2
+
+7
+
+14
+
+25
+
+38
+
+53
+
+72
+
+93
+
+116
+
+Exact values are known for some special forms of 
+
+,
+ with 
+ a nonnegative 
+integer
+ (Bartholdi
+
+et al. 
+2007, Parpalak and Utkin 2026a).
+
+Parpalak and Utkin (2026b) also established unrestricted upper 
+bounds
+
+matching the known constructions for 6, 8, 10, and 12 
+lines
+.
+
+Bader's 16-line construction with 72 
+triangles
+ reaches the simple bound (Bader, Bartholdi 
+et al. 
+2007, Blanc 2011). For unrestricted
+ arrangements, these results give 
+
+,
+ using Tamura's
+ bound for the upper limit. Parpalak and Utkin (2026b, Fig. B.8) constructed
+ an arrangement of 20 
+lines
+ that gives the lower 
+bound
+
+.
+
+Known exact values of 
+
+ for 
+
+ are summarized in the following table.
+
+comment
+
+reference
+
+3
+
+1
+
+4
+
+2
+
+upper limit construction
+
+5
+
+5
+
+6
+
+7
+
+upper limit construction
+
+7
+
+11
+
+8
+
+15
+
+upper limit construction
+
+9
+
+21
+
+10
+
+25
+
+upper limit construction
+
+Kabanovitch
+ (1999), Grabarchuk, Gr&uuml;nbaum (2003), Wajnberg (pers. comm., 2005)
+
+11
+
+32
+
+exhaustive
+ upper bound
+
+Savchuk (2025), Parpalak and Utkin (2026b)
+
+12
+
+38
+
+upper
+ limit construction
+
+Kabanovitch (1999)
+
+13
+
+47
+
+14
+
+54
+
+exhaustive upper bound
+
+Maiorana
+ (2026), Parpalak and Utkin (2026b)
+
+15
+
+65
+
+Suzuki (pers. comm., 2005)
+
+17
+
+85
+
+Cl&eacute;ment
+ and Bader (2007)
+
+19
+
+107
+
+upper limit construction
+
+Wood
+
+21
+
+133
+
+upper limit construction
+
+Savchuk (2025)
+
+23
+
+161
+
+upper limit construction
+
+Savchuk (2025)
+
+25
+
+191
+
+27
+
+225
+
+upper
+ limit construction
+
+Savchuk (2025)
+
+29
+
+261
+
+31
+
+299
+
+upper limit construction
+
+Wood
+
+33
+
+341
+
+35
+
+385
+
+upper
+ limit construction
+
+Utkin and Parpalak (2026)
+
+37
+
+431
+
+Parpalak and Utkin (2026a)
+
+41
+
+533
+
+upper
+ limit construction
+
+Parpalak and Utkin (2026a)
+
+43
+
+587
+
+upper limit construction
+
+Utkin and Parpalak (2026)
+
+45
+
+645
+
+upper limit construction
+
+Parpalak
+ and Utkin (2026a)
+
+49
+
+767
+
+See also
+
+Configuration
+, 
+Projective
+Plane
+, 
+Triangle
+
+Explore with Wolfram|Alpha
+
+More things to try:
+
+division problems
+
+puzzles
+
+asymptotes (2x^3 + 4x^2 - 9)/(3 - x^2)
+
+References
+
+Bader, J. &quot;Kobon Triangles.&quot; 
+https://sop.tik.ee.ethz.ch/people/baderj/other.html
+.
+
+Bartholdi, N.; Blanc, J.; and Loisel, S. &quot;On Simple Arrangements of Lines and Pseudo-Lines
+ in 
+
+ and 
+
+ with the Maximum Number of Triangles.&quot; 5 Jun 2007. 
+https://arxiv.org/abs/0706.0723
+.
+
+Blanc,
+ J. &quot;The Best Polynomial Bounds for the Number of Triangles in a Simple Arrangement
+ of 
+
+ Pseudo-Lines.&quot; 
+Geombinatorics
+
+21
+, 5-14, 2011. 
+https://algebra.dmi.unibas.ch/blanc/articles/bestbound.pdf
+.
+
+Cl&eacute;ment,
+ G. and Bader, J. &quot;Tighter Upper Bound for the Number of Kobon Triangles.&quot;
+ Dec. 21, 2007. 
+https://oeis.org/A006066/a006066.pdf
+.
+
+Eppstein,
+ D. &quot;Kabon Triangles.&quot; 
+https://ics.uci.edu/~eppstein/junkyard/triangulation.html
+.
+
+Felsner,
+ S. and Kriegel, K. &quot;Triangles in Euclidean Arrangements.&quot; 
+Disc. Comput.
+ Geom.
+
+22
+, 429-438, 1999. 
+https://doi.org/10.1007/PL00009471
+.
+
+Fujimura,
+ K. &quot;The Tokyo Puzzle Charles.&quot; New York: Scribner's Sons, 1978.
+
+Gardner,
+ M. 
+
+Wheels,
+ Life, and Other Mathematical Amusements.
+
+ New York: W. H. Freeman,
+ pp. 170-171 and 178, 1983.
+
+Gr&uuml;nbaum, B. 
+Arrangements and
+ Spreads.
+ Providence, RI: Amer. Math. Soc., 1972.
+
+Gr&uuml;nbaum, B.
+
+Convex
+ Polytopes, 2nd ed.
+
+ New York: Springer-Verlag, p. 400, 2003.
+
+Honma,
+ S. &quot;Kobon Triangles.&quot; 
+http://www004.upp.so-net.ne.jp/s_honma/triangle/triangle2.htm
+.
+
+Kabanovitch,
+ V. &quot;Kobon Triangle Solutions.&quot; 
+Sharada
+ (Charade, publication of
+ the Russian puzzle club Diogen) 
+6
+, 1-2, June 1999.
+
+Maiorana, A.
+ &quot;Kobon Triangles for 
+.&quot; 2026. 
+https://github.com/rufio72/kobon_triangles_k14
+.
+
+Parpalak,
+ R. and Utkin, D. &quot;The 
+ Triangle-Maximal Series of Straight Lines.&quot;
+ 23 Apr 2026a. 
+https://arxiv.org/abs/2604.22035
+.
+
+Parpalak,
+ R. and Utkin, D. &quot;Non-Simple Arrangements of Lines and Pseudolines with Many
+ Triangles.&quot; 2 Nov 2026b. 
+https://arxiv.org/abs/2611.03096
+.
+
+Pegg,
+ E. Jr. &quot;Math Games: Kobon Triangles.&quot; Feb. 8, 2006. 
+https://www.mathpuzzle.com/MAA/45-Kobon/mathgames_02_08_06.html
+.
+
+Prieto-Mart&iacute;nez,
+ L. F. &quot;A List of Problems in Plane Geometry with Simple Statement That
+ Remain Unsolved.&quot; 16 Apr 2021. 
+https://arxiv.org/abs/2104.09324
+.
+
+ Pegg, E. Jr. Mathematical Games. Episode 47: &quot;Septopert, Octagons
+ and Happy Edges.&quot; Nov. 19, 2026. 
+https://www.youtube.com/watch?v=22aoU1PDCPc
+.
+
+https://community.wolfram.com/t/28628
+.
+
+Savchuk,
+ P. &quot;Constructing Optimal Kobon Triangle Arrangements via Table Encoding, SAT
+ Solving, and Heuristic Straightening.&quot; 10 Jul 2025. 
+https://arxiv.org/abs/2507.07951
+.
+
+Utkin,
+ D. and Parpalak, R. &quot;Kobon & Arnold Solution Gallery.&quot; 2026. 
+https://ud1.github.io/kobon-solutions/gallery/
+.
+
+Sloane,
+ N. J. A. Sequences  
+A006066
+/M1334
+ and 
+A032765
+ in &quot;The On-Line Encyclopedia
+ of Integer Sequences.&quot;
+
+Referenced on Wolfram|Alpha
+
+Kobon Triangle
+
+Cite this as:
+
+Weisstein, Eric W.
+ &quot;Kobon Triangle.&quot; From
+
+MathWorld
+
+--A Wolfram Resource. 
+https://mathworld.wolfram.com/KobonTriangle.html
+
+Subject classifications
+
+History and Terminology
+
+Database Collections
+
+Integer Sequence Databases
+
+Online Encyclopedia of
+Integer Sequences
+
+Geometry
+
+Plane Geometry
+
+Triangles
+
+Special Triangles
+
+Other Triangles
+
+Discrete Mathematics
+
+Division Problems
+
+Geometry
+
+Line Geometry
+
+Lines
+
+Geometry
+
+Line Geometry
+
+Concurrence
+
+Recreational Mathematics
+
+Puzzles
+
+Foundations of Mathematics
+
+Mathematical Problems
+
+Unsolved Problems
+
+History and Terminology
+
+MathWorld Resources
+
+MathWorld Contributors
+
+Hoey
+
+History and Terminology
+
+MathWorld Resources
+
+MathWorld Contributors
+
+Suzuki
+
+History and Terminology
+
+MathWorld Resources
+
+MathWorld Contributors
+
+Wajnberg
+
+Recreational Mathematics
+
+Mathematics in the Arts
+
+Mathematics in Video
+
+Mathematical Games
+
+More...
+
+Less...
+
+About MathWorld
+
+MathWorld Classroom
+
+Contribute
+
+MathWorld Book
+
+wolfram.com
+
+18,287 Entries
+
+Last Updated: Fri Dec  4 2026
+
+&copy;1999&ndash;
+ Wolfram Research, Inc.
+
+ -->	
+
+&copy;1999&ndash;2026 Wolfram Research, Inc.
+
+Terms of Use
+
+wolfram.com
+
+Wolfram for Education
+
+Created, developed and nurtured by Eric Weisstein at Wolfram Research
+
+Created, developed and nurtured by Eric Weisstein at Wolfram Research
+
+

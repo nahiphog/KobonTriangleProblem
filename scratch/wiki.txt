@@ -1,0 +1,1231 @@
+﻿
+
+Kobon triangle problem - Wikipedia
+
+Jump to content
+
+Main menu
+
+Main menu
+
+move to sidebar
+
+hide
+
+		Navigation
+
+Main page
+
+Contents
+
+Current events
+
+Random article
+
+About Wikipedia
+
+Contact us
+
+		Contribute
+
+Help
+
+Learn to edit
+
+Community portal
+
+Recent changes
+
+Upload file
+
+Special pages
+
+Search
+
+Search
+
+Appearance
+
+Donate
+
+Create account
+
+Log in
+
+Personal tools
+
+Donate
+
+Create account
+
+Log in
+
+Contents
+
+move to sidebar
+
+hide
+
+(Top)
+
+1
+
+Known upper bounds
+
+2
+
+Known constructions
+
+3
+
+In the projective plane
+
+4
+
+In pseudoline arrangements
+
+5
+
+Examples
+
+6
+
+See also
+
+7
+
+References
+
+8
+
+External links
+
+Toggle the table of contents
+
+Kobon triangle problem
+
+9 languages
+
+Deutsch
+
+فارسی
+
+Français
+
+日本語
+
+한국어
+
+Македонски
+
+Русский
+
+Українська
+
+中文
+
+Edit links
+
+Article
+
+Talk
+
+English
+
+Read
+
+Edit
+
+View history
+
+Save
+
+Tools
+
+Tools
+
+move to sidebar
+
+hide
+
+		Actions
+
+Read
+
+Edit
+
+View history
+
+Save
+
+		General
+
+What links here
+
+Related changes
+
+Upload file
+
+Permanent link
+
+Page information
+
+Cite this page
+
+Get shortened URL
+
+Switch to legacy parser
+
+		Print/export
+
+Download as PDF
+
+Printable version
+
+		In other projects
+
+Wikimedia Commons
+
+Wikidata item
+
+Appearance
+
+move to sidebar
+
+hide
+
+From Wikipedia, the free encyclopedia
+
+Unsolved problem in combinatorial geometry
+
+Kobon triangles generated with 3, 4 and 5 straight line segments.
+
+k</math> lines?"}},"i":0}}]}'>
+
+Unsolved problem in mathematics
+
+How many non-overlapping triangles can be formed in an arrangement of 
+
+k
+
+ lines?
+
+More unsolved problems in mathematics
+
+The 
+Kobon triangle problem
+ is an 
+unsolved problem
+ in 
+combinatorial geometry
+ first stated by 
+Kobon Fujimura
+ (1903-1983). The problem asks for the largest number 
+N
+(
+k
+) of nonoverlapping 
+triangles
+ whose sides lie on an 
+arrangement of 
+k
+ lines
+. Variations of the problem consider the 
+projective plane
+ rather than the 
+Euclidean plane
+, and require that the triangles not be crossed by any other lines of the arrangement.
+
+[
+1
+]
+
+Known upper bounds
+
+[
+
+edit
+
+]
+
+Saburo Tamura 
+proved
+ that the number of nonoverlapping triangles realizable by 
+
+k
+
+ lines is at most 
+
+⌊
+
+k
+
+(
+
+k
+
+−
+
+2
+
+)
+
+/
+
+3
+
+⌋
+
+. G. Clément and J. Bader proved more strongly that this 
+bound
+ cannot be achieved when 
+
+k
+
+ is 
+congruent
+ to 0 or 2 modulo 6.
+
+[
+2
+]
+
+ The maximum number of triangles is therefore at most one less in these cases. The same bounds can be equivalently stated, without use of the 
+floor function
+, as:
+
+{
+
+1
+
+3
+
+k
+
+(
+
+k
+
+−
+
+2
+
+)
+
+when 
+
+k
+
+≡
+
+3
+
+,
+
+5
+
+(
+
+mod
+
+6
+
+)
+
+;
+
+1
+
+3
+
+(
+
+k
+
++
+
+1
+
+)
+
+(
+
+k
+
+−
+
+3
+
+)
+
+when 
+
+k
+
+≡
+
+0
+
+,
+
+2
+
+(
+
+mod
+
+6
+
+)
+
+;
+
+1
+
+3
+
+(
+
+k
+
+2
+
+−
+
+2
+
+k
+
+−
+
+2
+
+)
+
+when 
+
+k
+
+≡
+
+1
+
+,
+
+4
+
+(
+
+mod
+
+6
+
+)
+
+.
+
+Solutions yielding this number of triangles are known when 
+
+k
+
+ is 3, 4, 5, 6, 7, 8, 9, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31 or 33.
+
+[
+3
+]
+
+[
+4
+]
+
+[
+5
+]
+
+For 
+k
+ = 10, 11 and 12, the best solutions known reach a number of triangles one less than this upper bound.
+
+Furthermore, the upper bound for 
+even
+ values 
+
+k
+
+ can be improved: 
+
+⌊
+
+k
+
+(
+
+k
+
+−
+
+7
+
+/
+
+3
+
+)
+
+/
+
+3
+
+⌋
+
+.
+
+[
+4
+]
+
+ This bound can be reached for 10, 12 and 16.
+
+[
+3
+]
+
+The upper bound for 
+k
+ = 11 has long been thought not to be reachable, which was shown to be correct in 2025 by Pavlo Savchuk with the use of a 
+SAT solver
+.
+
+[
+6
+]
+
+Known constructions
+
+[
+
+edit
+
+]
+
+The following bounds are known:
+
+k
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+10
+
+11
+
+12
+
+13
+
+14
+
+15
+
+16
+
+17
+
+18
+
+19
+
+20
+
+21
+
+23
+
+25
+
+27
+
+29
+
+31
+
+33
+
+OEIS
+
+Tamura's upper bound on 
+N
+(
+k
+)
+
+1
+
+2
+
+5
+
+8
+
+11
+
+16
+
+21
+
+26
+
+33
+
+40
+
+47
+
+56
+
+65
+
+74
+
+85
+
+96
+
+107
+
+120
+
+133
+
+161
+
+191
+
+225
+
+261
+
+299
+
+341
+
+A032765
+
+Improvements on Tamura's 
+
+[
+2
+]
+
+[
+4
+]
+
+[
+6
+]
+
+1
+
+2
+
+5
+
+7
+
+11
+
+15
+
+21
+
+25
+
+32
+
+38
+
+47
+
+54
+
+65
+
+72
+
+85
+
+94
+
+107
+
+117
+
+133
+
+161
+
+191
+
+225
+
+261
+
+299
+
+341
+
+-
+
+best known solution
+
+1
+
+2
+
+5
+
+7
+
+11
+
+15
+
+21
+
+25
+
+32
+
+38
+
+47
+
+54
+
+65
+
+72
+
+85
+
+93
+
+107
+
+117
+
+133
+
+161
+
+191
+
+225
+
+261
+
+299
+
+341
+
+A006066
+
+In the projective plane
+
+[
+
+edit
+
+]
+
+Five lines forming a 
+pentagram
+, with one more horizontal line below them, form seven triangles: five in the pentagram, and two more formed by pairs of rays emanating from the corners of the pentagram. If the lower horizontal line is moved to the 
+line at infinity
+ of the 
+projective plane
+, all five pairs of rays emanating from the pentagram would form triangles with it.
+
+The version of the problem in the projective plane allows more triangles. In this version, it is convenient to include the 
+line at infinity
+ as one of the given lines, after which the triangles appear in three forms:
+
+ordinary triangles among the remaining lines, bounded by three finite line segments,
+
+triangles bounded by two rays that meet at a common apex and by a segment of the line at infinity, and
+
+triangles bounded by a finite line segment and by two parallel rays that meet at a vertex on the line at infinity.
+
+For instance, an arrangement of five finite lines forming a 
+pentagram
+, together with a sixth line at infinity, has ten triangles: five in the pentagram, and five more bounded by pairs of rays.
+
+D. Forge and J. L. Ramirez Alfonsin provided a method for going from an arrangement in the projective plane with 
+3"}}'>
+
+k
+
+>
+
+3
+
+ lines and 
+
+1
+
+3
+
+k
+
+(
+
+k
+
+−
+
+1
+
+)
+
+ triangles (the maximum possible for 
+3"}}'>
+
+k
+
+>
+
+3
+
+), with certain additional properties, to another solution with 
+
+K
+
+=
+
+2
+
+k
+
+−
+
+1
+
+ lines and 
+
+1
+
+3
+
+K
+
+(
+
+K
+
+−
+
+1
+
+)
+
+ triangles (again maximum), with the same additional properties. As they observe, it is possible to start this method with the projective arrangement of six lines and ten triangles described above, producing optimal projective arrangements whose numbers of lines are
+
+6, 11, 21, 41, 81, ... .
+
+Thus, in the projective case, there are infinitely many different numbers of lines for which an optimal solution is known.
+
+[
+1
+]
+
+In pseudoline arrangements
+
+[
+
+edit
+
+]
+
+The traditional problem of triangles in the Euclidean plane is often broken down into two parts: the equivalent problem but with an 
+arrangement of pseudolines
+, and the problem of the 
+stretchability
+ of the pseudoline arrangements that have an optimal triangle count. When working with pseudolines, pure 
+combinatorics
+ and 
+group theory
+ may be leveraged without needing to worry about violating rules like the 
+theorem of Pappus
+ or 
+Desargues's theorem
+.
+
+[
+4
+]
+
+[
+7
+]
+
+A pseudoline arrangement is said to be 
+stretchable
+ if it is combinatorially equivalent to a line arrangement, meaning that you can straighten each one while maintaining the order in which each crosses each other, but it is 
+complete
+ for the 
+existential theory of the reals
+ to distinguish stretchable arrangements from non-stretchable ones.
+
+[
+8
+]
+
+[
+9
+]
+
+Examples
+
+[
+
+edit
+
+]
+
+3 lines, 1 triangle
+
+4 lines, 2 triangles
+
+5 lines, 5 triangles
+
+6 lines, 7 triangles
+
+7 lines, 11 triangles
+
+19 lines, 107 triangles
+
+21 lines, 133 triangles
+
+See also
+
+[
+
+edit
+
+]
+
+Roberts's triangle theorem
+, on the minimum number of triangles that 
+
+n
+
+ lines can form
+
+References
+
+[
+
+edit
+
+]
+
+1
+
+2
+
+Forge, D.; Ramírez Alfonsín, J. L. (1998), "Straight line arrangements in the real projective plane", 
+
+Discrete and Computational Geometry
+
+, 
+20
+ (2): 
+155–
+161, 
+doi
+:
+
+10.1007/PL00009373
+
+.
+
+1
+
+2
+
+"G. Clément and J. Bader. Tighter Upper Bound for the Number of Kobon Triangles. Draft Version, 2007"
+
+(PDF)
+. Archived from 
+the original
+
+(PDF)
+ on 2017-11-11
+. Retrieved 
+2008-03-03
+
+.
+
+1
+
+2
+
+Ed Pegg Jr. on Math Games
+
+1
+
+2
+
+3
+
+4
+
+\\mathbb{P}^2</math> and <math>\\mathbb{R}^2</math> with the maximum number of triangles"},"contribution-url":{"wt":"https://algebra.dmi.unibas.ch/blanc/articles/simplearrangements.pdf"},"doi":{"wt":"10.1090/conm/453/08797"},"isbn":{"wt":"978-0-8218-4239-3"},"mr":{"wt":"2405679"},"pages":{"wt":"105–116"},"publisher":{"wt":"American Mathematical Society"},"location":{"wt":"Providence, Rhode Island"},"series":{"wt":"Contemporary Mathematics"},"title":{"wt":"Surveys on Discrete and Computational Geometry: Proceedings of the 3rd AMS–IMS–SIAM Joint Summer Research Conference \"Discrete and Computational Geometry—Twenty Years Later\" held in Snowbird, UT, June 18–22, 2006"},"volume":{"wt":"453"},"year":{"wt":"2008"}},"i":0}}]}'/>
+Bartholdi, Nicolas; Blanc, Jérémy; Loisel, Sébastien (2008), 
+"On simple arrangements of lines and pseudo-lines in 
+
+ℙ
+
+2
+
+ and 
+
+ℝ
+
+2
+
+ with the maximum number of triangles"
+
+(PDF)
+, in 
+Goodman, Jacob E.
+; 
+Pach, János
+; 
+Pollack, Richard
+ (eds.), 
+Surveys on Discrete and Computational Geometry: Proceedings of the 3rd AMS–IMS–SIAM Joint Summer Research Conference "Discrete and Computational Geometry—Twenty Years Later" held in Snowbird, UT, June 18–22, 2006
+, Contemporary Mathematics, vol.
+ 
+453, Providence, Rhode Island: American Mathematical Society, pp.
+ 
+
+105–
+116, 
+arXiv
+:
+
+0706.0723
+
+, 
+doi
+:
+10.1090/conm/453/08797
+, 
+ISBN
+
+ 
+
+978-0-8218-4239-3
+
+, 
+MR
+
+ 
+
+2405679
+
+↑
+
+A006066
+
+1
+
+2
+
+Savchuk, Pavlo (2025). "Constructing Optimal Kobon Triangle Arrangements via Table Encoding, SAT Solving, and Heuristic Straightening". 
+arXiv
+:
+
+2507.07951
+
+ [
+math.CO
+].
+
+↑
+
+Felsner, Stefan; Goodman, Jacob E. (2017). 
+"Pseudoline Arrangements"
+
+(PDF)
+. 
+Handbook of Discrete and Computational Geometry
+ (3rd
+ 
+ed.). Chapman and Hall/CRC. 
+ISBN
+
+ 
+
+9781315119601
+
+.
+
+↑
+
+Shor, P. W.
+ (1991), "Stretchability of pseudolines is NP-hard", in Gritzmann, P.; 
+Sturmfels, B.
+ (eds.), 
+
+Applied Geometry and Discrete Mathematics: The Victor Klee Festschrift
+
+, DIMACS Series in Discrete Mathematics and Theoretical Computer Science, vol.
+ 
+4, Providence, R.I.: American Mathematical Society, pp.
+ 
+
+531–
+554
+
+↑
+
+Schaefer, Marcus (2010), 
+"Complexity of some geometric and topological problems"
+
+(PDF)
+, 
+
+Graph Drawing, 17th International Symposium, GS 2009, Chicago, IL, USA, September 2009, Revised Papers
+
+, Lecture Notes in Computer Science, vol.
+ 
+5849, Springer-Verlag, pp.
+ 
+
+334–
+344, 
+doi
+:
+
+10.1007/978-3-642-11805-0_32
+
+, 
+ISBN
+
+ 
+
+978-3-642-11804-3
+
+, 
+archived
+
+(PDF)
+ from the original on 2021-06-26
+, retrieved 
+2024-10-16
+
+External links
+
+[
+
+edit
+
+]
+
+Johannes Bader, 
+"Kobon Triangles"
+
+Roman Parpalak, 
+Arnold's Puzzle
+, for problem 1983–4
+
+Denis Utkin, Roman Parpalak, 
+"Kobon & Arnold Solution gallery"
+
+Retrieved from "
+https://en.wikipedia.org/w/index.php?title=Kobon_triangle_problem&oldid=1374532508
+"
+
+Categories
+: 
+
+Discrete geometry
+
+Unsolved problems in geometry
+
+Recreational mathematics
+
+Triangles
+
+Hidden categories: 
+
+Articles with short description
+
+Short description is different from Wikidata
+
+ This page was last edited on 12 September 2026, at 17:07
+&#160;(UTC)
+.
+
+Page was rendered with 
+Parsoid
+.
+
+Text is available under the 
+Creative Commons Attribution-ShareAlike 4.0 License
+;
+additional terms may apply. By using this site, you agree to the 
+Terms of Use
+ and 
+Privacy Policy
+. Wikipedia® is a registered trademark of the 
+Wikimedia Foundation, Inc.
+, a non-profit organization.
+
+Privacy policy
+
+About Wikipedia
+
+Disclaimers
+
+Contact Wikipedia
+
+Legal & safety contacts
+
+Code of Conduct
+
+Developers
+
+Statistics
+
+Cookie statement
+
+Mobile view
+
+Search
+
+Search
+
+Toggle the table of contents
+
+Kobon triangle problem
+
+9 languages
+
+Add topic
+
+

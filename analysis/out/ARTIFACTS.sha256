@@ -1,0 +1,55 @@
+# Ignored artifacts present when the manifest was generated.
+# Format: sha256  bytes  repo-relative path
+# entries: 51  total: 1137005169 bytes (1084.3 MiB)
+# Verify with: python analysis/artifacts_manifest.py --check
+e80eafa8e0d79c9da86407875a21b0c5713cca76d5190868d2b23d95bc120fc2     4666663  analysis/out/bicyclic-checks.json
+b02f2e4445e11a00eeb4b68927b4169f90ac3853412593de4fc769f8e6dc4a9e     2409291  analysis/out/census.jsonl
+8a845d3fc7164748b075ebcc987ea5a1397cb8a36c8572b376827de86054f2c7     2243636  analysis/out/charge-fixture.cnf
+ffc45c7531d152f038a92a5f9fa037f482226fead7ac72a073c1f0a1563eec30     1761486  analysis/out/component-charge-checks.json
+0a83b2ab266c5f54b38b0dc605bf343b479b2f583f93370f2ea96e406d47e542     4267292  analysis/out/eight-core-thirteen-prefix.jsonl
+1494049ee3826cd3e762e46ab9fcf7e6d532ee7e12c100a6787a489fc5be1eb5    75556368  analysis/out/five-core-8.jsonl
+8cf7d32059442e948177497aa525bbc3de9fa0f1abb0ac2ee80f6ec7296710ba     3760000  analysis/out/five-cycle-random-10.jsonl
+dd1dc3b4ee94ae77d32bfc5208ea1d40684164328f58066fcafe63a603f8e8a4   223507728  analysis/out/four-core-8.jsonl
+37f40cae9b97cec4b6e261f08f6fb3d9956e436808e261e5f9f63aa290ec33ef     1736532  analysis/out/four-triple-census.json
+ba44d44f076920b9cc32aef79810a98515aa93e17d8489c8e6e195489eb76ad9     6560614  analysis/out/incidence-forest-checks.json
+e3a7e3581f1e80f1dd2fa293ad329dfdfe31613cc4de6d11f56dc133c784249a     1205593  analysis/out/linked-triples-checks.json
+305962bc89dadf8dc670f6c49a9c2985ec0528eb60fd1a7a30254615bb0cfd4c    14688869  analysis/out/next-equality-collinear.cnf
+b5942aadf54331c3f6f8b6c1144cdf8bf22cc25836c2ab9b4362b03df16ff3de    14689194  analysis/out/next-equality-path.cnf
+a93228e3a03f865e41c0ff414246daaafe04f11d5b61fa163e2a6f2ac9a38b1c     8521920  analysis/out/penta-eight-six-complete.jsonl
+9d889a8f92fd046c038b31fdc6cd11d280bd06dbee62da992a70fc2be800ceb9     3038995  analysis/out/penta-random-12.jsonl
+9527f10b994850b7e937a06799d7dde4606b018b8af32735f007852c4dbed188     4522220  analysis/out/penta-random-14.jsonl
+8d579e0567211ac6a96f821482070bc33ba297e68b7fd0616e01eac6eea7c68b     6308027  analysis/out/penta-random-16.jsonl
+b0fd098361ce1215626a041d2e383ad4b8d9d6e0287c2933427e970cae88aec0     2099758  analysis/out/perturb72.jsonl
+76791f08eb8fd4a85e388831e2bbdbe74b7d4bfebb185b4a2e556b91cabb0a44     4003826  analysis/out/quad-geometric-checks.json
+9f0fd4446f0ff15ff1abc0e8704fd63f801998db0ad2020c4000c4682f4d808a     2480000  analysis/out/quad-random-11.jsonl
+877b2f506574181e95a5faf700371b32e890475052f8981bf3d826d5b233e260     3804240  analysis/out/quad-random-13.jsonl
+45626199eb4b02b8be838291903277110c160def9ade25af3fb0815dee021250     5441501  analysis/out/quad-random-15.jsonl
+0036490b51df3bd9d8ad1d24ac7aa621811a6abbf903ba68cbc302281794f555    20083235  analysis/out/quad-random-word-checks.json
+94504d9cfefb3cba435aa51147a43e2fe69ff0a74143e3e4207c26f6b2361cd1    86698134  analysis/out/quad-word-checks.json
+886186a44bab3f34af901ec13bfbb87d5006e3095584bbe08ba9ca4d305685b0    53443383  analysis/out/runpod-completed-research.tar.gz
+25117ae00cb869d2d9bd3e32047e29979ae91d385af5ab6df61265c68f374fb7     5939793  analysis/out/runpod-final-research.tar.gz
+d78183a27ed20f9e9d6f989cd07e9a261f6a047340840fe9fe4d52f2c1b5d8c2    18939212  analysis/out/runpod-four-triple-20261210.json
+59410e51635c2070e8f3f1faf6e75b179cedde6a30fe5491de8f426d14be8848     1210039  analysis/out/runpod-four-triple-20261210.json.gz
+6bc210dfb127c427f965a9336afc8a4c0a26d9c79df702024c2e7cd971c4ead0    23688832  analysis/out/runpod-kernel-covers.tar.gz
+a84fecb41774ce8b8537f0776fa84721a885f7d63bc12f85c60eaf9f10d4e0d3    19847111  analysis/out/sat-linked72.cnf
+87f53fbdb92de90c1daea4e36fd70f0c5f3c5d0c2196334ca42d15d03c44a15e     8208285  analysis/out/seven-core-eleven-prefix.jsonl
+0bbb497d9fe7a3d9aafade8771cdfa55ecea64cc53366ee6beb051b0b9be2fba    16146921  analysis/out/six-core-nine-prefix.jsonl
+b1a85b7424866bc223322bcfd364b6f2a5325189c504e0a35c510ad88555f805     1795275  analysis/out/three-spare-random-11-8.jsonl
+53de19dc3ba9adb10cbd3b1502fefa55ccf3e5b929e60282ca79d8e520d3ead1     1105499  analysis/out/three-spare-random-14-10.jsonl
+66426cb17b2edb104ca534e02dcdf264f8281a55fe4c6cd9ac0e49d139971356     6365846  analysis/out/tricyclic-attachment-checks.json
+2da016c20513ec0f879eb82678cfa032c42e17855dd3148b6ff95c2492cf660b     4233109  analysis/out/tricyclic-checks.json
+13f1e935e2adcb1eb4920cf228692eb150e7423b5c79e983bb19ff5d4a0b9b10   318770974  analysis/out/tricyclic-word-checks.json
+9d7921f4eb1be16c293c4a83945084db7657b84baab55d4823f63fe5990f2b78     5293950  research/kobon16/line-order.zip
+1022bf0fb3c640101519be5865bc1deced194b53ed06359266aaf9c263b6fc35    13698794  research/kobon16/nonsimple.zip
+cdb3bec1e0af0b18b7c24b3ffa679920fca275a8b230a298d4e2997cef26b992     1057331  research/kobon16/nonsimple/nonsimple-arrangements-master/data/augmented/16.txt
+e39a17e3279f59d95a54b752c927c84422c9e7dd4df6408ad4a582766daa6d5b     6541736  research/kobon16/nonsimple/nonsimple-arrangements-master/data/augmented/18.txt
+cff50307b0362537d9bf5e0a26c6552ee0fd605dd3d1a19d75c092a9db35e09c     5840196  research/kobon16/nonsimple/nonsimple-arrangements-master/data/augmented/22.zip
+4b2be11b292c32b9d8934ca20e12d88c304e84627477858e2005ab048c3ad67e     4384602  research/kobon16/nonsimple/nonsimple-arrangements-master/data/runs/14-55/first-fixed.pruning.reduced.log.zip
+7510d6c6e69311fb62feee631a3bcea342c8b6d3f18e0c683a09981872732d0a     3214224  research/kobon16/nonsimple/nonsimple-arrangements-master/data/runs/14-55/first-fixed.pruning.reduced.tsv
+80d8b8d5ef3882646e943b2cebec782590669c4261befcc9481bdfa92e5b45cd     1958561  research/kobon16/nonsimple/nonsimple-arrangements-master/data/runs/14-55/first-fixed.reduced.chunks.txt
+0b1200943782d82d5d2234ce493ea173eba0bf7462405f58f20a5c30c76c6992     2276015  research/kobon16/nonsimple/nonsimple-arrangements-master/data/series/122.words.txt
+0346540744415db24361ebc5cdc06faefbd35b9a396220083ba8215386ea6fb8     4376498  research/kobon16/nonsimple/nonsimple-arrangements-master/data/series/146.words.txt
+63e4c5bb0357354337e9fbc5d6554b7027433bcec204c77c6b110ff6fcf5ee13    23385864  research/kobon16/nonsimple/nonsimple-arrangements-master/data/series/242.words.txt
+317592a2ac7ac4522fdbff740f9b432a5730ead553cd2b199034de64fcede2e8     1405173  research/kobon16/papers/kobon_source.zip
+90fd896e64da88ed3fc001fbd32a92da79be24dfec18e787d34009f7b28d8e0b    76869290  research/kobon16/words10.txt
+80abc0f20481ebbe8da08d0923ef4abc7a95d2f4fe445b69314410182631f46b     2953534  research/kobon16/words9.txt

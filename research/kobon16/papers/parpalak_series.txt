@@ -1,0 +1,850 @@
+
+===== PAGE 1 =====
+THE 18· 2T + 1 TRIANGLE-MAXIMAL SERIES OF STRAIGHT
+LINES
+ROMAN PARPALAK AND DENIS UTKIN
+Abstract. Given n lines in general position in the plane, how many bounded
+triangular faces can the arrangement have? We construct a straight-line affine
+arrangement of 19 lines satisfying the conditions of the iterative construction
+by Bartholdi, Blanc, and Loisel, thereby obtaining an infinite series of straight-
+line arrangements attaining the maximum number of bounded triangles for
+every n = 18 · 2t + 1. The conditions are verified by computer-assisted interval
+and combinatorial checks. A computational search over n = 21, 23, 27 lines
+provides strong evidence against the existence of further base configurations
+compatible with the known iterative constructions, but reveals arrangements
+allowing a single iterative step that yield arrangements of 41 and 45 lines with
+533 and 645 bounded triangles, respectively, each matching the upper bound.
+1. Introduction
+The Kobon triangle problem [1] asks for the maximum possible number of
+bounded triangular faces determined by n lines in the real affine plane. A clas-
+sical counting argument—each of the n lines has at most n− 2 bounded segments,
+and each triangle consumes three of them—gives the upper bound⌊n(n− 2)/3⌋.
+For small n, arrangements matching this bound can often be found by hand or by
+computer search. For large n, the construction of Füredi and Palásti [2] asymptot-
+ically approaches the upper bound, and for certain infinite but sparse series of n
+the exact maximum is known. Constructions that produce such families are rare
+and especially valuable.
+The general idea behind infinite series is iterative doubling: one starts with abase
+configuration of n lines that is optimal and satisfies certain geometric conditions,
+then insertsn−1 additional lines near a distinguished line or at infinity to obtain an
+arrangement of 2n− 1 lines that is again optimal and satisfies analogous conditions,
+so the process can be repeated ad infinitum.
+Two constructions of this type have been described in the literature, due to Forge
+and Ramírez Alfonsín [3] and to Bartholdi, Blanc, and Loisel [4]. They both yield
+several affine series, including straight-line series for
+n = 2· 2t + 1, n = 6· 2t + 1, n = 14· 2t + 1, t≥ 0, (1.1)
+and a series of affine pseudoline arrangements for
+n = 18· 2t + 1.
+Apseudolinearrangementisanarrangementofcurves, notnecessarilystraight, each
+paircrossingexactlyonce. Thislastfamilyhasn≡ 1 (mod 6), and[4, Theorem1.3]
+Date: April 23, 2026.
+Email: roman@parpalak.com (R.Parpalak), ud1@mail.ru (D.Utkin).
+1
+arXiv:2604.22035v1  [math.CO]  23 Apr 2026
+===== PAGE 2 =====
+THE 18 · 2T + 1 TRIANGLE-MAXIMAL SERIES OF STRAIGHT LINES 2
+proves that the exact affine upper bound
+⌊n(n− 2)
+3
+⌋
+= n(n− 2)− 2 3
+is attained by the pseudoline arrangements of this series.
+It has remained open whether this last series can be realized by straight lines.
+Themaincontributionofthispaperisthediscoveryofasimpleaffinearrangementof
+19 straight lines satisfying the hypotheses of [4, Proposition 3.1]. This arrangement
+serves as the straight-line base configuration for the iterative doubling in the case
+n = 18· 2t + 1. Since the base configuration achieves the optimal triangle count for
+19 lines, the iteration applies directly and yields the optimal straight-line family for
+all n = 18· 2t + 1.
+Finding the base configuration requires a systematic search. The number of
+combinatorially distinct optimal arrangements grows rapidly withn, while the con-
+ditions imposed by the iterative constructions of [3, 4] are quite restrictive: a candi-
+date must simultaneously be stretchable and have a specific crossing pattern along
+the distinguished line or a specific pattern of slopes. We therefore organized the
+computation into several stages: enumeration of optimal pseudoline arrangements,
+classification up to projective equivalence, testing stretchability via numerical opti-
+mization, and checking compatibility with the iterative constructions.
+We also applied this search procedure ton = 21, 23, 25, 27 (n = 25 restricted to
+arrangements containing a bounded pentagonal face none of whose edges belongs to
+a bounded triangle). No arrangement compatible with the iterative constructions
+of [3, 4] was found, providing strong computational evidence that no further infinite
+straight-line families exist for these values. For n = 21, 23, and 25, however, we
+found arrangements allowing a single iterative step, yielding optimal affine arrange-
+ments for n = 41 and n = 45 and an affine arrangement of 49 lines that, together
+with the line at infinity, attains the projective upper bound (Appendix B).
+The structure of the paper is as follows. In Section 2 we recall the hypotheses
+of the iterative construction from [4]. Section 3 defines the O-matrix encoding
+of the combinatorial type. The straight-line base configuration is established in
+Section 4, and Section 5 applies the iterative construction to derive the infinite
+straight-line family. Section 6 describes the computer search that produced the
+base configuration, and Section 7 discusses the search for base configurations at
+other values of n. Appendix A describes the computer-assisted verification, and
+Appendix B records one-step iterative examples at n = 41, 45, and 49.
+2. Definitions and Setup for the Iterative Construction
+An arrangement of lines is called simple if no point belongs to more than two of
+its lines. We work with simple affine arrangements in R2 and write a3(A) for the
+number of bounded triangular faces of an arrangementA. A distinguished line Y0
+touches a triangle if it contains one of its sides.
+Throughout the paper we use the best affine upper bounds for odd n from [5,
+Theorem 1]: for every simple affine arrangement of n lines or pseudolines,
+a3(A)≤
+{
+(n(n− 2)− 2)/3 if n≡ 1 (mod 6),
+n(n− 2)/3 if n≡ 3, 5 (mod 6). (2.1)
+===== PAGE 3 =====
+THE 18 · 2T + 1 TRIANGLE-MAXIMAL SERIES OF STRAIGHT LINES 3
+3
+2
+1
+0
+18
+17
+16
+15
+14
+13
+13
+15
+14
+16
+17
+18
+0
+1
+2
+3
+4
+5 4 6 7 8 9 10 11 12
+12 11 10 9 7 8 6 5
+Figure 1. The base configuration for n = 19 straight lines.
+===== PAGE 4 =====
+THE 18 · 2T + 1 TRIANGLE-MAXIMAL SERIES OF STRAIGHT LINES 4
+We use the following affine formulation of the iterative step from [4, Proposi-
+tion 3.1 and Remark 3.2].
+Proposition 2.1 (Affine iterative step). Let n≥ 2 be an even number, and let
+A ={Y0,L1,...,Ln}
+be a simple affine arrangement of n + 1 lines, given by the equations
+Y0 : y = 0, Li : y =mi(x−ai).
+Assume that
+{a1,...,an−2} ={± tan(kπ/n)|k = 1,...,n/2− 1},
+and
+− 1 n <an−1 < 0<an < 1 n,
+and that Y0 touches exactly n− 1 triangles of the arrangementA. Then there exist
+n lines M1,...,Mn such that the affine arrangement
+B ={Y0,L1,...,Ln,M1,...,Mn}
+of 2n + 1 lines is simple and has exactly n2 more triangles thanA, and Y0 touches
+exactly 2n− 1 triangles ofB.
+Remark 2.2 (Iteration condition). If moreover|an−1| and|an| are smaller than
+1/(2n), then the new arrangementB again satisfies the hypotheses of the proposi-
+tion. Hence the construction can be iterated provided these two special parameters
+are chosen arbitrarily small.
+For the base configuration studied in this paper (see Figure 1), the relevant
+value is n = 18, so it has 19 lines in total. In Section 4, we prove the existence of
+a straight-line affine arrangement{Y0,L1,...,L18} with
+{a1,...,a18} ={± tan(kπ/18)|k = 1,..., 8}∪{−ε, +ε},
+where ε > 0 is small enough and the hypotheses of the proposition and remark
+above hold.
+3. Combinatorial Encoding by the O-Matrix
+For a simple affine arrangement of n lines, choose a generic directed line γ (the
+sweep line) that is not parallel to any line of the arrangement and whose initial po-
+sition is sufficiently far from all intersection points. Label the linesL0,L1,...,Ln−1
+(or simply 0, 1,...,n− 1) in the order in which γ meets them at its initial position.
+As γ sweeps through the plane, each intersection point Li ∩Lj is encountered ex-
+actly once; append j to the row of Li and i to the row of Lj at that moment. The
+result is an n× (n− 1) matrix which we call the O-matrix (order matrix) of the
+arrangement.
+The numbering L0,L1,...,Ln−1 induced by γ coincides with the increasing an-
+gular order of the lines; the same numbering is used in the parameter tables and
+figures throughout the paper.
+This construction applies to pseudoline arrangements as well; in that case the
+O-matrix encodes the same data as a rank-3 oriented matroid (equivalently, an
+allowable sequence of permutations). We use the O-matrix since its row-based
+format is convenient: each row directly records the sequence of crossings along a
+line, while adjacency of labels within rows detects bounded faces (Figure 2).
+===== PAGE 5 =====
+THE 18 · 2T + 1 TRIANGLE-MAXIMAL SERIES OF STRAIGHT LINES 5
+0 1 2 3
+γ O-matrix
+1st 2nd 3rd
+L0 2 3 1
+L1 2 3 0
+L2 1 0 3
+L3 1 0 2
+The shaded triangle
+(L0,L2,L3) corresponds
+to the adjacent pairs:
+2, 3 in row L0;
+0, 3 in row L2;
+0, 2 in row L3.
+Figure 2. A simple arrangement of four lines, its O-matrix, and
+the correspondence between faces and adjacency in the matrix.
+Lemma 3.1 (O-matrix criterion for bounded faces). Let (Li1 ,...,Lik ) be a cycli-
+cally ordered list of distinct pseudolines in a simple arrangement. Then these pseu-
+dolines bound a bounded k-gonal face if and only if for every s = 1,...,k (with
+i0 =ik and ik+1 =i1) the two labels is−1 and is+1 appear in adjacent positions in
+the row of Lis of the O-matrix:
+O[is] = (...,is±1,is∓1,... ), s = 1,...,k.
+Proof. Along Lis , the segment between Lis ∩Lis−1 and Lis ∩Lis+1 is an edge of
+a bounded face precisely when it contains no other crossing, i.e., is−1 and is+1
+are adjacent in the row of Lis . Imposing this for every s gives a closed polygonal
+boundary. □
+4. The Base Configuration
+Inthissectionwepresentthebaseconfigurationof 19straightlines(Figure1)and
+establish its properties that allow us to apply the iterative step from Proposition 2.1.
+The base configuration is the normalized family of straight lines
+Y0 : y = 0, Li : y =mi(x−ai), i = 1,..., 18, (4.1)
+where a8 =−ε, a15 = +ε, and the remaining ai values are± tan(kπ/18), k =
+1,..., 8. The slopes mi and the parameter ε may vary in the following range:
+ε∈
+(
+0, 10−4) , mi ∈ [m∗ i −δm,m∗ i +δm], δm = 10−4. (4.2)
+The exact values of slope centers m∗ i and x-intercepts ai are:
+m∗ 1 =−0.18006, a1 =− tan(8π/18) m∗ 10 =−23.07892, a10 = + tan(3π/18)
+m∗ 2 =−0.25231, a2 =− tan(4π/18) m∗ 11 = 4.39005, a11 =− tan(7π/18)
+m∗ 3 =−0.32584, a3 =− tan(6π/18) m∗ 12 = 2.90204, a12 =− tan(3π/18)
+m∗ 4 =−1.74521, a4 = + tan(7π/18) m∗ 13 = 1.31845, a13 = + tan(2π/18)
+m∗ 5 =−2.17941, a5 = + tan(1π/18) m∗ 14 = 0.90192, a14 = + tan(4π/18)
+m∗ 6 =−2.79557, a6 = + tan(5π/18) m∗ 15 = 0.84501, a15 = +ε
+m∗ 7 =−4.59586, a7 =− tan(5π/18) m∗ 16 = 0.64068, a16 = + tan(6π/18)
+m∗ 8 =−5.67203, a8 =−ε m∗ 17 = 0.44393, a17 =− tan(1π/18)
+m∗ 9 =−7.39905, a9 =− tan(2π/18) m∗ 18 = 0.15548, a18 = + tan(8π/18)
+The corresponding O-matrix is listed in (4.3), and Figure 3 shows the associated
+pseudoline diagram.
+===== PAGE 6 =====
+THE 18 · 2T + 1 TRIANGLE-MAXIMAL SERIES OF STRAIGHT LINES 6
+40
+25
+19
+7 9
+24
+43
+68
+91
+80
+59
+75
+63
+34
+16
+2
+5
+17
+38
+58
+48
+29
+12
+3
+15
+8
+1
+6
+14
+22
+32
+50
+64
+79
+94
+87
+73
+57
+41
+30
+42
+60
+76
+90
+83
+67
+51
+35
+21
+36
+53
+69
+61
+45
+28
+13
+27
+46
+62
+55
+37
+18
+4
+20
+39
+56
+49
+31
+10 11
+33
+52
+66
+71
+77
+86
+95
+102 101
+92
+84
+78
+89
+98
+96
+85
+74
+88
+99
+103
+106 105
+104
+107
+97
+81
+65
+82
+100
+93
+72
+47
+70
+54
+23
+44
+26
+0
+0
+1
+1
+2
+2
+3
+3
+4 4
+5
+5
+6
+6
+7
+7
+8
+8
+9
+9
+10
+10
+11
+11
+12
+12
+13
+13
+14
+14
+15
+15
+16
+16
+17
+17
+18
+18
+Figure 3. Pseudoline diagram of the base configuration with all
+107 bounded triangles numbered. Lines are labeled 0, 1,..., 18.
+[
+[1, 11, 3, 7, 2, 12, 9, 17, 8, 15, 5, 13, 10, 14, 6, 16, 4, 18],
+[0, 11, 17, 7, 15, 12, 18, 13, 14, 9, 16, 8, 10, 5, 6, 3, 4, 2],
+[3, 11, 7, 0, 12, 17, 9, 15, 8, 13, 5, 14, 10, 16, 6, 18, 4, 1],
+[2, 11, 0, 7, 17, 12, 15, 9, 13, 8, 14, 5, 16, 10, 18, 6, 1, 4],
+[5, 7, 6, 9, 8, 11, 10, 12, 13, 15, 14, 17, 16, 0, 18, 2, 1, 3],
+[4, 7, 11, 9, 12, 8, 17, 15, 0, 13, 2, 14, 3, 16, 18, 10, 1, 6],
+[7, 4, 9, 11, 8, 12, 10, 15, 13, 17, 14, 0, 16, 2, 18, 3, 1, 5],
+[6, 4, 5, 11, 2, 0, 3, 17, 1, 15, 18, 12, 14, 13, 16, 9, 10, 8],
+[9, 4, 11, 6, 12, 5, 17, 0, 15, 2, 13, 3, 14, 18, 16, 1, 10, 7],
+[8, 4, 6, 11, 5, 12, 0, 17, 2, 15, 3, 13, 18, 14, 1, 16, 7, 10],
+[11, 4, 12, 6, 15, 17, 13, 0, 14, 2, 16, 3, 18, 5, 1, 8, 7, 9],
+[10, 4, 8, 6, 9, 5, 7, 2, 3, 0, 1, 17, 18, 15, 16, 14, 13, 12],
+[4, 10, 6, 8, 5, 9, 0, 2, 17, 3, 15, 1, 18, 7, 14, 16, 13, 11],
+[4, 15, 6, 17, 10, 0, 5, 2, 8, 3, 9, 18, 1, 14, 7, 16, 12, 11],
+[15, 4, 17, 6, 0, 10, 2, 5, 3, 8, 18, 9, 1, 13, 7, 12, 16, 11],
+[14, 4, 13, 6, 10, 17, 5, 0, 8, 2, 9, 3, 12, 1, 7, 18, 11, 16],
+[17, 4, 0, 6, 2, 10, 3, 5, 18, 8, 1, 9, 7, 13, 12, 14, 11, 15],
+[16, 4, 14, 6, 13, 10, 15, 5, 8, 0, 9, 2, 12, 3, 7, 1, 11, 18],
+[0, 4, 2, 6, 3, 10, 5, 16, 8, 14, 9, 13, 1, 12, 7, 15, 11, 17]
+]
+(4.3)
+===== PAGE 7 =====
+THE 18 · 2T + 1 TRIANGLE-MAXIMAL SERIES OF STRAIGHT LINES 7
+Theorem 4.1 (Straight-line base configuration at n = 19). For every choice of
+parameters in (4.2), the normalized family (4.1) is a simple affine arrangement of
+19 straight lines satisfying:
+(1) Y0 is the line y = 0;
+(2) each Li has the form y =mi(x−ai);
+(3) {a1,...,a18} ={± tan(kπ/18)|k = 1,..., 8}∪{−ε, +ε}, with ε< 1/36;
+(4) Y0 touches exactly 17 triangles;
+(5) the arrangement has exactly 107 bounded triangular faces.
+The resulting family satisfies the hypotheses of Proposition 2.1 (up to relabeling),
+with the special pair (L8,L15) given by a8 =−ε and a15 = +ε. Since the iterative
+construction requiresε arbitrarily close to 0, but our computer-assisted verification
+(recorded in Appendix A) uses interval arithmetic on closed bounded intervals, we
+split the argument at an auxiliary cutoff 10−12: Lemma 4.2 covers [10−12, 10−4] by
+direct computation, and Lemma 4.4 extends the result to (0, 10−12) by an affine-
+linearity argument.
+Lemma 4.2 (Interval realization of the O-matrix). For every ε∈ [10−12, 10−4]
+and every choice of slopes in (4.2), the normalized family (4.1) is a simple affine
+arrangement realizing exactly the O-matrix (4.3).
+In other words, throughout this parameter range, the crossing order along each
+line is fixed by the O-matrix, no two lines are parallel, and no triple intersections
+occur.
+Proof. The combinatorial order along Y0 depends on the parameters ai, which are
+determined by the construction. It can be checked directly that this order is compat-
+ible with the first row O[0] of (4.3), i.e.,aO[0,j] forj = 1,..., 18 forms an increasing
+sequence. For every other line Li, the slope mi is nonzero on the whole parameter
+range (4.2), so the order of intersection points along Li coincides with the order of
+their y-coordinates.
+The intersection point of Li and Lj has y-coordinate
+yi,j = mimj (ai −aj ) mi −mj , (4.4)
+so each row of the O-matrix is equivalent to a list of strict inequalities comparing
+these y-coordinates. For instance, in row 4 the label 5 precedes the label 7, hence
+one of the required inequalities is
+m4m5(a4 −a5)
+m4 −m5
+> m4m7(a4 −a7) m4 −m7 .
+In this way the O-matrix (4.3) can be transformed into a finite system of strict
+row-order inequalities
+yi, O[i,j] −yi, O[i,j+1] > 0, i = 1,..., 18, j = 1,..., 17, (4.5)
+together with the slope-order conditions
+1
+m1
+< 1 m2 <···< 1 m18 , (4.6)
+which order the lines by direction. (Since 1/mi = cotθi, where θi ∈ (0,π) is the
+angle that Li makes with the positive x-axis, and since cot is monotone on (0,π),
+this chain of conditions is equivalent to a strict ordering of the anglesθi.) In partic-
+ular, (4.6) guarantees the absence of parallel lines. Together, (4.5) and (4.6) yield
+===== PAGE 8 =====
+THE 18 · 2T + 1 TRIANGLE-MAXIMAL SERIES OF STRAIGHT LINES 8
+more than 300 rational inequalities, which we verify using the computer-assisted
+interval-arithmetic calculations recorded in Appendix A (though in principle this
+could be done by hand). It follows that the crossing order along every line is fixed
+throughout the range and that no two lines are parallel.
+Strict row order also excludes triple intersections: if Li ∩Lj = Li ∩Lk, then
+yi,j = yi,k, contradicting the strict inequality. Together with (4.6), this proves
+simplicity and the exact realization of the O-matrix (4.3). □
+Lemma 4.3 (Triangle countsfromthe O-matrix). Every simple affine arrangement
+realizing the O-matrix (4.3) has
+(1) exactly 107 bounded triangular faces;
+(2) Y0 touches exactly 17 triangles.
+Proof. Both counts can be verified directly by inspecting the pseudoline diagram
+in Figure 3 and checking that the O-matrix (4.3) encodes the same combinatorial
+type. Alternatively, by Lemma 3.1, bounded faces and their sizes are determined by
+adjacency of labels in the rows of the O-matrix; the computer-assisted verification
+(Appendix A) carries out this check and confirms exactly 107 bounded triangles, of
+which 17 touch Y0. □
+Lemma 4.4 (Small-parameter extension of the realization). For everyε∈ (0, 10−4)
+and every choice of slopes in the intervals (4.2), the normalized family (4.1) is a
+simple affine arrangement realizing the O-matrix (4.3). In particular, ε < 10−4 <
+1/36 = 1/(2· 18), so the small-parameter condition of Remark 2.2 is satisfied.
+Proof. Lemma 4.2 covers ε∈ [10−12, 10−4]. It remains to extend the realization to
+(0, 10−12). The crossing order alongY0 and the slope-order conditions (4.6) depend
+only on theai ordering and the slope intervals, so they are unaffected by shrinkingε.
+Fix any choice of slopes mi in the intervals (4.2). Since only a8 = −ε and
+a15 = +ε depend on ε, each row-order difference yi,j −yi,k in (4.5) is affine-linear
+in ε. By the computer-assisted verification (Appendix A), at ε = 0 and for every
+choice of slopes in the full slope box (4.2), exactly two such differences vanish—
+corresponding to the triangle touching Y0 that collapses at the origin—and none
+becomes negative. Lemma 4.2, which also holds over the full slope box, shows
+that all differences are positive at ε = 10−12. An affine-linear function that is
+nonnegative at 0 and positive at 10−12 is positive on the entire interval (0, 10−12];
+since both bounds are uniform over the slope box, the conclusion holds for every
+admissible choice of slopes. Combined with the interval verification, the realization
+extends to all ε∈ (0, 10−4). □
+Proof of Theorem 4.1. The key intermediate step is to show that the normalized
+family (4.1) realizes the O-matrix (4.3), from which the triangle counts follow.
+Lemma 4.2 establishes this realization for every ε∈ [10−12, 10−4] and every choice
+of slopes in (4.2). Lemma 4.4 extends it to all ε∈ (0, 10−4) by an affine-linearity
+argument. Lemma 4.3 then derives the touching condition and the triangle count
+from the O-matrix. Together, these three lemmas establish all parts of the theorem
+for the full parameter range (4.2). □
+===== PAGE 9 =====
+THE 18 · 2T + 1 TRIANGLE-MAXIMAL SERIES OF STRAIGHT LINES 9
+5. The Optimal Series 18· 2t + 1
+Since the base configuration of Theorem 4.1 already satisfies the hypotheses of
+the affine iterative step (Proposition 2.1), the construction of [4] applies directly
+and yields the following.
+Theorem 5.1 (Straight-line optimal series for 18· 2t + 1 lines). For every integer
+t≥ 0, there exists a simple affine arrangement of n = 18· 2t + 1 straight lines
+attaining the affine upper bound (2.1):
+a3 =
+⌊n(n− 2)
+3
+⌋
+= 108· 4t − 1.
+Proof. By Theorem 4.1, the base configurationA0 is a simple affine arrangement of
+19 straight lines witha3(A0) = 107 bounded triangles andY0 touching exactly 17 of
+them. By Lemma 4.4, the realization holds for allε∈ (0, 10−4); in particular,ε can
+be chosen arbitrarily small, so the iteration condition of Remark 2.2 is satisfied and
+Proposition 2.1 can be applied repeatedly. Writing nt = 18· 2t, each step produces
+a simple affine arrangementAt+1 of 2nt + 1 straight lines with n2 t more bounded
+triangles thanAt. Therefore
+a3(At) = 107+
+t−1∑
+s=0
+(18·2s)2 = 107+324· 4t − 1 3 = 108·4t −1 = (nt + 1)(nt − 1)− 2 3 ,
+which is the upper bound (2.1) for n =nt + 1. □
+6. How the Base Configuration Was Found
+This section describes the computer search that produced the base configuration
+of Theorem 4.1. The proof does not depend on this material; we include it to
+document the methodology. For the computer-assisted checks used in the proof,
+see Appendix A.
+Thesearchrequirestwostages. First, weenumeratedpseudolinearrangementsby
+generating allowable sequences of permutations realizing the target triangle count
+given by the upper bound (2.1). Second, we extracted the corresponding O-matrices
+and attempted to find straight-line realizations compatible with the constraints
+imposed by the iterative constructions of [3, 4]. The enumeration at n = 19 was
+complete, but completeness is not required: a single suitable candidate suffices for
+the proof of Theorem 4.1.
+In general, stretching a pseudoline arrangement means realizing the crossing
+orders encoded by its O-matrix. If, in a fixed row, the label j must precede the
+label k, then the y-coordinates (4.4) of the corresponding intersection points must
+satisfy an inequality of the form
+ai −aj
+si −sj
+< ai −ak
+si −sk
+,
+or, equivalently, after clearing denominators and taking signs into account, in a
+form more suitable for computation,
+(si −sk)(ai −aj ) ≶ (si −sj )(ai −ak), (6.1)
+where si = 1/mi. Thus the combinatorial realization problem becomes a finite
+feasibility problem for row-order inequalities together with the slope-order condi-
+tions (4.6).
+===== PAGE 10 =====
+THE 18 · 2T + 1 TRIANGLE-MAXIMAL SERIES OF STRAIGHT LINES 10
+The present search of base configurations for the iterative construction in Propo-
+sition 2.1 is more restrictive. It also fixes the x-intercept parameters ai, while the
+reciprocal slope variablessi = 1/mi remain unknown. With this choice, every adja-
+cent row-order comparison becomes linear in the variables si. The stretching step
+therefore reduces to finding a feasible point of the system of linear inequalities
+ℓr (s1,...,sn−1)≤−η, r = 1,...,R, (6.2)
+where the linear formsℓr are obtained from (6.1) andη > 0 is a fixed safety margin.
+We solve this feasibility problem with the HiGHS linear optimization package [6],
+which provides reliable infeasibility certificates.
+This search generated candidate arrangements but was not part of the proof.
+After obtaining a floating-point realization, the normalization script described in
+Appendix A determined exact rational parameters and the admissible intervals
+recorded in Theorem 4.1.
+7. Discussion
+The main result of this paper is the discovery of a base configuration for n = 19
+that yields an infinite straight-line affine series attaining the optimal number of
+bounded triangles for every n = 18· 2t + 1. The base configuration was found by a
+systematic computational search with two goals: to identify base configurations for
+infinite iteration, and to detect arrangements that, while not supporting repeated
+iteration, may still admit a single realizable iterative step. The search was restricted
+to odd values of n, since the iterative constructions of [3, 4] apply only to odd n;
+enumeration of optimal pseudoline arrangements is also simpler in this case.
+Searchforinfiniteseries. Thetablebelowsummarizestheresults, obtainedin
+three stages: enumeration of projective equivalence classes, numerical stretchability
+testing, and checking compatibility with iterative conditions.
+n 15 17 19 21 23 25, 5-gon defect 27
+Projective classes 1 3 1312 18 112 2324 56646
+Stretchable classes 1 3 ≥ 1306 ≥ 11 ≥ 51 ≥ 122 ≥ 348
+Base configurations 1 3 170 0 0 0 0
+Projective classes. After enumerating optimal pseudoline arrangements, we iden-
+tified projectively equivalent arrangements and counted them only once.
+Stretchable classes. Next, for each of the projective classes, we tried to realize
+the corresponding pseudoline arrangements by straight lines numerically. We mini-
+mized by gradient descent the sum of squared violations of the row-order inequali-
+ties (6.1). Thus, the numbers in this row are only lower bounds: a negative result
+may simply mean that the computation did not find a straight-line representative.
+Base configurations. Finally, we tested all enumerated optimal arrangements
+reconstructed from projective classes for compatibility with the conditions required
+for the iterative constructions of [3, 4]. This check is reduced to the feasibility
+of the linear system (6.2), so the absence of a solution can be guaranteed, unlike
+with the gradient-based stretching procedure. None of the tested arrangements for
+n = 21, 23, 27 yielded a base configuration, so these zero entries should be viewed
+as stronger negative evidence. The columns n = 15 and n = 17 reproduce known
+small cases from the series (1.1). The case n = 25 is discussed separately below.
+Thus, for n = 21, 23, 27, the computations provide strong evidence against the
+existence of new infinite iterative series of type [3, 4].
+===== PAGE 11 =====
+THE 18 · 2T + 1 TRIANGLE-MAXIMAL SERIES OF STRAIGHT LINES 11
+Infinite series for n = 25. This case for affine arrangements is already covered
+by the known series (1.1), so we focus on the projective extension. A natural way
+to produce projective arrangements is to add the line at infinity. Unbounded faces
+become bounded, and the number of new triangles depends on n mod 6.
+For n≡ 1 (mod 6), the upper bound (2.1) implies that at least two bounded
+segments do not belong to any bounded triangle. In the affine plane, these unused
+segments belong to unbounded faces of optimal arrangements (see L13L11L14 and
+L12L4L13 in Figure 3), so the affine upper bound is still attained. In the projective
+plane all faces are bounded, and the unused segments form faces whose every edge is
+unused; we call such faces defects. In all optimal arrangements that we enumerated
+for n≡ 1 (mod 6), the defect is either a single pentagon or a pair of quadrilaterals.
+After projective extension, the upper bound for n lines with n≡ 2 (mod 6)
+p3(A)≤ n(n− 1)− 5 3 (7.1)
+is attained by pseudoline arrangements only in the presence of a pentagonal de-
+fect, and to our knowledge no corresponding straight-line configuration has been
+reported [5]. Accordingly, the columnn = 25 in the table concerns only pentagonal-
+defect arrangements, since this is the only subclass potentially yielding a new
+projective-maximal family. Within this subclass, none of the enumerated arrange-
+ments passes the iterative compatibility test.
+By contrast, forn≡ 3, 5 (mod 6) every bounded segment of an optimal arrange-
+ment is used (no defects arise), and adding the line at infinity simply produces n
+new triangles. The additional combinatorial freedom introduced by defects explains
+why the counts at n = 19 are much larger than at n = 21 and n = 23.
+One-step realizable examples. Compatibility with the iterative conditions is
+a stronger requirement than ordinary stretchability, since it is designed to support
+repeated application of iterative constructions. Its failure therefore rules out an
+infinite iterative family of this type, but does not exclude the possibility that one
+or more finite iterative steps still produce straight-line realizable arrangements. Ex-
+plicit realizable arrangements of 41 and 45 lines, obtained from arrangements of 21
+and 23 lines after a single iterative step, are recorded in Appendix B. Besides these
+examples, we found a realizable arrangement of 49 lines obtained from a 25-line ar-
+rangement with a pentagonal defect after a single iterative step. After adding the
+line at infinity, this yields a projective arrangement with 50 lines and 815 triangles,
+attaining the projective upper bound (7.1).
+Finally, we observe that as n increases, the proportion of stretchable arrange-
+ments among the enumerated optimal pseudoline arrangements appears to decrease.
+We conjecture that the number of infinite series of type [3, 4] arising from stretch-
+able optimal arrangements is finite.
+Appendix A. Computer-Assisted Verification
+The computer-assisted part of the proof consists of two independent verification
+steps, each producing a machine-readable certificate.
+The first step concerns the geometric realization. Starting from the line data
+of a candidate arrangement and the target O-matrix (4.3), the normalization script
+reconstructs the normalized affine arrangement (4.1)
+Y0 : y = 0, Li : y =mi(x−ai),
+===== PAGE 12 =====
+THE 18 · 2T + 1 TRIANGLE-MAXIMAL SERIES OF STRAIGHT LINES 12
+recovers the exact values of theai parameters (± tan(kπ/18),±ε), and verifies that
+the row-order inequalities (4.5) and slope-order conditions (4.6) hold throughout
+the parameter box (4.2). The resulting certificate records:
+▷ the choice of the distinguished lineY0 and the exact labels of theai param-
+eters;
+▷ an interval for the special parameter ε;
+▷ strict ordering of intersections along each line, with a positive safety margin;
+▷ positive slope-separation for every pair of slopes;
+▷ the direction ordering (4.6) of the lines, verified over the full slope range;
+▷ the ε = 0 checks: substituting ε = 0 and evaluating every row-order differ-
+ence using interval arithmetic over the full slope range (4.2), exactly two
+differences vanish (the ordering of Y0 and L15 along L8, and of Y0 and L8
+along L15; all three lines meet at the origin when a8 = a15 = 0) and no
+difference becomes negative;
+▷ the verdict that the normalized arrangement realizes the target O-matrix.
+The second step concerns the combinatorial properties of the base configu-
+ration. Using the face criterion of Lemma 3.1, the structural verifier enumerates
+bounded faces directly from adjacency relations in the rows of the O-matrix and
+confirms:
+▷ Y0 touches exactly 17 triangles;
+▷ the arrangement has exactly 107 bounded triangular faces.
+This separation of steps is not essential. In principle, the combinatorial structure
+and triangle counts could be recovered directly from the line equations in a single
+verification step. We instead use the O-matrix as an intermediate object fixing the
+combinatorial type, so that the two certificates mirror the two parts of the proof:
+realization of the O-matrix by the line arrangement, and verification of the required
+properties of the O-matrix itself.
+All input data, verification scripts, output certificates, and detailed format spec-
+ifications are available at our GitHub repository [7].
+Appendix B. One-Step Iterative Examples at n = 41, 45, 49
+This appendix records concrete examples of arrangements that do not satisfy
+the conditions required for repeated iteration in the sense of [3, 4], but for which a
+single iterative step may still produce a straight-line realizable arrangement.
+Figures 4, 5, and 6 show the arrangements, and Tables 1, 2, and 3 record the
+line coefficients in the affine form y = mx +b. The first is a realizable 41-line
+arrangement obtained from a 21-line arrangement, with 533 bounded triangles. The
+second is the analogous result for 45 lines obtained from a 23-line arrangement, with
+645 bounded triangles. The third is a realizable 49-line arrangement obtained from
+a 25-line arrangement with a pentagonal defect; after adding the line at infinity, it
+yields a projective arrangement of 50 lines attaining the upper bound (7.1).
+The examples use the construction of [3] rather than [4] solely because the former
+produces more visually appealing figures. These two constructions are related by a
+projective transformation, so the construction of [4] could be applied equally well.
+The line coefficients listed in the tables can be pasted into an online viewer
+that allows zooming in on the arrangements and inspecting polygon statistics. The
+viewer, along with a gallery of further examples, is available at [7].
+===== PAGE 13 =====
+THE 18 · 2T + 1 TRIANGLE-MAXIMAL SERIES OF STRAIGHT LINES 13
+Figure 4. A realizable 41-line arrangement with 533 bounded
+triangles, matching the upper bound⌊n(n− 2)/3⌋, obtained from
+a 21-line arrangement after one iterative step of [3].
+===== PAGE 14 =====
+THE 18 · 2T + 1 TRIANGLE-MAXIMAL SERIES OF STRAIGHT LINES 14
+Table 1. Line coefficients for the 41-line arrangement of Figure 4.
+m,b
+19.6440380158708,-0.578845642445838
+5.19983686759458,46.2669483580472
+2.97337242178767,-0.255654502748468
+2.33409554657142,10.2073308592064
+2.03913847183038,-0.634409531311398
+1.51939067684971,4.44408039396207
+1.14469295714126,-0.383673607397969
+1.09198915528216,2.46780787838117
+0.947707289018028,-0.581595297292468
+0.80896478221994,1.52592194561986
+0.708319546739286,-0.46596899057913
+0.624766449916582,1.07709697251601
+0.592073396328359,-0.522334544621754
+0.467419996326499,0.815211228257588
+0.364476352936825,-0.358176891237224
+0.307097716326852,0.627325466449936
+0.252224697244642,-0.606243665819936
+0.173239760811204,0.517542416022027
+0.125712170009275,-0.500504814655953
+0.0567903240132735,0.473964134108348
+0,-0.747810827880863
+-0.0566407268373554,0.474709003288992
+-0.126026378587329,-0.502668706579321
+-0.173988094834067,0.520070556147547
+-0.25426442214236,-0.611448868231776
+-0.309876980168933,0.632838712396089
+-0.368480699536813,-0.362861640209878
+-0.474087518144302,0.826370333485319
+-0.603198691333035,-0.533094500199415
+-0.636848012086688,1.09721398633079
+-0.724090133958835,-0.477608081683738
+-0.829471506779334,1.56371844343208
+-0.97587461794496,-0.60078764216201
+-1.12998251203546,2.55282240379824
+-1.18598949150119,-0.399745439534234
+-1.59358094120356,4.65965510727435
+-2.17751680508347,-0.680853322380702
+-2.51510426865305,10.9989476990021
+-3.27532346737191,-0.286935223516981
+-6.19714088202275,55.1771409818031
+-50.5023827311972,-1.56858159736557
+===== PAGE 15 =====
+THE 18 · 2T + 1 TRIANGLE-MAXIMAL SERIES OF STRAIGHT LINES 15
+Figure 5. A realizable 45-line arrangement with 645 bounded
+triangles, matching the upper bound⌊n(n− 2)/3⌋, obtained from
+a 23-line arrangement after one iterative step of [3].
+===== PAGE 16 =====
+THE 18 · 2T + 1 TRIANGLE-MAXIMAL SERIES OF STRAIGHT LINES 16
+Table 2. Line coefficients for the 45-line arrangement of Figure 5.
+m,b
+1.53430417945565,0.20403146857486
+-0.519717793360893,-1.0123770007636
+1.22463734160685,0.361302797408153
+-0.682592554218052,-1.18681219034012
+0.891854978259324,0.316083666124596
+-0.870047509959627,-1.47843485760808
+0.651476460231005,0.418124154690683
+-1.09636719038685,-1.97015219221493
+0.396929305083391,0.286795175281954
+-1.41989120786806,-2.83983360068664
+0.272556432493848,0.499073931073725
+-1.87010286558218,-4.37575147679071
+0.108540530144518,0.413263071246813
+-2.5103136907933,-7.37929773678778
+0,0.610545074014735
+-3.52443245742084,-15.0932528519642
+-0.15596198360546,0.355345732571265
+-7.25076505035506,-63.4720982341358
+-0.274318853521862,0.389406637042344
+-0.393772372893695,0.27252089035818
+6.11597424517132,-61.5713675655963
+-0.584242811465604,0.433463267312579
+2.99158206439091,-15.7352961692028
+-0.724111708173206,0.181281981043461
+1.96411862253783,-7.32581355453173
+-1.08905653302851,0.461023808411459
+1.37117853979795,-4.18294030008071
+-1.29134149027236,0.418287739507626
+0.993450056980779,-2.69385966502562
+-1.74197588871076,0.717639658599045
+0.746886415976471,-1.9669652534109
+-1.89849013127593,0.349476299783515
+0.538492493879797,-1.52059345557914
+-2.7586087357052,0.658112245930578
+0.351699573604613,-1.23335298576353
+-3.91743259598345,-0.0661110689538446
+0.170375461501831,-1.03320644694924
+-47.3722474445319,1.43579772315994
+0.0203941950811925,-0.914576078806777
+29.6728308554765,1.4775805773327
+-0.104237468278218,-0.868327950312221
+3.68039533050188,-0.083492590289976
+-0.237082763091935,-0.868846495493857
+2.41186113356395,0.327174404614809
+-0.37333249578809,-0.912399480160171
+===== PAGE 17 =====
+THE 18 · 2T + 1 TRIANGLE-MAXIMAL SERIES OF STRAIGHT LINES 17
+Figure 6. A realizable 49-line arrangement with 766 bounded
+triangles, obtained from a 25-line arrangement after one iterative
+step of [3]. After adding the line at infinity, one obtains a projective
+arrangement of 50 lines with 815 triangles, attaining the upper
+bound (7.1).
+===== PAGE 18 =====
+THE 18 · 2T + 1 TRIANGLE-MAXIMAL SERIES OF STRAIGHT LINES 18
+Table 3. Line coefficients for the 49-line arrangement of Figure 6.
+m,b
+-0.055378708076769124,1.054138063855369
+-0.13039037461054212,-1.3959980643410135
+-0.21628638153113777,1.0485766871752571
+-0.24086463229360836,-1.5686114574697163
+-0.40728521659108335,1.104865372689265
+-0.46050721241195647,-1.2797443053912798
+-0.59296182477965476,1.2708287865048573
+-0.80761823680704803,-1.8281090060597618
+-0.82074547973660095,1.5959659056220838
+-1.0092764439776607,-1.8995108078761407
+-1.0593634243657601,2.1374135080387169
+-1.2180369677336167,-2.1666035521700011
+-1.3526950624000658,2.9342977336359803
+-1.3731070875197393,-2.0864498484267684
+-1.757707592910895,4.5314353597917485
+-1.856336775766769,-2.532829936322365
+-2.3040072504210496,7.4246690857667179
+-3.2354100193383184,-3.2355509103981555
+-3.3216826833550961,15.017640507339127
+-3.9514399140639491,-3.8614379126460276
+-4.9129277341774316,34.064661882568203
+-5.3079993119522983,-4.3878258574257947
+-7.879132603103729,109.73470101026696
+-14.582890498423433,-10.423512074894735
+10.612606135454183,4.9151172487244725
+8.326098553648098,128.92689110222864
+6.6653341495181158,2.890620690589238
+4.6808343059033373,38.32102413232856
+4.1688617163513468,1.0427812887831018
+3.2019980904994862,17.661308614880117
+2.9378704370314499,0.57731234402339238
+2.2781860768550528,9.9883094757838897
+2.0882829751522372,-0.12126164232259505
+1.776996132803764,6.622003669091149
+1.6306629541874376,-0.25310827362414134
+1.3822593027651811,4.5427756765404954
+1.3393818644170152,-0.52991819279353858
+1.0884238685766567,3.3338126530893191
+0.97302233979402408,-0.63287767614748036
+0.85855252347104893,2.5688173628027569
+0.67040292676335056,-0.92853611857421647
+0.63372188108844307,1.9802278283237849
+0.49021153715327626,-0.8845054450885611
+0.44929357607535608,1.5962758487632895
+0.30115944415503992,-1.1588841863417918
+0.27985256875264214,1.3374317593155995
+0.26786304416444695,-1.1498380839111284
+0.10028277364423278,1.1425695136620051
+0.061398603131372152,-1.5052069980467306
+===== PAGE 19 =====
+THE 18 · 2T + 1 TRIANGLE-MAXIMAL SERIES OF STRAIGHT LINES 19
+References
+[1] OEIS Foundation Inc. Sequence A006066: Kobon triangles. https://oeis.org/A006066, 2026.
+Accessed: April 2026.
+[2] Z. Füredi and I. Palásti. Arrangements of lines with a large number of triangles. Proceedings
+of the American Mathematical Society, 92(4):561–566, 1984.
+[3] D. Forge and J. L. Ramírez Alfonsín. Straight line arrangements in the real projective plane.
+Discrete & Computational Geometry, 20:155–161, 1998.
+[4] N. Bartholdi, J. Blanc, and S. Loisel. On simple arrangements of lines and pseudo-lines in P 2
+and R2 with the maximum number of triangles. In Surveys on Discrete and Computational
+Geometry: Twenty Years Later, volume 453 of Contemporary Mathematics, pages 105–116.
+American Mathematical Society, 2008.
+[5] J. Blanc. The best polynomial bounds for the number of triangles in a simple arrangement of
+n pseudo-lines. Geombinatorics, 21:5–17, 2011.
+[6] Q. Huangfu and J. A. J. Hall. Parallelizing the dual revised simplex method. Mathematical
+Programming Computation, 10(1):119–142, 2018.
+[7] R. Parpalak and D. Utkin. Verification data and scripts for the 18 · 2t + 1 triangle-maximal
+series. https://github.com/parpalak/triangle-maximal-18-series, 2026. Snapshot at com-
+mit 446e782. Accessed: April 2026.

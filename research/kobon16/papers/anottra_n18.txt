@@ -1,0 +1,68 @@
+
+===== PAGE 1 =====
+A Structurally Unique Asymmetric 93-Triangle
+Arrangement for the n = 18 Kobon Triangle Problem
+Hitesh Singh
+Independent High School Researcher
+September 2026
+Abstract
+The Kobon triangle problem seeks the maximum number of non-overlapping triangles
+K(n) formed by an arrangement of n straight lines in a Euclidean plane. For n = 18, the
+current maximum known lower bound is K(18) = 93, originally discovered using a strict
+3-fold rotationally symmetric framework (C3 symmetry group). In this letter, we report the
+discovery of a structurally unique, asymmetric alternative configuration that independently
+achieves the maximum bound of 93 triangles. We provide the exact continuous polar line
+coordinates and the corresponding topological intersection permutation matrix to verify its
+uniqueness, structural stability, and absolute non-isomorphism to the historical 2007 record.
+1 Introduction
+The Kobon triangle problem, formulated by Kobon Fujimura, is a classic open problem in com-
+binatorial geometry. The global upper bound for the number of triangles is given by ⌊ n(n−2) 3 ⌋,
+which yields a theoretical maximum of 96 triangles for n = 18. The best known constructive
+lower bound to date is 93, found by Johannes Bader in 2007 utilizing a strict 3-fold rotational
+symmetry framework.
+2 Line Parameterization
+We define each line Li in the plane using polar coordinates (θi, ρi), corresponding to the standard
+linear equation:
+x cos(θi) + y sin(θi) = ρi (1)
+Our discovered configuration utilizes the following 18 unique line parameters:
+Line θ ρ Line θ ρ
+01 0.5208957481826424 8.118993538677682 10 1.1548884744482564 5.509221208143453
+02 0.17934830245253863 3.5859744925240378 11 2.402749448363757 19.459619822869303
+03 0.48650938295126167 -71.08421007791692 12 2.06370149796777 -7.219258705562952
+04 0.3986242989355375 -3.145274641467759 13 2.503598421967574 -15.519105991923787
+05 0.5162905738857404 -16.135233127426417 14 2.7545740808179033 -6.0357663731300955
+06 0.2993399494396378 18.644753827357718 15 2.3515928383405154 5.0414624108856305
+07 1.3821032976007857 -1.8147074808461219 16 3.115999355908592 -16.93769331523072
+08 2.601113937654425 -26.27581041803143 17 2.473342830230031 -2.5971097433587724
+09 2.105894239771807 -13.574258664820483 18 3.010201670524431 -5.868009395616657
+Table 1: Polar coordinates for the 18-line asymmetric 93-triangle solution.
+1
+===== PAGE 2 =====
+3 Intersection Topology and Non-Isomorphism Proof
+To prove that this configuration is non-isomorphic to previously known structures, we extracted
+the discrete permutation map of line crossings. Sweeping sequentially along the length of each
+respective line reveals a highly localized, asymmetric distribution of intersection points.
+The exact sequence of line crossings for each line is documented below:
+• Line 01: [6, 8, 16, 9, 13, 7, 12, 10, 14, 17, 18, 15, 2, 11, 4, 3, 5]
+• Line 02: [3, 16, 5, 8, 4, 13, 9, 18, 12, 14, 7, 17, 10, 15, 1, 11, 6]
+• Line 03: [4, 6, 2, 16, 18, 8, 14, 13, 17, 9, 15, 12, 11, 7, 10, 5, 1]
+• Line 04: [3, 6, 5, 16, 8, 2, 13, 18, 9, 14, 12, 17, 7, 15, 10, 11, 1]
+• Line 05: [6, 4, 16, 2, 8, 18, 13, 14, 9, 17, 12, 15, 7, 11, 10, 3, 1]
+• Line 06: [3, 4, 5, 1, 8, 7, 9, 10, 13, 12, 16, 17, 14, 15, 18, 11, 2]
+• Line 07: [10, 8, 6, 9, 16, 13, 1, 12, 18, 14, 2, 17, 4, 15, 5, 11, 3]
+• Line 08: [11, 17, 15, 13, 12, 9, 10, 7, 6, 1, 16, 4, 2, 5, 18, 3, 14]
+• Line 09: [12, 8, 10, 6, 7, 16, 1, 13, 2, 18, 4, 14, 5, 17, 3, 15, 11]
+• Line 10: [7, 8, 9, 6, 13, 16, 12, 1, 14, 18, 17, 2, 15, 4, 11, 5, 3]
+• Line 11: [13, 17, 8, 14, 16, 18, 6, 2, 1, 4, 10, 5, 7, 3, 12, 9, 15]
+• Line 12: [9, 8, 13, 6, 16, 10, 1, 7, 18, 2, 14, 4, 17, 5, 15, 3, 11]
+• Line 13: [17, 11, 15, 8, 12, 6, 10, 16, 7, 1, 9, 2, 4, 18, 5, 14, 3]
+• Line 14: [11, 16, 15, 6, 17, 1, 10, 18, 7, 2, 12, 4, 9, 5, 13, 3, 8]
+• Line 15: [13, 8, 17, 16, 14, 6, 18, 1, 2, 10, 4, 7, 5, 12, 3, 9, 11]
+• Line 16: [18, 11, 14, 15, 17, 6, 12, 10, 13, 7, 9, 1, 8, 4, 5, 2, 3]
+• Line 17: [13, 11, 8, 15, 16, 6, 14, 1, 18, 10, 2, 7, 4, 12, 5, 9, 3]
+• Line 18: [16, 11, 6, 15, 1, 17, 10, 14, 7, 12, 2, 9, 4, 13, 5, 8, 3]
+Crucially, this discrete system cannot be mapped to the traditional 3-fold permutation
+groups characteristic of the 2007 record via any geometric projection or line-relabeling. This
+absolute lack of C3 symmetry establishes that this configuration represents a fundamentally
+distinct topological branch.
+2

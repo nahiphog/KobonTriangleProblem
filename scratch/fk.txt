@@ -1,0 +1,828 @@
+T riangles in Euclidean Arrangemen ts
+Stef an Felsner and Kla us Kriegel
+F r eie Universit/ at Berlin/, F achb er eich Mathematik und Informatik/,
+T akustr/. /9/, /1/4/1/9/5 Berlin/, Germany
+E/-mail/: f felsner/,kriegel g /@inf/.fu/-b erlin/.de
+Abstract/. The n um b er of triangles in arrangemen ts of lines and pseudolines has b een
+ob ject of some researc h/. Most results/, ho w ev er/, concern arrangemen ts in the pro jectiv e
+plane/. In this article w e add results for the n um b er of triangles in Euclidean arrange/-
+men ts of pseudolines/. Though the c hange in the em b edding space from pro jectiv e to
+Euclidean ma y seem small there are in teresting c hanges b oth in the results and in the
+tec hniques required for the pro ofs/.
+In /1/9/2/6 Levi pro v ed that a non trivial arrangemen t /-simple or not/- of n pseudolines
+in the pro jectiv e plane con tains at least n triangles/. T o sho w the corresp onding result
+for the Euclidean plane/, namely /, that a simple arrangemen t of n pseudolines con tains
+at least n /? /2 triangles/, w e had to /nd a completely di/eren t pro of/. On the other hand
+a non/-simple arrangemen ts of n pseudolines in the Euclidean plane can ha v e as few as
+/2 n/= /3 triangles and this b ound is b est p ossible/. W e also discuss the maximal p ossible
+n um b er of triangles and some extensions/.
+Mathematics Sub ject Classi/cations /(/1/9/9/1/)/. /5/2A/1/0/, /5/2C/1/0/.
+Key W ords/. Arrangemen t/, Euclidean plane/, pseudoline/, strec habilit y /, triangle/.
+/1 In tro duction/, De/nitions and Ov erview
+The n um b er p
+/3
+of triangles in arrangemen ts of /(pseudo/)lines has b een ob ject of
+previous researc h/. In this article w e add new results concerning the n um b er of
+triangles in Euclidean arrangemen ts of pseudolines/.
+Gr / un baum /[Gr / u/7/2 /] de/nes an arr angement A of lines as a /nite collection
+f L
+/0
+/; L
+/1
+/; /: /: /: /; L
+n
+g of lines/, i/.e/./, /1/{dimensional subspaces in the real pro jectiv e
+plane I P /. Sp ecifying a line L
+/0
+in A as the /\line at in/nit y/" induces the arrange/-
+men t A
+L
+/0
+of lines f L
+/1
+/; /: /: /: /; L
+n
+g in the Euclidean plane I E /= I P n L
+/0
+/.
+With an arrangemen t w e asso ciate the cell complex of v ertices/, edges and
+cells in to whic h the lines of the arrangemen t decomp ose the underlying space
+I P or I E/. Arrangemen ts are isomorphic pro vided their cell complexes are iso/-
+morphic/.
+An arr angement B of pseudolines in I P is a collection f P
+/0
+/; P
+/1
+/; /: /: /: /; P
+n
+g of
+simple closed curv es /(w e call them pseudolines /) in I P suc h that ev ery t w o curv es
+ha v e exactly one p oin t in common/. Sp ecifying a pseudoline P
+/0
+in B as the line
+at in/nit y induces the arrangemen t B
+P
+/0
+of pseudolines f P
+/1
+/; /: /: /: /; P
+n
+g in I P n P
+/0
+/.
+Since I P n P
+/0
+is homeomorphic to the Euclidean plane and w e are in terested in
+prop erties of the induced cell complex w e ma y regard B
+P
+/0
+as an arrangemen t
+in I E /.
+April /7/. /1/9/9/8
+/1
+Already in early w ork of Levi /[Lev/2/6 /] and Ringel /[Rin/5/6/] it has b een noted
+that arrangemen ts of pseudolines are a prop er generalization of arrangemen ts
+of lines/. This is due to the existence of incidence la ws in plane geometry /, e/.g/./,
+the Theorem of P appus/. Arrangemen ts of pseudolines ha v e receiv ed atten tion
+since they pro vide a generic mo del for orien ted matroids of rank /3/. In this
+con text questions of strec habilit y ha v e attained considerable in terest/. F or more
+ab out these connections w e refer the reader to the /`bible of orien ted matroids/'
+/[BLS
+/+
+/9/3 /]/.
+An arrangemen t is called trivial if all the /(pseudo/)lines in tersect in a single
+p oin t/. If no p oin t b elongs to more then t w o of the /(pseudo/)lines w e call the
+arrangemen t simple /.
+Euclidean arrangemen ts of pseudolines will b e the main ob ject of in v esti/-
+gations in this pap er/. W ork with these ob jects is simpli/ed b y the fact that
+ev ery arrangemen t of pseudolines/, i/.e/./, of doubly un b ounded curv es/, is isomor/-
+phic to an arrangemen t of x /-monotone pseudolines/, i/.e/./, of curv es that in tersect
+ev ery v ertical line in exactly one p oin t/. P articularly nice pictures of Euclidean
+arrangemen ts of pseudolines are giv en b y their wiring diagr ams in tro duced in
+Go o dman /[Go o/8/0 /]/, see Figure /1/. In this represen tation the n x /-monotone curv es
+are restricted to n y /-co ordinates except for some lo cal switc hes where adjacen t
+lines cross/. Kn uth /[Kn u/9/2 /] p oin ts out a connection with /`primitiv e sorting net/-
+w orks/'/.
+/3
+/4
+/5
+/2
+/1
+/5
+/4
+/3
+/2
+/1
+Figure /1/. Wiring diagram of a simple arrangemen t of /5 pseudolines/.
+W e no w summarize b ounds for the n um b er p
+/3
+of triangles in arrangemen ts/.
+Theorem /1 F or every arr angement A of n pseudolines in I P /:
+/(/1/) Every pseudoline is incident with at le ast thr e e triangles/. Sinc e every
+triangle is incident with thr e e lines this implies p
+/3
+/( A /) / n /.
+/(/2/) p
+/3
+/( A /) /
+/1
+/3
+n /( n /? /1/) for n / /9 /. Equality holds for some arr angements of n
+pseudolines for in/nitely many values of n /.
+P art /(/1/) is due to Levi /[Lev/2/6 /]/. The lo w er b ound for p
+/3
+it b est p ossible/. T o
+see this tak e the n supp orting lines of the edges of a regular n /-gon for n / /4/.
+The arrangemen t th us obtained is a simple arrangemen t of lines with p
+/3
+/= n /.
+P art /(/2/) has a more en tangled history /. In /[Gr / u/7/2/] the follo wing easy ar/-
+gumen t for p
+/3
+/
+/1
+/3
+n /( n /? /1/) in simple arrangemen ts is giv en/: Since A is sim/-
+ple only one of the cells b ounded b y an edge can b e a triangle/. There are
+n /( n /? /1/) edges and ev ery triangle uses three of them/. This pro v es the b ound/.
+Gr / un baum conjectured the same b ound for nonsimple arrangemen ts of lines
+with su/cien tly large n /. Sev eral lo w er b ounds and sp ecial cases where pro v ed
+/2
+b y Strommer /[Str/7/7 /]/, Purdy /[Pur/7/9/, Pur/8/0 /] and En tringer and Purdy /[EP/8/2/]/.
+Finally /, Roudne/ /[Rou/9/6 /] pro v ed the conjecture for n / /9/. By p erturbing high
+degree v ertices so that suitable arrangemen ts are formed in the neigh b orho o d
+he sho ws that p
+/3
+is maximized b y what he calls /`reduced arrangemen ts/'/. In
+particular these arrangemen ts ha v e no v ertices of degree more then four/. The
+crucial part of the pro of is to sho w that if t
+i
+coun ts v ertices of degree i then for
+n / /9 ev ery reduced arrangemen t has
+/3 p
+/3
+/ /2/( t
+/2
+/+ /3 t
+/3
+/+ /6 t
+/4
+/) /:
+Since
+P
+k
+/?
+k
+/2
+/
+t
+k
+/=
+/?
+n
+/2
+/
+this implies the b ound/.
+In/nite families of simple arrangemen ts with p
+/3
+/=
+/1
+/3
+n /( n /? /1/) ha v e b een
+obtained b y Roudne/ /[Rou/8/6 /] and Harb orth /[Har/8/5 /]/. F or stretc hable arrange/-
+men ts the b est kno wn constructions are due to F / uredi and P al/ asti /[FP/8/4 /]/. Their
+examples ha v e at least
+/1
+/3
+n /( n /? /3/) triangles/.
+In this pap er w e discuss triangles in Euclidean arrangemen ts/. The cell
+complex of an arrangemen t in I E consists of un b ounded and b ounded cells/. In
+our treatmen t w e ignore un b ounded cells/. In the arrangemen t of Figure /1 w e
+th us coun t /3 triangles and /3 quadrangles/. Our main results are summarized in
+the follo wing Theorem whose pro of will b e giv en in Sections /2 and /3/.
+Theorem /2 F or every arr angement B of n pseudolines in I E /:
+/(/1/) If B is simple then p
+/3
+/( B /) / n /? /2 /. Equality is p ossible for al l n / /3 /.
+/(/2/) If n / /6 then p
+/3
+/( B /) /
+/2
+/3
+n /. Equality is p ossible for al l n /= /0 /(mo d /3/) /.
+/(/3/) p
+/3
+/( B /) /
+/1
+/3
+n /( n /? /2/) /. Equality is p ossible for in/nitely many values of n /.
+P art /(/1/) again has a long history /. In /1/8/8/9 Rob erts /[Rob/8/9 /] claimed that
+ev ery simple arrangemen t A of n lines in I E con tains n /? /2 triangles/. The argu/-
+men t ho w ev er w as /a w ed/. Ninet y y ears later Shannon /[Sha/7/9 /] pro v ed Rob erts
+theorem using dual con/gurations/. Actually /, he pro v ed the analog of Rob erts
+theorem for arbitrary dimensions/: Ev ery arrangemen t of n h yp erplanes in I R
+d
+con tains at least n /? d simplicial d /-cells/. Shannon/'s pro of do es not require
+that the arrangemen t is simple/. Therefore/, Shannon/'s theorem together with
+Theorem /2/(/2/) giv es the follo wing amazing result/.
+Corollary /3 If p
+/3
+/( B /) /< n /? /2 for an arr angement B of n pseudolines then B
+is non/-str e chable/.
+A similar e/ect in the pro jectiv e setting w as conjectured b y Gr / un baum and
+pro v ed b y Roudne/ /[Rou/8/8 /]/. A nonsimple pro jectiv e arrangemen t with p
+/3
+/= n
+is non/-strec hable/. An example of suc h an arrangemen t is due to Canham/,
+see Gr / un baum /[Gr / u/7/2 /, page /5/5/]/. In Section /3 w e describ e a family W
+n
+of
+arrangemen ts with few triangles/. If W
+n
+is considered as an arrangemen t in the
+pro jectiv e plane it is a nonsimple arrangemen t with n lines and p
+/3
+/= n /.
+It is in teresting to note that Levi/'s theorem ab out the n um b er of triangles
+inciden t to a line in a pro jectiv e arrangemen t and Theorem /2/(/1/) ab out the
+n um b er of triangles in Euclidean arrangemen ts b oth giv e easy double/-coun ting
+pro ofs for the b ound p
+/3
+/ n in the pro jectiv e case/. W e elab orate the second/:
+/3
+Corollary /4 The numb er of triangles in a simple arr angement A of n pseudo/-
+lines in I P is at le ast n /.
+Pro of/. F or eac h pseudoline P
+i
+consider the Euclidean arrangemen t A
+P
+i
+obtained
+b y taking P
+i
+as line at in/nit y /. Eac h suc h arrangemen t has at least /( n /? /1/) /? /2
+triangles/. Altogether this giv es at least n /( n /? /3/) triangles/. An y /xed triangle
+/ in A is b ounded b y three pseudolines and hence coun ted exactly n /? /3 times/.
+This sho ws that there are at least n di/eren t triangles/.
+The upp er b ound on the n um b er of triangles in the Euclidean case claimed
+in /(/3/) of Theorem /2 can b e pro v ed along the lines of Roudne/ /'s upp er b ound
+for the pro jectiv e case/. The pro of is long and the c hanges necessary to adapt it
+to the Euclidean case are ob vious/. Therefore/, w e will refrain from elab orating
+on it and refer to Roudne/ /'s original pap er /[Rou/9/6 /]/.
+T o sho w that the b ound is b est p ossible again the examples from the same
+pap er /[Rou/9/6 /] do the w ork/. Roudne/ sho ws that there is an in/nite family of
+simple pro jectiv e arrangemen ts with n /+ /1 lines and /( n /+ /1/) n/= /3 triangles/. Eac h
+line of suc h an arrangemen t is inciden t to n triangles/. Cho ose an arbitrary
+line l as line in in/nit y /. The remaining Euclidean arrangemen t of n lines has
+/( n /+ /1/) n/= /3 /? n /= n /( n /? /2/) /= /3 triangles/.
+/2 Simple Euclidean arrangemen ts
+In this section w e pro v e the lo w er b ound for the n um b er of triangles in simple
+arrangemen ts of pseudolines in I E /. F or arrangemen ts of lines /(ev en non/-simple
+ones/) the same b ound has b een obtained b y Shannon /[Sha/7/9/] using dual con/g/-
+urations in n /? /2 dimensional space/. Our argumen t is con/ned to considerations
+in t w o dimensions/.
+Prop osition /2/./1 p
+/3
+/( B /) / n /? /2 for every simple arr angement B of n pseudolines
+in I E /.
+Pro of/. W e consider the /nite part of B as a planar graph/. Let V b e the n um b er
+of v ertices/, E b e the n um b er of edges and F b e the n um b er of /(/nite/!/) faces/.
+These statistics can all b e expressed as functions of the n um b er of pseudolines/.
+V /=
+/ 
+n
+/2
+/!
+/; E /= n /( n /? /2/) /; F /=
+/ 
+n /? /1
+/2
+/!
+Note that in this setting Euler/'s form ula giv es V /? E /+ F /= /1/.
+W e assign lab els / or /	 to eac h side of ev ery edge/. Let f b e one of the
+t w o /(p ossibly un b ounded/) faces b ounded b y e and let e
+/0
+and e
+/0/0
+b e the edge/-
+neigh b ors of e along f /. Let l /, l
+/0
+and l
+/0/0
+b e the supp orting pseudolines of e /, e
+/0
+and
+e
+/0/0
+resp ectiv ely /. The lab el of e on the side of f is / if f is con tained in the /nite
+triangle T of the arrangemen t f l /; l
+/0
+/; l
+/0/0
+g otherwise the lab el is /	 /. See Figure /2
+for an illustration of the de/nition and Figure /3 for a complete lab elling/. With
+the next lemmas w e collect imp ortan t prop erties of the edge lab elling/.
+Lemma /5 Every e dge e of a simple arr angement has a / and a /	 lab el/.
+/4
+Pro of/. Let f
+/1
+and f
+/2
+b e the t w o faces b ounded b y e and let e
+/0
+/1
+/, e
+/0/0
+/1
+and e
+/0
+/2
+/, e
+/0/0
+/2
+b e the edge/-neigh b ors of e in these t w o faces/. Since the arrangemen t is simple
+the supp orting lines f l
+/0
+/1
+/; l
+/0/0
+/1
+g of b oth pairs of edges are the same/. The /nite
+triangular region T of the arrangemen t f l /; l
+/0
+/; l
+/0/0
+g has edge e on its b oundary /.
+Therefore/, exactly one of the t w o faces f
+/1
+and f
+/2
+is con tained in T /. /4
+f
+e
+Figure /2/. The lab el of e at f is / since f is con tained in the shaded triangle/.
+/	
+/	
+/	
+/	
+/	
+/	
+/
+/
+/
+/
+/
+/	
+/
+/	
+/	
+/	
+/
+/	
+/	
+/
+/
+/
+/
+/	
+/
+/
+/
+/	
+/
+/	
+Figure /3/. The arrangemen t of Figure /2 with the completed edge lab elling/.
+As seen in the pro of of the lemma the triangular region T used to de/ne the
+edge lab el of e on the side of f is indep enden t of f /. This allo ws to adopt the
+notation T /( e /) for this region/.
+Lemma /6 A l l thr e e e dge lab els in a triangle ar e / /. A quadr angle c ontains two
+/ and two /	 lab els/. F or k / /5 a k side d fac e c ontains at most two / lab els/.
+Pro of/. If f is a triangle then for eac h of its edges e the triangular region T /( e /)
+is f itself/.
+Let f b e a quadrangle and e /, e b e a pair of opp osite edges of f /. Both
+edges ha v e the same neigh b oring edges/, hence/, t w o of the lines b ounding the
+/5
+triangles T /( e /) and T /( e /) are equal/. It is easy to see that either T /( e /) /= f /[ T /( e /)
+or T /( e /) /= f /[ T /( e /)/. In the /rst case e has lab el / and e has lab el /	 in f /, in the
+second case the lab els are exc hanged/. The second pair of opp osite edges also
+has one lab el / and the other /	 /.
+Let f b e a face with k / /5 sides/; the lemma immediately follo ws from the
+follo wing
+Claim/. A ny two e dges with lab el / in f ar e neighb ors/, i/.e/./, shar e a c ommon
+vertex/.
+Let e
+/1
+/; e
+/2
+/; /: /: /: /; e
+k
+b e the edges of f n um b ered in coun terclo c kwise direction
+along f and let l
+i
+b e the supp orting line of e
+i
+/. Let e
+/1
+ha v e lab el / and consider
+an edge e
+i
+with /4 / i / k /? /2/. W e sho w that the lab el of e
+i
+is /	 /:
+F ace f is con tained in T /( e
+/1
+/) and line l
+i
+has to lea v e T /( e
+/1
+/) n f through l
+k
+and l
+/2
+/. Figure /4 is a generic sk etc h of the situation/.
+l
+i
+l
+/2
+R
+/2
+e
+i
+e
+/1
+R
+/1
+l
+k
+e
+/2
+Figure /4/. Edge e
+/1
+has lab el / in f so e
+i
+m ust ha v e /	 /.
+Consider line l
+i /? /1
+/. This line en ters the region R
+/1
+b ounded b y l
+/2
+/, l
+i
+and the
+c hain of edges e
+/3
+/; e
+/4
+/; /: /: /: /; e
+i /? /1
+at the v ertex e
+i /? /1
+/\ e
+i
+/. T o lea v e region R
+/1
+line
+l
+i /? /1
+has to cross l
+/2
+/. Therefore/, l
+i /? /1
+has to lea v e the region R
+/2
+b ounded b y l
+i
+/, l
+/2
+and l
+k
+through l
+k
+/. Symmetrically /, l
+i /+/1
+has a crossing with l
+k
+to lea v e the region
+b ounded b y l
+k
+/, l
+i
+and the c hain of edges e
+i /+/1
+/; e
+i /+/2
+/; /: /: /: /; e
+k
+/. Therefore/, to lea v e
+region R
+/2
+line l
+i /+/1
+has to cross l
+/2
+/. This sho ws that l
+i /? /1
+and l
+i /+/1
+cross inside
+region R
+/2
+/. Hence/, T /( e
+i
+/) is con tained in R
+/2
+and e
+i
+has lab el /	 in f /.
+It remains to sho w that if e
+/1
+is lab elled / then neither e
+/3
+nor e
+k /? /1
+are/.
+Considering the crossing of lines l
+/4
+and l
+/2
+observ e that T /( e
+/3
+/) is con tained in
+T /( e
+/1
+/) n f /. Hence/, the lab el of e
+/3
+in f in /	 /. A symmetric argumen t applies to
+e
+k /? /1
+/. This completes the pro of of the claim/. /4
+W e use the t w o lemmas to coun t the n um b er of / lab els in di/eren t w a ys/:
+E /=
+X
+f
+/# f/ lab els in f g / /2 F /+ p
+/3
+/:
+With E /= n /( n /? /2/) and /2 F /= /( n /? /1/)/( n /? /2/) this implies
+p
+/3
+/ n /? /2 /:
+/6
+/3 Nonsimple Euclidean arrangemen ts
+W e no w come to the lo w er b ound for the n um b er of triangles in the nonsimple
+case/.
+Prop osition /2/./2 A Euclide an nonsimple and nontrivial arr angement of n /
+/6 pseudolines has at le ast /2 n/= /3 triangles/. Equality is p ossible for al l n
+/
+/=
+/0
+/(mo d /3/) /.
+Pro of/. W e distinguish t w o cases/. First supp ose that ev ery line l of the arrange/-
+men t con tains crossings of the arrangemen t in b oth op en halfspaces it de/nes/.
+Consider l as a state of a sw eepline going across the arrangemen t/. F rom the
+theory of sw eeps for arrangemen ts of pseudolines /(see e/.g/. /[SH/9/1 /]/) w e kno w that
+the sw eep can mak e progress b oth in the forw ard as w ell as in the bac kw ard
+direction/. A progress/-mo v e pulls line l across a crossing c of some lines of the
+arrangemen t with the prop ert y that the parts of all lines con tributing to c b e/-
+t w een c and l are free of further crossings/, i/.e/./, are edges of the cell complex
+induced b y the arrangemen t/. Hence/, suc h a mo v e pulls l across some triangles
+with corner c and an edge on l /. This sho ws that l con tributes to at least one
+triangle on either side/. Since w e assumed that ev ery line has crossings on b oth
+sides this accoun ts for /2 n triangles eac h coun ted at most three times and the
+inequalit y is pro v ed in this case/.
+No w assume that there is a line l so that all crossings of the arrangemen t
+not on l are on one side of l /. If/, on taking a w a y l /, all lines cross in just one p oin t
+c then there are n /? /2 triangles in the arrangemen t and since w e assume n / /6
+w e are done/. Else remo ving l from the arrangemen t w e still ha v e a non trivial
+arrangemen t whic h b y induction has at least /2/( n /? /1/) /= /3 triangles/. Since l can
+mak e a sw eep mo v e to one of its sides there is at least one triangle with an edge
+on l that disapp eared after remo v al of l /(it turned in to an un b ounded region/)/.
+His mak es a total of /2/( n /? /1/) /= /3 /+ /1 /> /2 n/= /3 triangles in the initial arrangemen t/.
+It remains to describ e a family W
+n
+of arrangemen ts with /3 n lines but only
+/2 n triangles/. A dra wing of W
+/4
+is giv en in Figure /5/.
+Let P b e a regular /2 n /-gon with edges e
+/1
+/; e
+/2
+/; /: /: /: /; e
+/2 n
+in coun terclo c kwise
+ordering and barycen ter c /. Let lines l
+/1
+/; /: /: /: /; l
+/2 n
+b e straigh t lines suc h that l
+i
+con tains edge e
+i
+of P /. Orien t the lines suc h that P is to their left/. Note that l
+i
+is crossed b y lines l
+i /+ n /+/1
+/; l
+i /+ n /+/2
+/; /: /: /: /; l
+i /? /1
+/; l
+i /+/1
+/; l
+i /+/2
+/; /: /: /: l
+i /+ n /? /1
+in this order with
+indices b eing tak en cyclically /. The arrangemen t A formed b y these /2 n lines
+has /2 n triangles all adjacen t to P /. All the other faces of the arrangemen t are
+quadrangles/.
+F or ev ery pair l
+i
+/; l
+i /+ n
+of parallel lines w e construct an additional line g
+i
+/.
+W e lead g
+/1
+from the un b ounded region b et w een the p ositiv e end of l
+/1
+and the
+negativ e end of l
+n
+to the un b ounded region b et w een the p ositiv e end of l
+n /+/1
+and the negativ e end of l
+/2 n
+/. The /rst line crossed b y g
+/1
+is l
+/1
+/. P arallel to l
+n /+/1
+line g
+/1
+crosses l
+/2
+/; l
+/3
+/; /: /: /: /; l
+n /? /1
+and splits quadrangles in to t w o/. Before en tering P
+line g
+/1
+splits the triangle sitting o v er edge e
+n
+in to a quadrangle and a triangle/.
+F rom edge e
+n
+line g
+/1
+joins to p oin t c and then to the opp osite edge e
+/2 n
+to cross
+lines l
+/2 n
+/; l
+/2 n /? /1
+/; /: /: /: /; l
+n /+/1
+in this order/.
+De/ne lines g
+/2
+/; /: /: /: /; g
+n
+b y rotational symmetry and note that g
+/1
+/; /: /: /: /; g
+n
+all
+/7
+cross in c /. The arrangemen t A/[f g
+/1
+/; g
+/2
+/; /: /: /: /; g
+n
+g has the same n um b er of triangles
+as A /.
+So far w e still ha v e n pairs of parallel lines/. Note ho w ev er that without
+increasing the n um b er of triangles w e ma y arbitrarily c ho ose to ha v e the crossing
+of pair f l
+i
+/; l
+i /+ n
+g to b e on the side of the p ositiv e end of either l
+i
+or l
+i /+ n
+/. Th us
+W
+n
+is itself not just one but an exp onen tially large class of examples/.
+Figure /5/. The arrangemen t W
+/4
+with /1/2 lines and /8 triangles/.
+/4 T riangles in arrangemen ts of curv es with m ultiple
+in tersections
+In his monograph Gr / un baum extends the notion of arrangemen ts in sev eral
+directions/. Let an arr angement of pseudo cir cles b e a family of closed curv es with
+the prop ert y that an y t w o curv es cross t wice
+/
+/. A digon in suc h an arrangemen t
+is a face b ounded b y only t w o of the curv es/. Gr / un baum asks for the relationship
+b et w een the n um b er of triangles and digons in suc h arrangemen ts/. In particular
+he conjectures /[Gr / u/7/2 /, Conjecture /3/./7/] that ev ery digon/-free arrangemen t of
+pseudo circles con tains /2 n /? /4 triangles/. The only progress on this conjecture
+is a result of Sno eyink and Hersh b erger /[SH/9/1 /]/. They pro v e p
+/3
+/ /4 n/= /3/. The
+pro of is only giv en for the simple case/, i/.e/./, no three curv es cross in a single
+p oin t/. Ho w ev er/, it is not hard to see that it also applies to the general case/.
+Based on the arrangemen ts W
+n
+from Section /3 it is p ossible to construct
+examples of nonsimple arrangemen ts of pseudo circles in I P with only /4 n/= /3 trian/-
+gles/. The idea is to glue t w o copies of W
+n
+together suc h that all faces generated
+b y gluing are quadrangles/, see Figure /6/. Therefore/, the result of Sno eyink
+and Hershb erger is b est p ossible/. Ho w ev er/, if the arrangemen t is simple/, i/.e/./,
+no three curv es meet in a single p oin t w e think that Gr / un baum/'s conjecture
+should pro v e correct/. F or emphasis w e restate the conjecture/.
+/
+Gr / un baum calls this an arr angement of curves
+/8
+Figure /6/. A digon/-free arrangemen t of /9 t w o/-in tersecting curv es with
+/1/2 triangles/.
+Conjecture /1 Every simple digon/-fr e e arr angement of pseudo cir cles c ontains
+at le ast /2 n /? /4 triangles/.
+W e feel that the spirit of Euclidean arrangemen ts is captured w ell with
+the follo wing generalization/. Call an arrangemen t of x /-monotone curv es with
+the prop ert y that an y t w o curv es cross exactly k times a k /-curv e arrangemen t/.
+Again based on the family W
+n
+it is p ossible to obtain k /-curv e arrangemen ts of
+n curv es with only /2 k n/= /3 triangles/. On the other hand w e conjecture/.
+Conjecture /2 Every simple digon/-fr e e k /-curve arr angement c ontains at le ast
+k /( n /? /2/) triangles/.
+If true this w ould ob viously b e b est p ossible since gluing together k appro/-
+priate arrangemen ts of pseudolines with n /? /2 triangles eac h giv es arrangemen ts
+with only k /( n /? /2/) triangles/.
+References
+/[BLS
+/+
+/9/3/] A/. Bj
+/
+orner/, M/. Las Ver gnas/, B/. Sturmfels/, N/. White/, and
+G/. Ziegler /, Oriente d Matr oids /, Cam bridge Univ ersit y Press/, /1/9/9/3/.
+/[EP/8/2/] R/. Entriger and G/. Purd y /, How often is a p olygon b ounde d by
+thr e e sides/? /, Isr/. J/. Math/./, /4/3 /(/1/9/8/2/)/, pp/. /2/3/{/2/7/.
+/[FP/8/4/] Z/. F
+/
+uredi and I/. P alasti /, A rr angements of lines with lar ge numb er
+of triangles/. /, Pro c/. Am/. Math/. So c/./, /9/2 /(/1/9/8/4/)/, pp/. /5/6/1/{/5/6/6/.
+/[Go o/8/0/] J/. E/. Goodman /, Pr o of of a c onje ctur e of Burr/, Gr / unb aum and
+Slo ane /, Discrete Math/./, /3/2 /(/1/9/8/0/)/, pp/. /2/7/{/3/5/.
+/[Gr / u/7/2/] B/. Gr
+/
+unba um /, A rr angements and spr e ads /, Regional Conf/. Ser/.
+Math/./, Amer/. Math/. So c/./, /1/9/7/2/.
+/[Har/8/5/] H/. Harbor th /, Some simple arr angements of pseudolines with a
+maximum numb er of triangles/. /, in Discrete geometry and con v ex/-
+it y /, Pro c/. Conf/./, New Y ork /1/9/8/2/, v ol/. /4/4/0/, Ann/. N/. Y/. Acad/. Sci/./,
+/1/9/8/5/, pp/. /3/1/{/3/3/.
+/9
+/[Kn u/9/2/] D/. E/. Knuth /, Axioms and Hul ls /, v ol/. /6/0/6 of Lecture Notes in Com/-
+puter Science/, Springer/-V erlag/, /1/9/9/2/.
+/[Lev/2/6/] F/. Levi /, Die Teilung der pr ojektiven Eb ene dur ch Ger ade o der
+Pseudo ger ade /, in Beric h te /ub er die V erhandlungen der s/ ac hsisc hen
+Ak ademie der Wissensc haften/, Leipzig/, Mathematisc h/-ph ysik alisc he
+Klasse /7/8/, /1/9/2/6/, pp/. /2/5/6/{/2/6/7/.
+/[Pur/7/9/] G/. Purd y /, T riangles in arr angements of lines /, Discrete Math/./, /2/5
+/(/1/9/7/9/)/, pp/. /1/5/7/{/1/6/3/.
+/[Pur/8/0/] G/. Purd y /, T riangles in arr angements of lines II /, Pro c/. Am/. Math/.
+So c/./, /7/9 /(/1/9/8/0/)/, pp/. /7/7/{/8/1/.
+/[Rin/5/6/] G/. Ringel /, T eilungen der Eb enen dur ch Ger aden o der top olo gische
+Ger aden/. /, Math/. Z/./, /6/4 /(/1/9/5/6/)/, pp/. /7/9/{/1/0/2/.
+/[Rob/8/9/] S/. R ober ts /, On the /gur es forme d by the inter c epts of a system of
+str aight lines in the plane/, and on analo gous r elations in sp ac e of
+thr e e dimensions /, Pro c/. London Math/. So c/./, /1/9 /(/1/8/8/9/)/, pp/. /4/0/5/{/4/2/2/.
+/[Rou/8/6/] J/./-P/. R oudneff /, On the numb er of triangles in simple arr angements
+of pseudolines in the r e al pr oje ctive plane/. /, Discrete Math/./, /6/0 /(/1/9/8/6/)/,
+pp/. /2/4/3/{/2/5/1/.
+/[Rou/8/8/] J/./-P/. R oudneff /, A rr angements of lines with a minimum numb er of
+triangles ar e simple/. /, Discrete Comput/. Geom/./, /3 /(/1/9/8/8/)/, pp/. /9/7/{/1/0/2/.
+/[Rou/9/6/] J/./-P/. R oudneff /, The maximum numb er of triangles in arr ange/-
+ments of pseudolines/. /, J/. Com b/. Theory /, Ser/. B/, /6/6 /(/1/9/9/6/)/, pp/. /4/4/{/7/4/.
+/[Sha/7/9/] R/. W/. Shannon /, Simplicial c el ls in arr angements of hyp erplanes/. /,
+Geom/. Dedicata/, /8 /(/1/9/7/9/)/, pp/. /1/7/9/{/1/8/7/.
+/[SH/9/1/] J/. Snoeyink and J/. Hershber ger /, Swe eping arr angements of
+curves /, in Discrete and Computational Geometry/: P ap ers from the
+DIMA CS Sp ecial Y ear/, J/. E/. Go o dman/, R/. P ollac k/, and W/. Steiger/,
+eds/./, American Mathematical So ciet y /, /1/9/9/1/, pp/. /3/0/9/{/3/4/9/.
+/[Str/7/7/] T/. Str ommer /, T riangles in arr angements of lines /, J/. Com b/. Theory /,
+Ser/. A/, /2/3 /(/1/9/7/7/)/, pp/. /3/1/4/{/3/2/0/.
+/1/0

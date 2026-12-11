@@ -1,0 +1,15 @@
+# Normalise text to LF in the repository so a Linux clone, a Windows clone and
+# the checksum manifest all agree; keep data and archives byte-exact.
+* text=auto eol=lf
+
+*.jsonl  -text
+*.cnf    -text
+*.tar.gz binary
+*.gz     binary
+*.zip    binary
+*.pdf    binary
+*.png    binary
+*.jpg    binary
+*.exe    binary
+*.a      binary
+*.b64    -text
